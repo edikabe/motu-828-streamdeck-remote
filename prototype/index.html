@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- Prototype : comparer trois dispositions de vumètres, à réglages et sortie identiques. -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Edikabe">
+  <title>MOTU 828 · Stream Deck — Maquette</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">MOTU 828 <span>Stream Deck · 15 touches</span></div>
+      <div class="simulation">Simulation</div>
+    </header>
+    <div class="workspace">
+      <section class="preview" aria-label="Aperçu de la télécommande">
+        <div class="summary" aria-live="polite">
+          <div class="index"><div id="position"></div><div id="pages"></div></div>
+          <h1 id="name"></h1>
+          <div id="status"></div>
+        </div>
+        <div class="device"><div id="deck"></div></div>
+        <div class="caption">
+          <div class="line"><h2 id="layout"></h2><button id="pause" type="button"></button></div>
+          <p id="explain"></p>
+          <div class="foot">
+            <span id="note"></span>
+            <button type="button" id="settings-link">Réglages ↓</button>
+          </div>
+        </div>
+      </section>
+
+      <form class="inspector" aria-label="Configuration simulée de Stream Deck" autocomplete="off">
+        <div class="line title">
+          <h2><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.7"/><path d="M7 2v6m6-1v6M6 12v6" stroke="currentColor" stroke-width="3"/></svg> Télécommande 828</h2>
+          <button type="reset" title="Réinitialiser la configuration sans toucher aux volumes">Réinitialiser</button>
+        </div>
+        <section>
+          <label class="field">Disposition
+            <select id="variant">
+              <option value="A">A · Rangées</option>
+              <option value="B">B · Colonnes</option>
+              <option value="C">C · Compact</option>
+            </select>
+          </label>
+          <label class="field">Thème
+            <select id="theme">
+              <option value="motu">MOTU Original</option>
+              <option value="studio">Studio ambre</option>
+              <option value="mono">Monochrome</option>
+            </select>
+          </label>
+        </section>
+        <section aria-labelledby="output-title">
+          <div class="line"><h3 id="output-title">Sorties à parcourir</h3><button type="button" id="filter"></button></div>
+          <div id="outputs"></div>
+        </section>
+        <section>
+          <h3>Volume</h3>
+          <label class="field">Pas par appui
+            <select id="step"><option value="1">1 dB</option><option value="2">2 dB</option><option value="3">3 dB</option></select>
+          </label>
+          <label class="check"><input type="checkbox" id="repeat" checked>Répéter lors d’un appui prolongé</label>
+        </section>
+        <section>
+          <h3>Vumètres</h3>
+          <label class="field">Signal
+            <select id="source"><option value="post">Après volume · estimé</option><option value="pre">Avant volume</option></select>
+          </label>
+          <label class="field">Crêtes
+            <select id="hold">
+              <option value="0">Sans maintien</option><option value="250">250 ms</option>
+              <option value="500" selected>500 ms</option><option value="1000">1 seconde</option><option value="2000">2 secondes</option>
+            </select>
+          </label>
+          <label class="field">Pleine échelle
+            <span class="slider"><input type="range" id="ceiling" min="-40" max="0" value="0" step="1"><output for="ceiling" id="limit"></output></span>
+          </label>
+        </section>
+        <div class="offline">Signal simulé · aucun son ni accès à la MOTU</div>
+      </form>
+    </div>
+  </main>
+  <nav aria-label="Comparer les dispositions">
+    <button data-step="-1" aria-label="Disposition précédente">‹</button>
+    <button data-v="A"><b>A</b> Rangées</button>
+    <button data-v="B"><b>B</b> Colonnes</button>
+    <button data-v="C"><b>C</b> Compact</button>
+    <button data-step="1" aria-label="Disposition suivante">›</button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
