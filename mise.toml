@@ -1,0 +1,14 @@
+[tools]
+node = "24"
+
+[tasks.install]
+description = "Installer les dépendances verrouillées du plugin"
+run = "npm ci"
+
+[tasks.check]
+description = "Compiler, tester hors matériel et valider avec le CLI Elgato"
+run = "npm run check"
+
+[tasks.package]
+description = "Vérifier et créer l’installateur local dans dist/"
+run = "npm run package"

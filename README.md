@@ -1,15 +1,91 @@
-# MOTU 828 · Stream Deck
+# MOTU 828 Remote · Stream Deck
 
-Télécommande de la MOTU 828 (2024) pour le Stream Deck **15 touches**. Une seule sortie à l’écran, avec les mêmes commandes quelle que soit la disposition des vumètres.
+Télécommande pour la **MOTU 828 (2024)** et le **Stream Deck 15 touches** classique (5 × 3). Une seule sortie à la fois, sans encodeur. Par défaut, le plugin communique avec [828 Remote](https://github.com/edikabe/motu-828-remote-app) sur le même ordinateur. C’est le serveur Rust qui dialogue avec CueMix 5, pas le plugin.
 
-**État : maquette interactive**, pas encore un plugin Elgato installable. Le signal est fictif, sans audio, connexion à la 828 ni écriture de réglages sur la machine.
+**[Télécharger le plugin v0.3.0](https://github.com/edikabe/motu-828-streamdeck-remote/releases/download/v0.3.0/com.edikabe.motu828.streamDeckPlugin)** · [Notes de version](https://github.com/edikabe/motu-828-streamdeck-remote/releases/tag/v0.3.0)
 
-La maquette de la télécommande et de son panneau de configuration se trouve sur la branche locale `prototype/vumetres`. Sur cette branche, ouvrir `prototype/index.html` dans un navigateur.
+Les formats 15 touches et 14 + 1 ont été essayés sur un Stream Deck MK.2 sous macOS. Le Mini à six touches n’est pas pris en charge.
 
-## Pour le futur plugin
+## Installation locale
 
-- Tester un [profil livré avec le plugin](https://docs.elgato.com/streamdeck/sdk/guides/profiles) à trois pages, piloté par une liste dans [l’inspecteur de propriétés](https://docs.elgato.com/streamdeck/sdk/guides/ui). Chaque page correspond à une disposition, pas à une sortie. Vérifier le [changement de page](https://docs.elgato.com/streamdeck/sdk/references/websocket/plugin#switchtoprofile) et la fluidité des huit touches sur le matériel.
-- Utiliser le serveur local [828 Remote](https://github.com/edikabe/motu-828-remote-app) pour les commandes et les retours d’état, sans réimplémenter CueMix. Ni démarrage, ni changement de sortie ou de disposition, ni reconnexion ne doivent écrire de réglage audio.
-- Comme sur la [télécommande physique](https://github.com/edikabe/motu-828-physical-remote), les mesures manquantes de MAIN OUT et LINE OUT sont affichées comme indisponibles, jamais comme un silence. Le niveau après volume reste une estimation.
+1. Avec l’application Stream Deck **7.1 ou ultérieure**, ouvrir `com.edikabe.motu828.streamDeckPlugin` téléchargé depuis la [release GitHub](https://github.com/edikabe/motu-828-streamdeck-remote/releases/latest) et accepter l’installation. Pour produire le paquet depuis les sources, voir [Compilation](#compilation).
+2. **Mise à jour :** conserver le profil existant, sans le réimporter. **Première installation :** accepter le profil **MOTU 828** inclus, puis le choisir sur le Stream Deck 15 touches. Le plugin ne force pas de bascule à l’installation. Si le profil n’est pas proposé, importer `dist/MOTU 828.streamDeckProfile` après compilation ou suivre l’étape 3.
+3. En cas de problème d’import, créer un **nouveau profil vide** et placer l’action **MOTU 828 Remote → Télécommande 828** sur les 15 touches. Ne pas l’ajouter par-dessus un profil personnel. Chaque touche déduit son rôle de sa position physique.
+4. Dans l’éditeur, sélectionner une touche MOTU pour ouvrir ses réglages. La sortie et la disposition sont propres à chaque appareil. L’adresse de 828 Remote est commune à tous les appareils. Ces réglages sont mémorisés dans Stream Deck, pas sur la carte.
+5. Lancer CueMix 5 puis, dans le dépôt `motu-828-remote-app` configuré pour la carte, lancer `cargo run -- serve` si le serveur ne tourne pas déjà. Voir le [guide du serveur](https://github.com/edikabe/motu-828-remote-app/blob/main/docs/fr/server.md). Ne pas exposer le port 8280 sur le réseau.
 
-Auteur : **Edikabe** (`edikabe`).
+## Choisir le serveur 828 Remote
+
+Dans l’éditeur Stream Deck, cliquer sur une touche **Télécommande 828** puis ouvrir **Serveur 828 Remote** en haut de l’inspecteur. L’adresse affichée dans le titre est celle utilisée par le plugin.
+
+1. Saisir l’**URL du serveur** (par défaut `ws://127.0.0.1`) et le **port** (par défaut `8280`, entre 1 et 65535). Un hôte seul ou une adresse complète telle que `http://localhost:8280/ws` sont acceptés. Si l’URL contient un port, le champ **Port** se remplit automatiquement. `http` et `https` deviennent `ws` et `wss`. Un préfixe de chemin est conservé. Ne pas saisir d’identifiants ni de paramètres de requête.
+2. Cliquer sur **Appliquer**. La saisie seule ne change rien. Le serveur est commun à tous les appareils de cette installation, indépendamment des dispositions. Le plugin interrompt les maintiens, abandonne les anciennes commandes et attend les nouveaux états avant de réactiver les commandes. Vérifier la sortie et son volume avant de piloter la carte.
+3. Pour revenir au serveur local, choisir **Valeurs par défaut**, puis **Appliquer**. Le bouton **Réinitialiser** de la disposition ne modifie pas la connexion.
+
+Il s’agit de l’adresse de **828 Remote**, pas de celle de CueMix ni de l’interface audio. Ce réglage ne déplace pas le serveur. Le serveur Rust actuel écoute uniquement sur `127.0.0.1:8280` et contrôle l’en-tête `Host`. Une autre adresse nécessite un service compatible déjà disponible à cette adresse. L’API n’est pas authentifiée : ne pas exposer le serveur à Internet. Ne se connecter qu’à une destination de confiance.
+
+## Premier essai
+
+**Retirer les casques et commencer à faible niveau.** Avant de lancer le serveur, vérifier que l’afficheur indique **HORS LIGNE**. Après connexion, comparer la sortie et le volume à CueMix. Une valeur inconnue (`—`) bloque le réglage. Vérifier aussi les deux canaux avant de monter le volume ou de quitter MUTE.
+
+- **◀ / ▶** changent la sortie à contrôler, sans changer le routage ni écrire de volume. Le bouton **Avec vumètre** de l’inspecteur ne garde que Monitoring et les deux casques.
+- Appuyer une fois sur **−**. Vérifier dans CueMix que seule la sortie voulue a baissé de 1 dB. Modifier ensuite son niveau dans CueMix et vérifier que l’afficheur suit.
+- **− / +** : pas de 1, 2 ou 3 dB. La répétition est désactivée par défaut. Si elle est activée, le maintien est limité à +6 dB ou −30 dB par appui, pas initial compris. Une seule commande peut être en vol ; un geste refusé n’est jamais rejoué.
+- **MUTE** vise la sortie courante. **MONO** ne vise que Monitoring, jamais Main Out 1–2. Un voyant éteint indique une fonction indisponible ou inconnue. Les états publiés après une écriture sont des estimations, pas des confirmations matérielles.
+- Couper le serveur : les commandes audio se bloquent et les vumètres s’éteignent. La reconnexion est automatique, sans reprise des appuis interrompus.
+
+## Disposition et réglages
+
+Sélectionner une touche MOTU dans l’éditeur. Les trois boutons **Format** conservent la disposition A/B/C/D, la position choisie pour chacune, le thème et la sortie active. L’aperçu 5 × 3 présente les rôles des touches et non des mesures audio. Les flèches restent côte à côte, tout comme les boutons de volume. Un changement de format arrête les appuis prolongés sans envoyer de commande audio.
+
+| Format | A · Rangées | B · Colonnes et C · Compact | D · Pleine hauteur, à droite |
+| --- | --- | --- | --- |
+| **Original** · 15 touches | 4 touches par canal | Afficheur en bas au centre | Deux colonnes entières |
+| **Écran dédié** · 14 + 1 | 3 touches par canal, afficheur séparé | Afficheur remonté, volume en bas | L/R ensemble sur la 4ᵉ colonne |
+| **Grands vumètres** · 14 + 1 | 4 touches par canal, sortie sur ◀ et volume sur ▶ | Volume remonté, afficheur en bas | Seule la base des deux canaux est partagée |
+
+### Réserver une touche de navigation
+
+1. Choisir **Écran dédié** ou **Grands vumètres**. La touche inférieure droite devient violette et indique **LIBRE** tant qu’elle contient encore l’action MOTU. Elle n’envoie plus de commande. L’aperçu la repère par **Page**.
+2. Dans Stream Deck, remplacer cette touche par **Page suivante**, une action de changement de profil ou toute autre action. C’est l’action native qui gère la navigation : le plugin ne crée pas de page et ne modifie pas les profils. Le coin reste réservé dans les 17 positions des deux formats 14 + 1.
+3. Pour revenir aux 15 touches, choisir **Original** et, si nécessaire, replacer l’action **Télécommande 828** en bas à droite. Le panneau signale la touche manquante sans écraser l’action personnelle. Pas besoin de réimporter le profil.
+
+Comme les autres réglages, le format s’applique à toutes les touches MOTU du même appareil. Le profil fourni et les préférences des versions antérieures restent en **Original** par défaut (schéma 1, champ `format` facultatif). En A · Grands vumètres, si l’une des deux flèches manque, les commandes audio sont bloquées jusqu’au rétablissement de l’affichage complet.
+
+### Les 17 positions du format Original
+
+Choisir une disposition puis cliquer sur une miniature **Position des vumètres**. La configuration initiale est **D · Pleine hauteur**, à droite.
+
+| Disposition | Vumètres | Positions | Touches sans fonction MOTU |
+| --- | --- | ---: | ---: |
+| A · Rangées | 4 touches horizontales par canal | 2 | 0 |
+| B · Colonnes | 2 touches en hauteur | 5 | 4 ou 6 |
+| C · Compact | 1 touche stéréo | 5 | 7 |
+| D · Pleine hauteur | 3 touches en hauteur | 5 | 2 ou 5 |
+
+Sur B et D, le centre exact place les deux barres indépendantes sur une même colonne. Les autres positions utilisent deux colonnes. Les thèmes MOTU Original, Studio ambre et Monochrome sont indépendants de la position.
+
+**Une page dynamique, pas 17 pages.** Les touches noires conservent l’action MOTU pour pouvoir changer de rôle instantanément. Une fois la disposition choisie, on peut remplacer une touche noire par une autre action dans l’éditeur. Le plugin ne déplace ni ne supprime cette autre action. Si une nouvelle disposition a besoin d’une touche manquante, l’inspecteur le signale : replacer *Télécommande 828* à cet emplacement. Sans afficheur de sortie visible, les commandes sont bloquées. Après une reconnexion USB, le plugin récupère les actions visibles auprès de Stream Deck. Si le panneau signale encore des touches non détectées alors que la grille est complète, quitter puis rouvrir cette page avant de remplacer quoi que ce soit.
+
+**Vumètres.** Les mesures proviennent de Monitoring et des deux casques uniquement. `VU N/D` signifie absence de mesure sur les sorties MAIN/LINE, pas silence. Les barres expirent après 750 ms sans trame. Le mode **Avant volume** suit le signal avant atténuation. **Après volume** applique la courbe provisoire de la [télécommande physique](https://github.com/edikabe/motu-828-physical-remote), le volume affiché et le MUTE estimé. Seul Phones #2 a servi à l’étalonnage. La pleine échelle (−40 à 0 dB) et le maintien des crêtes sont purement visuels.
+
+## Compilation
+
+Node.js 24 ou ultérieur et npm. Depuis la racine du dépôt :
+
+```sh
+npm ci
+npm run package
+```
+
+`npm run check` vérifie les types, compile les deux programmes, lance les tests et valide le plugin via le CLI Elgato. `npm run package` exécute ces contrôles puis produit l’installateur et le profil dans `dist/`. Avec Mise : `mise run install`, puis `mise run package`. Aucune de ces tâches n’installe le plugin dans l’application Stream Deck.
+
+## Repères techniques
+
+- `src/model.ts` : carte commune des 3 × 17 placements et validation de la configuration. `src/render.ts` : SVG des touches. `ui/` : inspecteur de propriétés local, sans CDN.
+- `src/plugin.ts` : SDK Elgato, persistance par appareil et actualisation des images modifiées. Les vumètres sont échantillonnés à 12,5 images/s au maximum. `src/deck.ts` gère les gestes et l’échelle.
+- `src/remote.ts` : une liaison partagée, par défaut sur `ws://127.0.0.1:8280`, avec quatre flux (`/ws`, `/ws/watch`, `/ws/modes`, `/ws/meters`). Le plugin n’envoie que des variations relatives et des consignes booléennes explicites. Le champ global `server` est facultatif (schéma 1) : les réglages antérieurs conservent leur serveur local. Une adresse enregistrée invalide force le mode hors ligne. Ni adresse distante ni numéro de série dans le profil.
+- `scripts/profile.mjs` génère un profil indépendant des profils utilisateur. Les tests démarrent de faux serveurs sur des ports éphémères pour vérifier les échanges sans accéder à la vraie carte.
+- Les [maquettes de vumètres](https://github.com/edikabe/motu-828-streamdeck-remote/tree/prototype/vumetres/prototype) et le [comparatif des trois formats](https://github.com/edikabe/motu-828-streamdeck-remote/tree/prototype/touche-page/prototype/touche-page) restent sur leurs branches respectives.
+
+Auteur : **Edikabe** (`edikabe`). Projet indépendant, sans affiliation à MOTU ou Elgato.

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Edikabe">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src ws://127.0.0.1:*">
+  <title>MOTU 828 · Télécommande</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header role="status">
+    <div class="line"><strong id="current">MOTU 828</strong><span id="status">Connexion au Stream Deck…</span></div>
+    <p id="notice" hidden></p>
+  </header>
+  <details id="connection">
+    <summary>Serveur 828 Remote <span id="server-active"></span></summary>
+    <fieldset id="server-controls" aria-label="Connexion partagée par tous les Stream Deck" disabled>
+      <div id="address">
+        <label>URL du serveur<input id="server-url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="512" placeholder="ws://127.0.0.1"></label>
+        <label>Port<input id="server-port" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="8280"></label>
+      </div>
+      <p id="server-info" role="status"></p>
+      <div class="line">
+        <button id="server-default" type="button">Valeurs par défaut</button>
+        <button id="server-apply" type="button" disabled>Appliquer</button>
+      </div>
+    </fieldset>
+  </details>
+  <fieldset id="controls" aria-label="Réglages communs aux touches de cet appareil" disabled>
+    <section>
+      <div class="line">
+        <h2 id="format-title">Format</h2>
+        <button id="reset" type="button" title="Rétablir tous les réglages de la télécommande, sans changer les volumes">Réinitialiser</button>
+      </div>
+      <div id="formats" role="group" aria-labelledby="format-title"></div>
+      <p id="corner-hint" hidden></p>
+      <h2 id="layout-title">Disposition</h2>
+      <div id="variants" role="group" aria-labelledby="layout-title"></div>
+      <div class="line"><span id="position-title">Position des vumètres</span><strong id="position"></strong></div>
+      <div id="placements" role="group" aria-labelledby="position-title"></div>
+      <details open>
+        <summary>Aperçu des touches</summary>
+        <div id="preview" role="img"></div>
+      </details>
+      <div class="legend"><span class="meter">Vumètres</span><span>Commandes</span><span class="empty">Libres</span><span id="reserved-legend" class="reserved" hidden>Réservée</span></div>
+      <label class="field">Thème
+        <select id="theme">
+          <option value="motu">MOTU Original</option>
+          <option value="studio">Studio ambre</option>
+          <option value="mono">Monochrome</option>
+        </select>
+      </label>
+    </section>
+    <section>
+      <div class="line"><h2 id="output-title">Sorties à parcourir</h2><button id="filter" type="button"></button></div>
+      <div id="outputs" role="group" aria-labelledby="output-title"></div>
+      <p id="no-meters" hidden>Vumètres indisponibles sur cette sortie.</p>
+    </section>
+    <section>
+      <h2>Volume</h2>
+      <label class="field">Pas par appui
+        <select id="step"><option value="1">1 dB</option><option value="2">2 dB</option><option value="3">3 dB</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="repeat">Répéter lors d’un appui prolongé</label>
+    </section>
+    <section>
+      <h2>Vumètres</h2>
+      <label class="field">Signal
+        <select id="source"><option value="post">Après volume · estimé</option><option value="pre">Avant volume</option></select>
+      </label>
+      <label class="field">Crêtes
+        <select id="hold">
+          <option value="0">Sans maintien</option><option value="250">250 ms</option><option value="500">500 ms</option>
+          <option value="1000">1 seconde</option><option value="2000">2 secondes</option>
+        </select>
+      </label>
+      <div class="field">
+        <label for="ceiling">Pleine échelle</label>
+        <div class="slider"><input type="range" id="ceiling" min="-40" max="0" step="1"><output for="ceiling" id="limit"></output></div>
+      </div>
+    </section>
+  </fieldset>
+  <footer>Réglages communs aux touches de cet appareil.</footer>
+  <script src="inspector.js"></script>
+</body>
+</html>

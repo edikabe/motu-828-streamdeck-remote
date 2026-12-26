@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "module": "NodeNext", "target": "ES2023", "moduleResolution": "NodeNext",
+    "strict": true, "skipLibCheck": true, "noEmit": true, "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true, "erasableSyntaxOnly": true, "types": ["node"]
+  },
+  "include": ["src", "ui", "tests"]
+}

@@ -1,3 +1,9 @@
 .DS_Store
 node_modules/
 *.local.toml
+dist/
+com.edikabe.motu828.sdPlugin/bin/
+com.edikabe.motu828.sdPlugin/ui/
+com.edikabe.motu828.sdPlugin/logs/
+com.edikabe.motu828.sdPlugin/profiles/
+*.streamDeckPlugin

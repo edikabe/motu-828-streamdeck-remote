@@ -1,0 +1,30 @@
+{
+  "name": "@edikabe/motu-828-streamdeck-remote",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "author": "Edikabe",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts tests/*.test.mjs",
+    "validate": "streamdeck validate com.edikabe.motu828.sdPlugin",
+    "check": "npm run typecheck && npm run build && npm test && npm run validate",
+    "package": "npm run check && streamdeck pack com.edikabe.motu828.sdPlugin --output dist --force"
+  },
+  "dependencies": {
+    "@elgato/streamdeck": "3.0.9",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "@elgato/cli": "1.10.8",
+    "@types/node": "24.19.5",
+    "@types/ws": "8.18.2",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "typescript": "5.9.3"
+  }
+}
