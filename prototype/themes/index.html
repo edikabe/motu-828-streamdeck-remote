@@ -1,0 +1,509 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>828 · Nuancier</title>
+<!-- Prototype : quelles palettes restent lisibles sur les touches, y compris en MUTE ? ?variant=midnight|synthwave|phosphor|porcelain -->
+<style>
+*{box-sizing:border-box}html{background:#101114;color:#eeeef1;font:14px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color-scheme:dark;--accent:#94f9da}body{margin:0 auto;max-width:1070px;padding:clamp(12px,3vw,30px) clamp(10px,2.4vw,25px) 94px}header,.row,.summary,.strip,nav,.swatches,.tools{display:flex;align-items:center;gap:8px}header,.row,.summary{justify-content:space-between}h1{font-size:clamp(22px,4vw,31px);letter-spacing:-.04em;margin:4px 0 0;font-weight:650}small{color:#a7abb7;font-size:10px;font-weight:650;letter-spacing:.15em}header span{font-size:11px;color:#b9c3cf}.light{width:7px;height:7px;display:inline-block;background:var(--accent);border-radius:100%;margin-right:6px;box-shadow:0 0 9px var(--accent)}button,select{cursor:pointer;color:inherit;font:inherit;border:1px solid #363940;background:#202227;border-radius:9px;padding:8px 11px;font-size:13px;font-weight:550;min-height:34px}button:hover,select:hover{border-color:#9097a3}button:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:3px}button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#181b20}.tools{margin:19px 0 14px;flex-wrap:wrap;border-block:1px solid #ffffff14;padding:12px 0;gap:6px}select{max-width:100%;min-width:0}#state{margin-left:auto}.summary{color:#b4bac2;font-size:12px;flex-wrap:wrap;padding:3px 1px 5px}input{width:105px;accent-color:var(--accent);margin:0;vertical-align:middle}label{display:flex;align-items:center;gap:9px}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(13px,2.2vw,24px);margin-top:16px}article{min-width:0}.row{margin:0 3px 9px}.choose{background:none;border:none;padding:0;display:flex;align-items:center;gap:9px;font-size:17px;font-weight:630;letter-spacing:-.02em;min-height:24px}.choose:hover{color:var(--a)}.choose b{font:11px ui-monospace,monospace;color:#828798}.swatches{gap:4px}.swatches i{width:17px;height:10px;border-radius:3px;background:var(--c)}.deck{padding:4.5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1vw,12px);border:1px solid #484a51;border-radius:5% / 8%;background:linear-gradient(155deg,#303238,#16171c 70%);box-shadow:inset 0 2px 3px #ffffff12,0 5px 0 #07080a,0 10px 18px #0004}.deck button{border:0;display:block;position:relative;padding:0;min-height:0;aspect-ratio:1;border-radius:19%;box-shadow:0 0 0 2px #060609,0 3px 1px 1px #000b;background:#090a0d;overflow:hidden}.deck button:enabled:hover{box-shadow:0 0 0 1px var(--a)}.deck button:active:enabled{transform:translateY(2px)}.deck button:disabled{cursor:default}img{display:block;width:100%;height:auto;pointer-events:none}.deck button:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff16,inset 0 2px 3px #ffffff09}article footer{padding:14px 3px 4px;display:flex;justify-content:space-between;align-items:center;color:#aaaeba;font-size:12px}.zoom{background:none;padding:0;min-height:20px;font-size:12px;color:var(--a);border:none}.zoom:hover{text-decoration:underline}#cards.single{display:block;max-width:630px;margin:17px auto}.single .deck{gap:clamp(6px,1.8vw,15px)}.single .choose{color:var(--a);font-size:21px}
+nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius:30px;background:#202126f5;border:1px solid #42444b;box-shadow:0 8px 28px #0009;padding:5px;max-width:98vw;white-space:nowrap;gap:4px;z-index:5}nav button{background:transparent;border:0;border-radius:23px;padding:7px 12px}nav button:hover{background:#ffffff10}nav button[aria-pressed=true]{background:#e8ebee;color:#111419}nav button.arrow{font-size:19px;padding:0;width:36px;background:#393d43}#picker{border:0;padding:7px;width:144px;background:transparent}#hint{font-size:12px;text-align:center;color:#a6aaba;margin:17px auto 0}#hint b{color:#e5e5e6}#state[aria-pressed=true]{color:#ffbb80;border-color:#ffbb80}
+@media(max-width:640px){#cards{grid-template-columns:1fr;gap:18px}.deck{gap:2.5% 2.5%;padding-bottom:5.5%}.tools>*{flex:1 1 auto;padding-inline:6px;font-size:12px}header span{font-size:10px}.tools{margin-top:13px}#state{margin:0}#cards.single{margin-top:16px}nav{bottom:8px}nav button{padding-inline:8px}#picker{width:127px;font-size:12px}}@media(max-width:390px){header span{max-width:85px;text-align:right}.summary{font-size:11px}input{width:86px}.tools select{width:44%}.swatches i{width:14px}nav{gap:2px}nav button.arrow{width:30px}}
+@media(min-width:641px){body{max-width:clamp(660px,calc(148vh - 515px),1070px);padding-top:16px}.tools{margin:12px 0 8px;padding:8px 0}#cards{gap:16px;margin-top:12px}.row{margin-bottom:7px}.deck{gap:clamp(6px,1vh,12px)}#hint{margin-top:8px}}
+</style>
+<header><div><small>MOTU 828 &nbsp; / &nbsp; STREAM DECK</small><h1>Quatre nouveaux thèmes</h1></div><span><i class="light"></i>Signal simulé</span></header>
+<div class="tools"><select id="layout" aria-label="Disposition"></select><select id="format" aria-label="Format"></select><button id="state" aria-pressed="false">Hors ligne</button><button id="mute" aria-pressed="false">Mute</button><button id="mono" aria-pressed="false">Mono</button><button id="pause">Ⅱ &nbsp;Pause</button></div>
+<div class="summary"><span id="status"></span><label>Signal <input id="level" type="range" min="0" max="100" value="84"></label></div>
+<div id="cards"></div><p id="hint">Clique sur les touches pour simuler un appui. <b>Aucune connexion à la carte.</b></p>
+<nav><button class="arrow" id="prev" aria-label="Thème précédent">←</button><select id="picker" aria-label="Thème"></select><button class="arrow" id="next" aria-label="Thème suivant">→</button><button id="all" aria-pressed="true">Comparer</button></nav><script>(() => {
+  // src/themes.ts
+  function background(from, to, linear = false) {
+    const rect = (fill) => `<rect width="100" height="100" fill="${fill}"/>`;
+    if (!to) return rect(from);
+    const kind = linear ? "linearGradient" : "radialGradient";
+    const geometry = linear ? 'x2="70%" y2="100%"' : 'cx="50%" cy="0%" r="60%" gradientTransform="scale(1 2)"';
+    return `<defs><${kind} id="bg" ${geometry}><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></${kind}></defs>` + rect("url(#bg)");
+  }
+  var motu = {
+    accent: "#52f5df",
+    warn: "#ffb447",
+    hot: "#ff6556",
+    dim: "#183336",
+    ink: "#f3f8fa",
+    secondary: "#9bafb9",
+    tick: "#65828d",
+    disabled: "#65747d",
+    active: "#ffac55",
+    ready: "#42d89e",
+    unlit: "#35434c",
+    normal: background("#111b20", "#090d11"),
+    reading: background("#102b2d", "#081819", true),
+    lit: background("#58301c", "#22170f"),
+    off: background("#101418"),
+    empty: background("#0d1013")
+  };
+  var studio = background("#281e14", "#120f0a", true);
+  var themes = {
+    motu: { ...motu, label: "MOTU Original" },
+    studio: {
+      ...motu,
+      label: "Studio ambre",
+      accent: "#ffcd72",
+      warn: "#ff8534",
+      hot: "#ff4f43",
+      dim: "#423223",
+      normal: studio,
+      reading: studio,
+      off: studio,
+      lit: background("#512418")
+    },
+    mono: {
+      label: "Monochrome",
+      accent: "#ececec",
+      warn: "#f5f5f5",
+      hot: "#ffffff",
+      dim: "#393939",
+      ink: "#f7f7f7",
+      secondary: "#ababab",
+      tick: "#7d7d7d",
+      disabled: "#727272",
+      active: "#ffffff",
+      ready: "#b4b4b4",
+      unlit: "#414141",
+      normal: background("#191919", "#0c0c0c"),
+      reading: background("#252525", "#151515", true),
+      lit: background("#393939", "#191919"),
+      off: background("#131313"),
+      empty: background("#101010")
+    },
+    midnight: {
+      label: "Minuit",
+      accent: "#72caff",
+      warn: "#ffe278",
+      hot: "#ff685b",
+      dim: "#1e3357",
+      ink: "#eff6ff",
+      secondary: "#a2bade",
+      tick: "#5e7dae",
+      disabled: "#7185a7",
+      active: "#ffad79",
+      ready: "#52e5cf",
+      unlit: "#334561",
+      normal: background("#102346", "#050a1c"),
+      reading: background("#163e73", "#071532", true),
+      lit: background("#532334", "#29132c"),
+      off: background("#0c1428"),
+      empty: background("#060b19")
+    },
+    synthwave: {
+      label: "Synthwave",
+      accent: "#ff87df",
+      warn: "#ffbb58",
+      hot: "#ff5848",
+      dim: "#442355",
+      ink: "#fff2ff",
+      secondary: "#cfb4f1",
+      tick: "#966eb7",
+      disabled: "#967fa9",
+      active: "#ffd36e",
+      ready: "#6cf3fa",
+      unlit: "#543757",
+      normal: background("#30134e", "#100825"),
+      reading: background("#5a185c", "#211049", true),
+      lit: background("#64234a", "#310e32"),
+      off: background("#1b102c"),
+      empty: background("#10091c")
+    },
+    phosphor: {
+      label: "Phosphore",
+      accent: "#99ff55",
+      warn: "#ffe649",
+      hot: "#ff653c",
+      dim: "#21391d",
+      ink: "#e8ffcf",
+      secondary: "#a1c291",
+      tick: "#639057",
+      disabled: "#758e6d",
+      active: "#ffbd55",
+      ready: "#84ef62",
+      unlit: "#374b30",
+      normal: background("#0c1c0b", "#030803"),
+      reading: background("#1e3912", "#071302", true),
+      lit: background("#48300e", "#1d1104"),
+      off: background("#0a1009"),
+      empty: background("#040804")
+    },
+    porcelain: {
+      label: "Porcelaine",
+      accent: "#005a76",
+      warn: "#a25400",
+      hot: "#b40735",
+      dim: "#c4d2d7",
+      ink: "#101f2d",
+      secondary: "#405566",
+      tick: "#658190",
+      disabled: "#647887",
+      active: "#930d2e",
+      ready: "#006744",
+      unlit: "#a1b1b8",
+      normal: background("#fcfcf6", "#e3ecef"),
+      reading: background("#d9faff", "#a8dbe5", true),
+      lit: background("#ffdfd6", "#ffb2a7"),
+      off: background("#d8e1e4"),
+      empty: background("#222d34")
+    }
+  };
+  var panelAccents = {
+    motu: "#7af3e3",
+    mono: "#e5edf1",
+    porcelain: "#92dbea"
+  };
+  var panelAccent = (theme) => panelAccents[theme] ?? themes[theme].accent;
+
+  // src/model.ts
+  var outputs = {
+    monitors12: "Monitoring",
+    headphones1: "Phones #1",
+    headphones2: "Phones #2",
+    line12: "Main Out 1\u20132",
+    line34: "Line Out 3\u20134",
+    line56: "Line Out 5\u20136",
+    line78: "Line Out 7\u20138",
+    line910: "Line Out 9\u201310"
+  };
+  var ids = Object.keys(outputs);
+  var variants = { A: "Rang\xE9es", B: "Colonnes", C: "Compact", D: "Pleine hauteur" };
+  var formats = { original: "Original", display: "\xC9cran d\xE9di\xE9", meters: "Grands vum\xE8tres" };
+  var cornerIndex = 14;
+  var defaults = {
+    format: "original",
+    variant: "D",
+    positions: { A: 0, B: 1, C: 2, D: 4 },
+    theme: "motu",
+    enabled: [...ids],
+    step: 1,
+    repeat: false,
+    ceiling: 0,
+    source: "post",
+    hold: 500
+  };
+  var places = ["Gauche", "Milieu gauche", "Centre", "Milieu droit", "Droite"];
+  var columns = [[0, 2], [1, 2], [2, 1], [2, 2], [3, 2]];
+  var standard = { display: 12, previous: 10, down: 13 };
+  var fullHeight = [
+    { ...standard, previous: 7 },
+    { ...standard, previous: 8, display: 10 },
+    { ...standard, display: 8 },
+    { previous: 5, display: 14, down: 10 },
+    { previous: 6, display: 10, down: 11 }
+  ];
+  var fullHeightReserved = [
+    { previous: 7, display: 2, down: 12 },
+    { previous: 8, display: 10, down: 3 },
+    { previous: 10, display: 8, down: 5 },
+    { previous: 5, display: 1, down: 10 },
+    fullHeight[4]
+  ];
+  function controls(variant, i, mode) {
+    if (variant === "D") return mode === "original" ? fullHeight[i] : fullHeightReserved[i];
+    if (mode === "original") return standard;
+    if (variant === "A") {
+      const display = mode === "meters" ? null : i === 0 ? 8 : 6;
+      return { previous: 10, down: 12, display };
+    }
+    return mode === "display" ? { previous: 10, down: 12, display: [7, 8, 8, 6, 7][i] } : { ...standard, down: [7, 8, 5, 5, 6][i] };
+  }
+  function placements(variant, mode = "original") {
+    const row = variant === "C" ? 1 : 0;
+    const height = variant === "C" ? 1 : variant === "D" ? 3 : 2;
+    const length = mode === "display" ? 3 : 4;
+    const rectangles = variant === "A" ? [[0, length], [5 - length, length]] : variant === "C" ? places.map((_, col) => [col, 1]) : columns;
+    return rectangles.map(([col, span], i) => {
+      const name = variant === "A" ? i ? "Droite" : "Gauche" : places[i];
+      const rightEdge = col + span === 5;
+      const rightTower = variant === "D" && rightEdge;
+      const width = rightTower && mode === "display" ? 1 : span;
+      const sharedBase = rightTower && mode === "meters";
+      const roles = Array(15).fill("empty");
+      for (let y = row; y < row + height; y++) {
+        const cells = sharedBase && y === 2 ? 1 : width;
+        for (let x = col; x < col + cells; x++) roles[y * 5 + x] = "meter";
+      }
+      const { display, previous, down } = controls(variant, i, mode);
+      const mute = rightEdge || i === 1 && (variant === "D" || mode === "meters") ? 0 : 4;
+      roles[mute] = "mute";
+      roles[mute + 5] = "mono";
+      roles[previous] = "previous";
+      roles[previous + 1] = "next";
+      roles[down] = "down";
+      roles[down + 1] = "up";
+      if (display !== null) roles[display] = "display";
+      if (mode !== "original") roles[cornerIndex] = "reserved";
+      const readout = display === null ? [previous, previous + 1] : [display];
+      return { name, row, col, width, height, roles, readout, sharedBase };
+    });
+  }
+
+  // src/render.ts
+  var labels = {
+    monitors12: "MONITOR",
+    headphones1: "PHONES 1",
+    headphones2: "PHONES 2",
+    line12: "MAIN 1\u20132",
+    line34: "LINE 3\u20134",
+    line56: "LINE 5\u20136",
+    line78: "LINE 7\u20138",
+    line910: "LINE 9\u201310"
+  };
+  function key(bg, body = "") {
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 100 100" font-family="Arial, Helvetica, sans-serif" font-weight="700">${bg}${body}</svg>`;
+  }
+  function text(x, y, value, size, color, anchor = "middle") {
+    return `<text x="${x}" y="${y}" fill="${color}" text-anchor="${anchor}" font-size="${size}">${value}</text>`;
+  }
+  function path(d, stroke, width) {
+    return `<path d="${d}" stroke="${stroke}" stroke-width="${width}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  function db(value) {
+    return value <= -100 ? "\u2212\u221E" : String(Math.round(value * 10) / 10).replace("-", "\u2212");
+  }
+  function meter(index2, layout2, config, view) {
+    const p = themes[config.theme];
+    const { levels, peaks } = view;
+    const line = view.output.startsWith("line");
+    if (line || !view.online || !levels) {
+      return text(50, 52, "\u2014", 25, p.secondary) + text(50, 75, line ? "VU N/D" : "SANS TRAME", 12, p.secondary);
+    }
+    const { height, width } = layout2;
+    const row = Math.floor(index2 / 5) - layout2.row, col = index2 % 5 - layout2.col;
+    const horizontal = width >= 3;
+    const section = horizontal ? col : height - 1 - row;
+    const count = !horizontal ? 12 : width === 3 ? 10 : 8;
+    const total = count * (horizontal ? width : height);
+    const range = 60 + config.ceiling;
+    const scale = (fraction) => db(Math.round(-60 + range * fraction));
+    const channel = (ch) => ch ? "R" : "L";
+    const bulb = (ch, j, x, y, w, h) => {
+      const slot = section * count + j;
+      const belowTop = (total - slot - 1) * range / total;
+      const color = belowTop < 6 ? p.hot : belowTop < 18 ? p.warn : p.accent;
+      const fill = slot < Math.round(levels[ch] * total) ? color : slot + 1 === Math.round((peaks?.[ch] ?? 0) * total) ? p.ink : p.dim;
+      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.1" fill="${fill}"/>`;
+    };
+    let svg = "", ticks = "";
+    if (horizontal) {
+      if (!col) svg += text(10, 25, channel(row), 20, p.ink, "start");
+      svg += text(91, 24, scale((col + 1) / width), 14, p.secondary, "end");
+      for (let j = 0; j < count; j++) {
+        const x = 7 + j * 88 / count;
+        const narrow = width === 3;
+        svg += bulb(row, j, x, 34, narrow ? 6.25 : 8.15, 41);
+        ticks += `M${x + (narrow ? 3 : 4)} 81V${j % (count / 2) ? 84 : 89}`;
+      }
+    } else if (height === 1) {
+      for (const ch of [0, 1]) {
+        const x = 16 + ch * 39;
+        svg += text(x + 14, 21, channel(ch), 16, p.ink);
+        for (let j = 0; j < count; j++) svg += bulb(ch, j, x, 85 - j * 5.25, 28, 3.75);
+      }
+    } else if (width === 1 || layout2.sharedBase && section === 0) {
+      svg += text(50, 16, scale((section + 1) / height), 11, p.secondary);
+      svg += text(50, row ? 54 : 59, scale((section + 0.5) / height), 11, p.secondary);
+      if (!section) svg += text(50, 91, "\u221260", 11, p.secondary);
+      for (const ch of [0, 1]) {
+        const x = ch ? 64 : 10;
+        if (!row) svg += text(x + 13, 17, channel(ch), 14, p.ink);
+        for (let j = 0; j < count; j++) svg += bulb(ch, j, x, (8600 - (row ? 735 : 585) * j) / 100, 26, row ? 5.35 : 4.2);
+      }
+    } else {
+      svg += row ? text(82, 17, scale((section + 1) / height), 11, p.secondary) : text(82, 24, channel(col), 19, p.ink);
+      for (let j = 0; j < count; j++) {
+        const y = (8600 - 735 * j) / 100;
+        svg += bulb(col, j, 16, y, 40, 5.35);
+        ticks += `M61 ${y + 2}H${j % 6 ? 65 : 70}`;
+      }
+      svg += section ? text(82, 55, scale((section + 0.5) / height), 11, p.secondary) : text(82, 92, "\u221260", 11, p.secondary);
+    }
+    return svg + (ticks ? path(ticks, p.tick, horizontal ? 1.4 : 1.5) : "");
+  }
+  function renderKey(index2, layout2, config, view) {
+    const p = themes[config.theme];
+    const role = layout2.roles[index2];
+    const monitor = view.output === "monitors12";
+    const gain = view.online ? view.db : null;
+    switch (role) {
+      case "meter":
+        return key(p.normal, meter(index2, layout2, config, view));
+      case "reserved":
+        return key("#211d30", '<rect x="8" y="8" width="84" height="84" rx="13" stroke="#b699ed" stroke-width="2" stroke-dasharray="6 5" fill="none"/>' + text(50, 56, "LIBRE", 18, "#dccaff"));
+      case "mute":
+      case "mono": {
+        const mute = role === "mute";
+        const on = view.online && (mute || monitor) ? view[role] : null;
+        const color = on === null ? p.disabled : on ? p.active : p.ink;
+        const led = on === null ? p.unlit : on ? p.active : p.ready;
+        const icon = mute ? path("M21 36H31L46 23V56L31 44H21Z M59 30L76 49M76 30L59 49", color, 4) : `<g stroke="${color}" stroke-width="4" fill="none"><circle cx="40" cy="40" r="17"/><circle cx="60" cy="40" r="17"/></g>`;
+        return key(
+          on === null ? p.off : on ? p.lit : p.normal,
+          path("M38 11H62", led, 4) + icon + text(50, 82, role.toUpperCase(), 18, color)
+        );
+      }
+      case "display": {
+        const muted = view.online && view.mute;
+        const value = gain === null ? "\u2014" : db(gain);
+        const color = muted ? p.active : gain === null ? p.secondary : p.accent;
+        const status = !view.online ? "HORS LIGNE" : muted ? "MUTE" : monitor && view.mono ? "dB \xB7 MONO" : "dB";
+        return key(
+          muted ? p.lit : gain === null ? p.off : p.reading,
+          text(50, 24, labels[view.output], 15, p.ink) + text(50, 64, value, value.length > 4 ? 31 : 37, color) + text(50, 86, status, 14, color)
+        );
+      }
+      case "previous":
+      case "next": {
+        const arrow = role === "previous" ? "M59 22L39 41L59 60" : "M41 22L61 41L41 60";
+        const icon = path(arrow, config.enabled.length > 1 ? p.ink : p.disabled, 6);
+        if (layout2.readout.length === 1) return key(p.normal, icon + text(50, 84, "SORTIE", 15, p.secondary));
+        if (role === "previous") return key(p.normal, icon + text(50, 84, labels[view.output], 15, p.ink));
+        const value = !view.online ? "HORS LIGNE" : gain === null ? "\u2014" : `${db(gain)} dB`;
+        const color = gain === null ? p.secondary : view.mute ? p.active : p.accent;
+        return key(view.online && view.mute ? p.lit : p.reading, icon + text(50, 84, value, view.online ? 19 : 14, color));
+      }
+      case "down":
+      case "up": {
+        const sign = role === "up" ? "M30 41H70M50 21V61" : "M30 41H70";
+        return key(p.normal, path(sign, gain === null ? p.disabled : p.accent, 6) + text(50, 84, "VOLUME", 14, gain === null ? p.disabled : p.ink));
+      }
+      default:
+        return key(p.empty);
+    }
+  }
+
+  // <stdin>
+  var $ = (id) => document.getElementById(id);
+  var descriptions = { midnight: "Bleu glacier \xB7 bleu nuit", synthwave: "Rose n\xE9on \xB7 violet", phosphor: "Vert citron \xB7 noir for\xEAt", porcelain: "Bleu p\xE9trole \xB7 ivoire", motu: "Turquoise \xB7 graphite", studio: "Ambre \xB7 brun", mono: "Noir et blanc" };
+  var order = Object.keys(descriptions);
+  var fresh = order.slice(0, 4);
+  var selection = new URLSearchParams(location.search).get("variant");
+  if (!order.includes(selection)) selection = "all";
+  var index = 0;
+  var t = 0;
+  var paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var online = true;
+  var mono = false;
+  var volumes = [-18, -26, -32, -21, -19, -24, -36, -15];
+  var mutes = ids.map(() => false);
+  var layout;
+  var cards = [];
+  for (const v of ["D", "A", "B", "C"]) placements(v).forEach(({ name }, i) => $("layout").add(new Option(`${v} \xB7 ${variants[v]} \xB7 ${name}`, v + i)));
+  $("layout").value = "D4";
+  for (const [id, title] of Object.entries(formats)) $("format").add(new Option(title, id));
+  $("picker").add(new Option("Les 4 th\xE8mes", "all"));
+  for (const id of order) $("picker").add(new Option(themes[id].label, id));
+  function choose(id) {
+    selection = id;
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set("variant", id);
+      history.replaceState(null, "", url.href);
+    } catch {
+    }
+    build();
+  }
+  function step(by) {
+    choose(order[selection === "all" ? by > 0 ? 0 : 3 : (order.indexOf(selection) + by + order.length) % order.length]);
+  }
+  $("prev").onclick = () => step(-1);
+  $("next").onclick = () => step(1);
+  $("all").onclick = () => choose("all");
+  $("picker").onchange = (e) => choose(e.target.value);
+  window.addEventListener("keydown", (e) => {
+    if (e.target.matches("input,select,textarea,[contenteditable]") || e.metaKey || e.altKey || e.ctrlKey) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      step(e.key === "ArrowRight" ? 1 : -1);
+    }
+    if (e.key === "Escape") choose("all");
+  });
+  function press(role) {
+    if (role === "next" || role === "previous") index = (index + ids.length + (role === "next" ? 1 : -1)) % ids.length;
+    else if (online) {
+      if (role === "up" || role === "down") volumes[index] = Math.min(0, Math.max(-100, volumes[index] + (role === "up" ? 1 : -1)));
+      if (role === "mute") mutes[index] = !mutes[index];
+      if (role === "mono" && !index) mono = !mono;
+    }
+    render();
+  }
+  function build() {
+    const [variant, pos] = $("layout").value, format = $("format").value;
+    layout = placements(variant, format)[Number(pos)];
+    const all = selection === "all";
+    $("all").setAttribute("aria-pressed", all);
+    $("picker").value = selection;
+    document.documentElement.style.setProperty("--accent", all ? "#94f9da" : panelAccent(selection));
+    $("cards").className = all ? "" : "single";
+    $("cards").replaceChildren();
+    cards = (all ? fresh : [selection]).map((theme) => {
+      const p = themes[theme];
+      const el = document.createElement("article");
+      el.style.setProperty("--a", panelAccent(theme));
+      el.innerHTML = `<div class="row"><button class="choose"><b>0${order.indexOf(theme) + 1}</b>${p.label}</button><div class="swatches">${[p.dim, p.accent, p.warn, p.hot].map((c) => `<i style="--c:${c}"></i>`).join("")}</div></div><div class="deck"></div><footer><span>${descriptions[theme]}</span><button class="zoom">${all ? "Agrandir \u2197" : "Comparer les 4"}</button></footer>`;
+      el.querySelector(".choose").onclick = el.querySelector(".zoom").onclick = () => choose(all ? theme : "all");
+      const deck = el.querySelector(".deck");
+      const keys = layout.roles.map((role) => {
+        const b = document.createElement("button");
+        const name = { mute: "Mute", mono: "Mono", next: "Sortie suivante", previous: "Sortie pr\xE9c\xE9dente", down: "Volume \u2212", up: "Volume +", meter: "Vum\xE8tre", display: "Afficheur", empty: "Vide", reserved: "Libre" }[role];
+        b.setAttribute("aria-label", name);
+        b.disabled = ["meter", "display", "empty", "reserved"].includes(role);
+        b.onclick = () => press(role);
+        const img = new Image();
+        img.alt = "";
+        b.append(img);
+        deck.append(b);
+        return img;
+      });
+      $("cards").append(el);
+      return { config: { ...defaults, theme, variant, format, positions: { ...defaults.positions, [variant]: Number(pos) } }, keys };
+    });
+    render();
+  }
+  function render(metersOnly = false) {
+    const amount = Number($("level").value) / 100;
+    const signal = (s) => Math.min(1, amount * (0.91 + 0.14 * Math.sin(t * 2.7 + s) + 0.085 * Math.cos(t * 7.9 + s) + 0.1 * Math.sin(t * 13.4)));
+    const levels = !online || index >= 3 ? null : mutes[index] ? [0, 0] : [signal(0), signal(1.7)];
+    const view = { output: ids[index], online, db: volumes[index], mono: !index && mono, mute: mutes[index], levels, peaks: levels && levels.map((x) => x ? Math.min(1, x + 0.095) : 0) };
+    if (!metersOnly) {
+      $("pause").textContent = paused ? "\u25B6 Lecture" : "\u2161  Pause";
+      $("state").setAttribute("aria-pressed", !online);
+      $("mono").disabled = !online || index !== 0;
+      $("mute").disabled = !online;
+      $("mono").setAttribute("aria-pressed", online && view.mono);
+      $("mute").setAttribute("aria-pressed", online && view.mute);
+      $("status").textContent = `${outputs[view.output]} \xB7 ${!online ? "Hors ligne" : view.mute ? "MUTE" : (view.db === -100 ? "\u2212\u221E" : view.db) + " dB" + (view.mono ? " \xB7 MONO" : "")}`;
+    }
+    for (const { keys, config } of cards) keys.forEach((img, i) => {
+      const role = layout.roles[i];
+      if (metersOnly && role !== "meter") return;
+      if (["mute", "mono", "up", "down"].includes(role)) img.parentNode.disabled = !online || role === "mono" && index !== 0;
+      const svg = renderKey(i, layout, config, view);
+      if (img.last !== svg) {
+        img.last = svg;
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+    });
+  }
+  $("layout").onchange = $("format").onchange = build;
+  $("pause").onclick = () => {
+    paused = !paused;
+    render();
+  };
+  $("state").onclick = () => {
+    online = !online;
+    render();
+  };
+  $("level").oninput = () => render();
+  $("mute").onclick = () => press("mute");
+  $("mono").onclick = () => press("mono");
+  build();
+  setInterval(() => {
+    if (paused || document.hidden || !online || index >= 3 || mutes[index]) return;
+    t += 0.09;
+    render(true);
+  }, 90);
+})();
+</script></html>
