@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>828 · Nuancier</title>
-<!-- Prototype : quelles palettes restent lisibles sur les touches, y compris en MUTE ? ?variant=volcano|rally|sage -->
+<!-- Prototype : quelles palettes restent lisibles sur les touches, y compris en MUTE ? ?variant=lagoon|sakura|cassette|ultraviolet -->
 <style>
 *{box-sizing:border-box}html{background:#101114;color:#eeeef1;font:14px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color-scheme:dark;--accent:#94f9da}body{margin:0 auto;max-width:1070px;padding:clamp(12px,3vw,30px) clamp(10px,2.4vw,25px) 94px}header,.row,.summary,.strip,nav,.swatches,.tools{display:flex;align-items:center;gap:8px}header,.row,.summary{justify-content:space-between}h1{font-size:clamp(22px,4vw,31px);letter-spacing:-.04em;margin:4px 0 0;font-weight:650}small{color:#a7abb7;font-size:10px;font-weight:650;letter-spacing:.15em}header span{font-size:11px;color:#b9c3cf}.light{width:7px;height:7px;display:inline-block;background:var(--accent);border-radius:100%;margin-right:6px;box-shadow:0 0 9px var(--accent)}button,select{cursor:pointer;color:inherit;font:inherit;border:1px solid #363940;background:#202227;border-radius:9px;padding:8px 11px;font-size:13px;font-weight:550;min-height:34px}button:hover,select:hover{border-color:#9097a3}button:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:3px}button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#181b20}.tools{margin:19px 0 14px;flex-wrap:wrap;border-block:1px solid #ffffff14;padding:12px 0;gap:6px}select{max-width:100%;min-width:0}#state{margin-left:auto}.summary{color:#b4bac2;font-size:12px;flex-wrap:wrap;padding:3px 1px 5px}input{width:105px;accent-color:var(--accent);margin:0;vertical-align:middle}label{display:flex;align-items:center;gap:9px}
 #cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(13px,2.2vw,24px);margin-top:16px}article{min-width:0}.row{margin:0 3px 9px}.choose{background:none;border:none;padding:0;display:flex;align-items:center;gap:9px;font-size:17px;font-weight:630;letter-spacing:-.02em;min-height:24px}.choose:hover{color:var(--a)}.choose b{font:11px ui-monospace,monospace;color:#828798}.swatches{gap:4px}.swatches i{width:17px;height:10px;border-radius:3px;background:var(--c)}.deck{padding:4.5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1vw,12px);border:1px solid #484a51;border-radius:5% / 8%;background:linear-gradient(155deg,#303238,#16171c 70%);box-shadow:inset 0 2px 3px #ffffff12,0 5px 0 #07080a,0 10px 18px #0004}.deck button{border:0;display:block;position:relative;padding:0;min-height:0;aspect-ratio:1;border-radius:19%;box-shadow:0 0 0 2px #060609,0 3px 1px 1px #000b;background:#090a0d;overflow:hidden}.deck button:enabled:hover{box-shadow:0 0 0 1px var(--a)}.deck button:active:enabled{transform:translateY(2px)}.deck button:disabled{cursor:default}img{display:block;width:100%;height:auto;pointer-events:none}.deck button:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff16,inset 0 2px 3px #ffffff09}article footer{padding:14px 3px 4px;display:flex;justify-content:space-between;align-items:center;color:#aaaeba;font-size:12px}.zoom{background:none;padding:0;min-height:20px;font-size:12px;color:var(--a);border:none}.zoom:hover{text-decoration:underline}#cards.single{display:block;max-width:630px;margin:17px auto}.single .deck{gap:clamp(6px,1.8vw,15px)}.single .choose{color:var(--a);font-size:21px}
@@ -7,13 +7,14 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
 @media(max-width:640px){#cards{grid-template-columns:1fr;gap:18px}.deck{gap:2.5% 2.5%;padding-bottom:5.5%}.tools>*{flex:1 1 auto;padding-inline:6px;font-size:12px}header span{font-size:10px}.tools{margin-top:13px}#state{margin:0}#cards.single{margin-top:16px}nav{bottom:8px}nav button{padding-inline:8px}#picker{width:127px;font-size:12px}}@media(max-width:390px){header span{max-width:85px;text-align:right}.summary{font-size:11px}input{width:86px}.tools select{width:44%}.swatches i{width:14px}nav{gap:2px}nav button.arrow{width:30px}}
 @media(min-width:641px){body{max-width:clamp(660px,calc(148vh - 515px),1070px);padding-top:16px}.tools{margin:12px 0 8px;padding:8px 0}#cards{gap:16px;margin-top:12px}.row{margin-bottom:7px}.deck{gap:clamp(6px,1vh,12px)}#hint{margin-top:8px}}
 .reference{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#c0c3cd;margin:12px 0}.reference select{background:#181b20;padding:5px 8px;min-height:28px}.reference button{font-size:12px;min-height:28px;padding:4px 8px}.reference[hidden]{display:none}#cards article:last-child .choose b{color:#94f9da}
+#view button,#view select{font-size:13px;padding:7px 10px}#view select{margin-left:auto;color:var(--accent);font-weight:600}#cards article:last-child .choose b{color:#8f95a0}.reference[hidden],select[hidden]{display:none}#hint{padding-bottom:18px}#picker{width:140px}@media(max-width:600px){#view select{margin:0;width:100%}#view button{font-size:12px;padding:6px;flex:1}#view{gap:4px}.tools{margin-top:7px}.tools select{width:44%}.swatches{gap:2px}.swatches i{width:11px}#picker{width:120px}}
 </style>
-<header><div><small>MOTU 828 &nbsp; / &nbsp; STREAM DECK</small><h1>Trois nouvelles palettes</h1></div><span><i class="light"></i>Signal simulé</span></header>
+<header><div><small>MOTU 828 &nbsp; / &nbsp; STREAM DECK</small><h1>Un thème, quatre styles</h1></div><span><i class="light"></i>Signal simulé</span></header>
 <div class="tools"><select id="layout" aria-label="Disposition"></select><select id="format" aria-label="Format"></select><button id="state" aria-pressed="false">Hors ligne</button><button id="mute" aria-pressed="false">Mute</button><button id="mono" aria-pressed="false">Mono</button><button id="pause">Ⅱ &nbsp;Pause</button></div>
 <div class="summary"><span id="status"></span><label>Signal <input id="level" type="range" min="0" max="100" value="84"></label></div>
-<div class="reference" id="refs">Comparer avec <select id="reference" aria-label="Thème de référence"></select><button id="first">Les 4 premières</button><button id="second">Les 3 nouvelles</button></div><div id="cards"></div><p id="hint">Clique sur les touches pour simuler un appui. <b>Aucune connexion à la carte.</b></p>
+<div class="reference" id="view"><button id="compareStyles">Comparer les styles</button><button id="compareColors">Comparer les couleurs</button><select id="color" aria-label="Couleur commune"></select><select id="style" aria-label="Style commun" hidden></select></div><div class="reference" id="refs"><button id="third">Les 4 nouvelles</button><button id="second">Volcan et cie</button><button id="first">Minuit et cie</button><button id="base">Originaux</button></div><div id="cards"></div><p id="hint">Clique sur les touches pour simuler un appui. <b>Aucune connexion à la carte.</b></p>
 <nav><button class="arrow" id="prev" aria-label="Thème précédent">←</button><select id="picker" aria-label="Thème"></select><button class="arrow" id="next" aria-label="Thème suivant">→</button><button id="all" aria-pressed="true">Comparer</button></nav><script>(() => {
-  // ../../../../../../private/tmp/828-themes.o14Yjgxl/second/src/themes.ts
+  // ../../../../../../private/tmp/828-themes.o14Yjgxl/styles/src/themes.ts
   function background(from, to, linear = false) {
     const rect = (fill) => `<rect width="100" height="100" fill="${fill}"/>`;
     if (!to) return rect(from);
@@ -41,6 +42,82 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
   };
   var studio = background("#281e14", "#120f0a", true);
   var themes = {
+    lagoon: {
+      label: "Lagune",
+      accent: "#55ffe9",
+      warn: "#fff084",
+      hot: "#ff6951",
+      dim: "#10686c",
+      ink: "#effff8",
+      secondary: "#aceada",
+      tick: "#69c6bc",
+      disabled: "#80aca8",
+      active: "#fff7dd",
+      ready: "#bdff65",
+      unlit: "#4c8180",
+      normal: background("#006e75", "#003c44"),
+      reading: background("#ffa88a", "#ff8666", true),
+      lit: background("#b02f29", "#7f1314"),
+      off: background("#133c40"),
+      empty: background("#052f38")
+    },
+    sakura: {
+      label: "Sakura",
+      accent: "#a40040",
+      warn: "#995000",
+      hot: "#dd1a06",
+      dim: "#e8b6c1",
+      ink: "#46142d",
+      secondary: "#763453",
+      tick: "#b16c87",
+      disabled: "#915872",
+      active: "#fffaf3",
+      ready: "#006456",
+      unlit: "#ce91aa",
+      normal: background("#fff3e7", "#ffd4de"),
+      reading: background("#cb0542", "#960039", true),
+      lit: background("#4d1837", "#2d0b1c"),
+      off: background("#f6dbe0"),
+      empty: background("#632339")
+    },
+    cassette: {
+      label: "Cassette",
+      accent: "#ff8a36",
+      warn: "#ffde55",
+      hot: "#ff5047",
+      dim: "#444543",
+      ink: "#fffbe8",
+      secondary: "#dfdac7",
+      tick: "#9d988b",
+      disabled: "#969897",
+      active: "#fff8eb",
+      ready: "#98e485",
+      unlit: "#52575a",
+      normal: background("#353533", "#141415"),
+      reading: background("#cae099", "#a6bb71", true),
+      lit: background("#c1380d", "#962507"),
+      off: background("#232322"),
+      empty: background("#212120")
+    },
+    ultraviolet: {
+      label: "Ultraviolet",
+      accent: "#34105d",
+      warn: "#824000",
+      hot: "#ae0630",
+      dim: "#ac93da",
+      ink: "#240b47",
+      secondary: "#442268",
+      tick: "#6f50a1",
+      disabled: "#695489",
+      active: "#faffad",
+      ready: "#4114a1",
+      unlit: "#9881b6",
+      normal: background("#dfcaff", "#b99dfa"),
+      reading: background("#e8ff67", "#bded2b", true),
+      lit: background("#641070", "#450657"),
+      off: background("#c9b8e4"),
+      empty: background("#30175a")
+    },
     volcano: {
       label: "Volcan",
       accent: "#ff8238",
@@ -208,6 +285,8 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     }
   };
   var panelAccents = {
+    ultraviolet: "#d6bbff",
+    sakura: "#ff99bb",
     sage: "#c6e9b9",
     motu: "#7af3e3",
     mono: "#e5edf1",
@@ -215,7 +294,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
   };
   var panelAccent = (theme) => panelAccents[theme] ?? themes[theme].accent;
 
-  // ../../../../../../private/tmp/828-themes.o14Yjgxl/second/src/model.ts
+  // ../../../../../../private/tmp/828-themes.o14Yjgxl/styles/src/model.ts
   var outputs = {
     monitors12: "Monitoring",
     headphones1: "Phones #1",
@@ -259,33 +338,33 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     { previous: 5, display: 1, down: 10 },
     fullHeight[4]
   ];
-  function controls(variant, i, mode) {
-    if (variant === "D") return mode === "original" ? fullHeight[i] : fullHeightReserved[i];
-    if (mode === "original") return standard;
+  function controls(variant, i, mode2) {
+    if (variant === "D") return mode2 === "original" ? fullHeight[i] : fullHeightReserved[i];
+    if (mode2 === "original") return standard;
     if (variant === "A") {
-      const display = mode === "meters" ? null : i === 0 ? 8 : 6;
+      const display = mode2 === "meters" ? null : i === 0 ? 8 : 6;
       return { previous: 10, down: 12, display };
     }
-    return mode === "display" ? { previous: 10, down: 12, display: [7, 8, 8, 6, 7][i] } : { ...standard, down: [7, 8, 5, 5, 6][i] };
+    return mode2 === "display" ? { previous: 10, down: 12, display: [7, 8, 8, 6, 7][i] } : { ...standard, down: [7, 8, 5, 5, 6][i] };
   }
-  function placements(variant, mode = "original") {
+  function placements(variant, mode2 = "original") {
     const row = variant === "C" ? 1 : 0;
     const height = variant === "C" ? 1 : variant === "D" ? 3 : 2;
-    const length = mode === "display" ? 3 : 4;
+    const length = mode2 === "display" ? 3 : 4;
     const rectangles = variant === "A" ? [[0, length], [5 - length, length]] : variant === "C" ? places.map((_, col) => [col, 1]) : columns;
     return rectangles.map(([col, span], i) => {
       const name = variant === "A" ? i ? "Droite" : "Gauche" : places[i];
       const rightEdge = col + span === 5;
       const rightTower = variant === "D" && rightEdge;
-      const width = rightTower && mode === "display" ? 1 : span;
-      const sharedBase = rightTower && mode === "meters";
+      const width = rightTower && mode2 === "display" ? 1 : span;
+      const sharedBase = rightTower && mode2 === "meters";
       const roles = Array(15).fill("empty");
       for (let y = row; y < row + height; y++) {
         const cells = sharedBase && y === 2 ? 1 : width;
         for (let x = col; x < col + cells; x++) roles[y * 5 + x] = "meter";
       }
-      const { display, previous, down } = controls(variant, i, mode);
-      const mute = rightEdge || i === 1 && (variant === "D" || mode === "meters") ? 0 : 4;
+      const { display, previous, down } = controls(variant, i, mode2);
+      const mute = rightEdge || i === 1 && (variant === "D" || mode2 === "meters") ? 0 : 4;
       roles[mute] = "mute";
       roles[mute + 5] = "mono";
       roles[previous] = "previous";
@@ -293,13 +372,13 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
       roles[down] = "down";
       roles[down + 1] = "up";
       if (display !== null) roles[display] = "display";
-      if (mode !== "original") roles[cornerIndex] = "reserved";
+      if (mode2 !== "original") roles[cornerIndex] = "reserved";
       const readout = display === null ? [previous, previous + 1] : [display];
       return { name, row, col, width, height, roles, readout, sharedBase };
     });
   }
 
-  // ../../../../../../private/tmp/828-themes.o14Yjgxl/second/src/render.ts
+  // ../../../../../../private/tmp/828-themes.o14Yjgxl/styles/src/render.ts
   var labels = {
     monitors12: "MONITOR",
     headphones1: "PHONES 1",
@@ -322,6 +401,81 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
   function db(value) {
     return value <= -100 ? "\u2212\u221E" : String(Math.round(value * 10) / 10).replace("-", "\u2212");
   }
+  function disc(x, y, r, fill) {
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+  }
+  function box(x, y, w, h, fill, r = 2) {
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
+  }
+  function needle(p, v, ch) {
+    const pos = (n, r) => [50 + Math.sin((n - 0.5) * 1.78) * r, 74 - Math.cos((n - 0.5) * 1.78) * r];
+    let svg = "";
+    for (let i = 0; i <= 20; i++) {
+      const [x, y] = pos(i / 20, 52), [a2, b2] = pos(i / 20, i % 5 ? 47 : 41);
+      svg += path(`M${x} ${y}L${a2} ${b2}`, i >= 18 ? p.hot : i >= 14 ? p.warn : p.ink, i % 5 ? 1.6 : 2.8);
+    }
+    const [a, b] = pos(v, 44);
+    return svg + path(`M50 74L${a} ${b}`, p.accent, 3.8) + disc(50, 74, 6, p.ink) + disc(50, 74, 3, p.dim) + text(50, 16, ch, 14, p.ink) + text(15, 61, "\u2212", 15, p.secondary) + text(85, 61, "+", 15, p.secondary) + text(50, 93, "VU", 11, p.secondary);
+  }
+  function alternative(i, l, c, v, p) {
+    const row = Math.floor(i / 5) - l.row, col = i % 5 - l.col, h = l.width >= 3;
+    const shared = l.width === 1 || l.sharedBase && row === 2, channel = h ? row : col;
+    const { levels, peaks } = v;
+    const name = (ch) => ch ? "R" : "L";
+    const dbText = (value) => value <= 0 ? "\u2212\u221E" : db(Math.round(value * 60 - 60));
+    const color = (value) => value > 0.9 ? p.hot : value > 0.7 ? p.warn : p.accent;
+    if (c.style === "dial") {
+      if (l.height === 1 && !h) return [0, 1].map((ch) => `<g transform="translate(${ch * 46 + 4} 21) scale(.46 .61)">${needle(p, levels[ch], name(ch))}</g>`).join("");
+      if (l.width === 1 && row < 2) return needle(p, levels[row], name(row));
+      if (l.width !== 1 && (h ? col === 0 : row === 0)) return needle(p, levels[channel], name(channel));
+      if (shared) return [0, 1].map((ch) => text(18, 34 + ch * 44, name(ch), 16, p.secondary) + text(60, 36 + ch * 44, dbText(levels[ch]), 25, p.accent)).join("");
+      if (!h && row === l.height - 1 || h && col === l.width - 1) return text(50, 24, name(channel) + " \xB7 CR\xCATE", 13, p.secondary) + text(50, 65, dbText(peaks[channel]), 38, color(peaks[channel])) + text(50, 84, "dB", 14, p.secondary);
+      const n2 = h ? l.width - 2 : 1, section2 = h ? col - 1 : 0;
+      let bars = "";
+      for (let j = 0; j < 12; j++) {
+        const pos = (section2 * 12 + j + 0.5) / (12 * n2);
+        bars += box(8 + j * 7, 33, 5.1, 37, pos < levels[channel] ? color(pos) : p.dim, 1);
+      }
+      return text(50, 23, name(channel) + " \xB7 NIVEAU", 13, p.secondary) + bars + text(50, 89, dbText(levels[channel]) + " dB", 14, p.ink);
+    }
+    const section = h ? col : l.height - row - 1, n = h ? l.width : l.height;
+    const clamp = (f) => Math.max(0, Math.min(1, f * n - section));
+    let svg = "";
+    for (const ch of shared ? [0, 1] : [channel]) {
+      const x = shared ? 29 + 42 * ch : 50;
+      const start = !row && !h ? 23 : 8, end = 92;
+      if (!row && !h) svg += text(x, 17, name(ch), 15, p.ink);
+      if (h && !col) svg += text(15, 22, name(ch), 15, p.ink);
+      if (c.style === "dots") {
+        const count = h ? 8 : 9, across = shared ? 3 : 5;
+        for (let j = 0; j < count; j++) {
+          const point = (section + (j + 0.5) / count) / n, lit = point < levels[ch], peak = peaks[ch] > 0 && Math.ceil(peaks[ch] * n * count) - 1 === section * count + j;
+          for (let k = 0; k < across; k++) {
+            const shift = (k - (across - 1) / 2) * (h ? 12 : shared ? 9 : 11);
+            const a = h ? 11 + j * 11 : x + shift, b = h ? 53 + shift : end - 4 - j * (end - start - 8) / (count - 1);
+            const col2 = lit ? color(point) : peak ? p.ink : p.dim;
+            svg += disc(a, b, h ? 4.45 : 3.72, col2);
+            if (lit) svg += `<g opacity=".55">${disc(a - 1, b - 1, 1.15, "#fff")}</g>`;
+          }
+        }
+      } else {
+        const w = shared ? 16 : 25, len = h ? 86 : end - start;
+        const rect = (a, b, fill) => h ? box(7 + len * a, 38, len * (b - a), w, fill, 0) : box(x - w / 2, end - len * b, w, len * (b - a), fill, 0);
+        svg += rect(0, 1, p.dim);
+        for (const [lo, hi, fill] of [[0, 0.7, p.accent], [0.7, 0.9, p.warn], [0.9, 1, p.hot]]) {
+          const a = clamp(lo), b = clamp(Math.min(levels[ch], hi));
+          if (b > a) svg += rect(a, b, fill);
+        }
+        const peak = peaks[ch] * n - section;
+        if (peak > 0 && peak <= 1) svg += rect(Math.max(0, peak - 0.035), peak, p.ink);
+        if (!shared) {
+          const label = dbText((section + 1) / n);
+          svg += h ? text(92, 84, label, 13, p.secondary, "end") : text(80, 24, label, 12, p.secondary);
+        }
+      }
+    }
+    return svg;
+  }
   function meter(index2, layout2, config, view) {
     const p = themes[config.theme];
     const { levels, peaks } = view;
@@ -329,6 +483,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     if (line || !view.online || !levels) {
       return text(50, 52, "\u2014", 25, p.secondary) + text(50, 75, line ? "VU N/D" : "SANS TRAME", 12, p.secondary);
     }
+    if (config.style && config.style !== "classic") return alternative(index2, layout2, config, view, p);
     const { height, width } = layout2;
     const row = Math.floor(index2 / 5) - layout2.row, col = index2 % 5 - layout2.col;
     const horizontal = width >= 3;
@@ -385,9 +540,30 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     const role = layout2.roles[index2];
     const base = themes[config.theme];
     const display = role === "display" || role === "next" && layout2.readout.length === 2;
-    const p = display && view.online && !view.mute && view.db !== null && config.theme === "rally" ? { ...base, ink: "#061f6e", accent: "#061f6e" } : display && view.online && !view.mute && view.db !== null && config.theme === "sage" ? { ...base, ink: "#ffe3d9", accent: "#d8ffb4" } : display && view.online && view.mute ? { ...base, ink: base.active } : base;
+    const displayInk = { lagoon: "#442023", sakura: "#fff8e9", cassette: "#27311b", ultraviolet: "#351264" }[config.theme];
+    const nav = role === "previous" || role === "next";
+    const volume = role === "up" || role === "down";
+    const p = display && view.online && !view.mute && view.db !== null && displayInk ? { ...base, ink: displayInk, accent: displayInk } : !display && (nav || volume) && config.theme === "cassette" ? { ...base, normal: nav ? '<rect width="100" height="100" fill="#e3d6b8"/>' : '<rect width="100" height="100" fill="#ff8136"/>', ink: "#282420", secondary: "#37312b", accent: "#271912", disabled: "#685748" } : !display && (nav || volume) && config.theme === "ultraviolet" ? { ...base, normal: '<rect width="100" height="100" fill="#5226b7"/>', ink: "#ffffff", secondary: "#eadbff", accent: "#dcff52", disabled: "#b196db" } : !display && volume && config.theme === "lagoon" ? { ...base, normal: '<rect width="100" height="100" fill="#54ebcf"/>', ink: "#00373e", accent: "#00373e", disabled: "#407671" } : display && view.online && !view.mute && view.db !== null && config.theme === "rally" ? { ...base, ink: "#061f6e", accent: "#061f6e" } : display && view.online && !view.mute && view.db !== null && config.theme === "sage" ? { ...base, ink: "#ffe3d9", accent: "#d8ffb4" } : display && view.online && view.mute ? { ...base, ink: base.active } : base;
     const monitor = view.output === "monitors12";
     const gain = view.online ? view.db : null;
+    const style = config.style, thin = style === "line", dots = style === "dots", dial = style === "dial";
+    if ((thin || dots || dial) && (volume || nav) && !(nav && layout2.readout.length === 2)) {
+      const color = volume ? gain === null ? p.disabled : p.accent : p.ink;
+      const label = volume ? "VOLUME" : "SORTIE";
+      const center = thin ? 50 : 40;
+      const sign = volume ? "M30 0H70" + (role === "up" ? "M50 -20V20" : "") : role === "previous" ? "M60 -19L40 0L60 19" : "M40 -19L60 0L40 19";
+      const symbol = `<g transform="translate(0 ${center})">${path(sign, color, thin ? 4.5 : 6)}</g>`;
+      if (thin) return key(p.normal, `<circle cx="50" cy="50" r="37" fill="none" stroke="${color}" stroke-width="2" opacity=".48"/>` + symbol);
+      if (dots) {
+        let shape = "";
+        for (let x = -3; x <= 3; x++) for (let y = -3; y <= 3; y++) {
+          const lit = volume ? y === 0 || role === "up" && x === 0 : x === (role === "previous" ? 1 : -1) * (Math.abs(y) - 1);
+          if (lit) shape += disc(50 + x * 8.6, 38 + y * 8.6, 3.8, color);
+        }
+        return key(p.normal, shape + text(50, 87, label, 14, p.ink));
+      }
+      return key(p.normal, `<circle cx="50" cy="40" r="30" stroke="${color}" stroke-width="3" fill="none"/>` + symbol + text(50, 89, label, 13, p.ink));
+    }
     switch (role) {
       case "meter":
         return key(p.normal, meter(index2, layout2, config, view));
@@ -400,6 +576,8 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
         const color = on === null ? p.disabled : on ? p.active : p.ink;
         const led = on === null ? p.unlit : on ? p.active : p.ready;
         const icon = mute ? path("M21 36H31L46 23V56L31 44H21Z M59 30L76 49M76 30L59 49", color, 4) : `<g stroke="${color}" stroke-width="4" fill="none"><circle cx="40" cy="40" r="17"/><circle cx="60" cy="40" r="17"/></g>`;
+        if (thin) return key(on === null ? p.off : on ? p.lit : p.normal, box(38, 20, 24, 5, led) + text(50, 60, role.toUpperCase(), 21, color) + text(50, 82, on === null ? "\u2014" : on ? "ON" : "OFF", 12, color));
+        if (dots || dial) return key(on === null ? p.off : on ? p.lit : p.normal, disc(50, 26, 10, led) + disc(47, 23, 3, p.ink) + text(50, 65, role.toUpperCase(), 22, color) + text(50, 84, on === null ? "\u2014" : on ? "ON" : "OFF", 12, color));
         return key(
           on === null ? p.off : on ? p.lit : p.normal,
           path("M38 11H62", led, 4) + icon + text(50, 82, role.toUpperCase(), 18, color)
@@ -410,6 +588,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
         const value = gain === null ? "\u2014" : db(gain);
         const color = muted ? p.active : gain === null ? p.secondary : p.accent;
         const status = !view.online ? "HORS LIGNE" : muted ? "MUTE" : monitor && view.mono ? "dB \xB7 MONO" : "dB";
+        if (dial || dots) return key(muted ? p.lit : gain === null ? p.off : p.reading, text(50, 23, labels[view.output], 15, p.ink) + path("M12 30H88", color, 1) + `<g style="font-family:monospace">${text(50, 67, value, 36, color)}</g>` + text(50, 86, status, 14, color));
         return key(
           muted ? p.lit : gain === null ? p.off : p.reading,
           text(50, 24, labels[view.output], 15, p.ink) + text(50, 64, value, value.length > 4 ? 31 : 37, color) + text(50, 86, status, 14, color)
@@ -437,12 +616,38 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
 
   // <stdin>
   var $ = (id) => document.getElementById(id);
-  var descriptions = { volcano: "Orange lave \xB7 rouge braise", rally: "Jaune vif \xB7 bleu \xE9lectrique", sage: "Vert sauge \xB7 prune", midnight: "Bleu glacier \xB7 bleu nuit", synthwave: "Rose n\xE9on \xB7 violet", phosphor: "Vert citron \xB7 noir for\xEAt", porcelain: "Bleu p\xE9trole \xB7 ivoire", motu: "Turquoise \xB7 graphite", studio: "Ambre \xB7 brun", mono: "Noir et blanc" };
+  var descriptions = { lagoon: "Turquoise \xB7 corail", sakura: "Rose poudr\xE9 \xB7 cerise", cassette: "Cr\xE8me \xB7 orange \xB7 LCD", ultraviolet: "Lilas \xB7 citron vert", volcano: "Orange lave \xB7 rouge braise", rally: "Jaune vif \xB7 bleu \xE9lectrique", sage: "Vert sauge \xB7 prune", midnight: "Bleu glacier \xB7 bleu nuit", synthwave: "Rose n\xE9on \xB7 violet", phosphor: "Vert citron \xB7 noir for\xEAt", porcelain: "Bleu p\xE9trole \xB7 ivoire", motu: "Turquoise \xB7 graphite", studio: "Ambre \xB7 brun", mono: "Noir et blanc" };
   var order = Object.keys(descriptions);
-  var fresh = order.slice(0, 3);
-  var group = "second";
-  var selection = new URLSearchParams(location.search).get("variant");
-  if (!order.includes(selection)) selection = "all";
+  var groups = { third: order.slice(0, 4), second: [...order.slice(4, 7), "motu"], first: order.slice(7, 11), base: order.slice(11) };
+  var group = "third";
+  var styles = { classic: "Original", dots: "Matrice LED", dial: "\xC0 aiguilles", line: "Minimal" };
+  var info = { classic: "Segments et graduations", dots: "Diodes rondes \xB7 boutons pixel", dial: "Cadran \xB7 niveau \xB7 cr\xEAte", line: "Barres continues \xB7 traits fins" };
+  var byStyle = true;
+  var selection = "all";
+  for (const id of order) $("color").add(new Option(themes[id].label, id));
+  $("color").value = "cassette";
+  for (const [id, title] of Object.entries(styles)) $("style").add(new Option(title, id));
+  function mode(flag, focus = "all") {
+    byStyle = flag;
+    $("color").hidden = !flag;
+    $("style").hidden = flag;
+    $("refs").hidden = flag;
+    $("compareStyles").setAttribute("aria-pressed", flag);
+    $("compareColors").setAttribute("aria-pressed", !flag);
+    $("picker").replaceChildren(new Option("Vue group\xE9e", "all"));
+    for (const id of flag ? Object.keys(styles) : order) $("picker").add(new Option(flag ? styles[id] : themes[id].label, id));
+    choose(focus);
+  }
+  $("compareStyles").onclick = () => {
+    if (!byStyle && selection !== "all") $("color").value = selection;
+    mode(true);
+  };
+  $("compareColors").onclick = () => {
+    if (byStyle && selection !== "all") $("style").value = selection;
+    group = Object.keys(groups).find((k) => groups[k].includes($("color").value)) || "third";
+    mode(false);
+  };
+  $("color").onchange = $("style").onchange = () => build();
   var index = 0;
   var t = 0;
   var paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -455,18 +660,11 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
   for (const v of ["D", "A", "B", "C"]) placements(v).forEach(({ name }, i) => $("layout").add(new Option(`${v} \xB7 ${variants[v]} \xB7 ${name}`, v + i)));
   $("layout").value = "D4";
   for (const [id, title] of Object.entries(formats)) $("format").add(new Option(title, id));
-  for (const id of order.slice(3)) $("reference").add(new Option(themes[id].label, id));
-  $("reference").value = "motu";
-  $("reference").onchange = () => {
-    group = "second";
-    choose("all");
-  };
-  for (const key2 of ["first", "second"]) $(key2).onclick = () => {
+  var titles = { first: "Minuit, Synthwave, Phosphore et Porcelaine", second: "Volcan, Rallye et Sauge", third: "Quatre nouvelles palettes", base: "Les trois th\xE8mes d\u2019origine" };
+  for (const key2 of Object.keys(groups)) $(key2).onclick = () => {
     group = key2;
     choose("all");
   };
-  $("picker").add(new Option("Vue group\xE9e", "all"));
-  for (const id of order) $("picker").add(new Option(themes[id].label, id));
   function choose(id) {
     selection = id;
     try {
@@ -478,7 +676,8 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     build();
   }
   function step(by) {
-    choose(order[selection === "all" ? group === "second" ? by > 0 ? 0 : 2 : by > 0 ? 3 : 6 : (order.indexOf(selection) + by + order.length) % order.length]);
+    const list = byStyle ? Object.keys(styles) : order;
+    choose(selection === "all" ? (byStyle ? list : groups[group]).at(by > 0 ? 0 : -1) : list[(list.indexOf(selection) + by + list.length) % list.length]);
   }
   $("prev").onclick = () => step(-1);
   $("next").onclick = () => step(1);
@@ -505,20 +704,21 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     const [variant, pos] = $("layout").value, format = $("format").value;
     layout = placements(variant, format)[Number(pos)];
     const all = selection === "all";
-    const series = group === "first" ? order.slice(3, 7) : [...fresh, $("reference").value];
-    for (const key2 of ["first", "second"]) $(key2).setAttribute("aria-pressed", all && group === key2);
-    document.querySelector("h1").textContent = all ? group === "first" ? "Les quatre premi\xE8res palettes" : "Trois nouvelles palettes" : themes[selection].label;
+    const series = byStyle ? Object.keys(styles) : groups[group];
+    for (const key2 of Object.keys(groups)) $(key2).setAttribute("aria-pressed", all && group === key2);
+    document.querySelector("h1").textContent = byStyle ? all ? "Un th\xE8me, quatre styles" : styles[selection] + " \xB7 " + themes[$("color").value].label : all ? titles[group] : themes[selection].label;
     $("all").setAttribute("aria-pressed", all);
     $("picker").value = selection;
-    document.documentElement.style.setProperty("--accent", all ? "#94f9da" : panelAccent(selection));
+    document.documentElement.style.setProperty("--accent", byStyle ? panelAccent($("color").value) : all ? "#94f9da" : panelAccent(selection));
     $("cards").className = all ? "" : "single";
     $("cards").replaceChildren();
-    cards = (all ? series : [selection]).map((theme) => {
+    cards = (all ? series : [selection]).map((id) => {
+      const theme = byStyle ? $("color").value : id, style = byStyle ? id : $("style").value;
       const p = themes[theme];
       const el = document.createElement("article");
       el.style.setProperty("--a", panelAccent(theme));
-      el.innerHTML = `<div class="row"><button class="choose"><b>${all && group === "second" && theme === series[3] ? "R\xC9F." : String(order.indexOf(theme) + 1).padStart(2, "0")}</b>${p.label}</button><div class="swatches">${[p.dim, p.accent, p.warn, p.hot].map((c) => `<i style="--c:${c}"></i>`).join("")}</div></div><div class="deck"></div><footer><span>${descriptions[theme]}</span><button class="zoom">${all ? "Agrandir \u2197" : "Comparer"}</button></footer>`;
-      el.querySelector(".choose").onclick = el.querySelector(".zoom").onclick = () => choose(all ? theme : "all");
+      el.innerHTML = `<div class="row"><button class="choose"><b>${byStyle ? "0" + (series.indexOf(id) + 1) : all && group === "second" && theme === series[3] ? "R\xC9F." : String(order.indexOf(theme) + 1).padStart(2, "0")}</b>${byStyle ? styles[style] : p.label}</button><div class="swatches">${[p.dim, p.accent, p.warn, p.hot].map((c) => `<i style="--c:${c}"></i>`).join("")}</div></div><div class="deck"></div><footer><span>${byStyle ? info[style] : descriptions[theme]}</span><button class="zoom">${all ? "Agrandir \u2197" : "Comparer"}</button></footer>`;
+      el.querySelector(".choose").onclick = el.querySelector(".zoom").onclick = () => choose(all ? id : "all");
       const deck = el.querySelector(".deck");
       const keys = layout.roles.map((role) => {
         const b = document.createElement("button");
@@ -533,7 +733,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
         return img;
       });
       $("cards").append(el);
-      return { config: { ...defaults, theme, variant, format, positions: { ...defaults.positions, [variant]: Number(pos) } }, keys };
+      return { config: { ...defaults, theme, style, variant, format, positions: { ...defaults.positions, [variant]: Number(pos) } }, keys };
     });
     render();
   }
@@ -574,7 +774,8 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
   $("level").oninput = () => render();
   $("mute").onclick = () => press("mute");
   $("mono").onclick = () => press("mono");
-  build();
+  var param = new URLSearchParams(location.search).get("variant");
+  mode(!order.includes(param), order.includes(param) || Object.hasOwn(styles, param) ? param : "all");
   setInterval(() => {
     if (paused || document.hidden || !online || index >= 3 || mutes[index]) return;
     t += 0.09;
