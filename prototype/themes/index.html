@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>828 · Nuancier</title>
-<!-- Prototype : quelles palettes restent lisibles sur les touches, y compris en MUTE ? ?variant=lagoon|sakura|cassette|ultraviolet -->
+<!-- Prototype : quelles palettes restent lisibles sur les touches, y compris en MUTE ? ?variant=orbit|trace|chevron|tape -->
 <style>
 *{box-sizing:border-box}html{background:#101114;color:#eeeef1;font:14px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color-scheme:dark;--accent:#94f9da}body{margin:0 auto;max-width:1070px;padding:clamp(12px,3vw,30px) clamp(10px,2.4vw,25px) 94px}header,.row,.summary,.strip,nav,.swatches,.tools{display:flex;align-items:center;gap:8px}header,.row,.summary{justify-content:space-between}h1{font-size:clamp(22px,4vw,31px);letter-spacing:-.04em;margin:4px 0 0;font-weight:650}small{color:#a7abb7;font-size:10px;font-weight:650;letter-spacing:.15em}header span{font-size:11px;color:#b9c3cf}.light{width:7px;height:7px;display:inline-block;background:var(--accent);border-radius:100%;margin-right:6px;box-shadow:0 0 9px var(--accent)}button,select{cursor:pointer;color:inherit;font:inherit;border:1px solid #363940;background:#202227;border-radius:9px;padding:8px 11px;font-size:13px;font-weight:550;min-height:34px}button:hover,select:hover{border-color:#9097a3}button:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:3px}button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#181b20}.tools{margin:19px 0 14px;flex-wrap:wrap;border-block:1px solid #ffffff14;padding:12px 0;gap:6px}select{max-width:100%;min-width:0}#state{margin-left:auto}.summary{color:#b4bac2;font-size:12px;flex-wrap:wrap;padding:3px 1px 5px}input{width:105px;accent-color:var(--accent);margin:0;vertical-align:middle}label{display:flex;align-items:center;gap:9px}
 #cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(13px,2.2vw,24px);margin-top:16px}article{min-width:0}.row{margin:0 3px 9px}.choose{background:none;border:none;padding:0;display:flex;align-items:center;gap:9px;font-size:17px;font-weight:630;letter-spacing:-.02em;min-height:24px}.choose:hover{color:var(--a)}.choose b{font:11px ui-monospace,monospace;color:#828798}.swatches{gap:4px}.swatches i{width:17px;height:10px;border-radius:3px;background:var(--c)}.deck{padding:4.5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1vw,12px);border:1px solid #484a51;border-radius:5% / 8%;background:linear-gradient(155deg,#303238,#16171c 70%);box-shadow:inset 0 2px 3px #ffffff12,0 5px 0 #07080a,0 10px 18px #0004}.deck button{border:0;display:block;position:relative;padding:0;min-height:0;aspect-ratio:1;border-radius:19%;box-shadow:0 0 0 2px #060609,0 3px 1px 1px #000b;background:#090a0d;overflow:hidden}.deck button:enabled:hover{box-shadow:0 0 0 1px var(--a)}.deck button:active:enabled{transform:translateY(2px)}.deck button:disabled{cursor:default}img{display:block;width:100%;height:auto;pointer-events:none}.deck button:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff16,inset 0 2px 3px #ffffff09}article footer{padding:14px 3px 4px;display:flex;justify-content:space-between;align-items:center;color:#aaaeba;font-size:12px}.zoom{background:none;padding:0;min-height:20px;font-size:12px;color:var(--a);border:none}.zoom:hover{text-decoration:underline}#cards.single{display:block;max-width:630px;margin:17px auto}.single .deck{gap:clamp(6px,1.8vw,15px)}.single .choose{color:var(--a);font-size:21px}
@@ -9,12 +9,12 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
 .reference{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#c0c3cd;margin:12px 0}.reference select{background:#181b20;padding:5px 8px;min-height:28px}.reference button{font-size:12px;min-height:28px;padding:4px 8px}.reference[hidden]{display:none}#cards article:last-child .choose b{color:#94f9da}
 #view button,#view select{font-size:13px;padding:7px 10px}#view select{margin-left:auto;color:var(--accent);font-weight:600}#cards article:last-child .choose b{color:#8f95a0}.reference[hidden],select[hidden]{display:none}#hint{padding-bottom:18px}#picker{width:140px}@media(max-width:600px){#view select{margin:0;width:100%}#view button{font-size:12px;padding:6px;flex:1}#view{gap:4px}.tools{margin-top:7px}.tools select{width:44%}.swatches{gap:2px}.swatches i{width:11px}#picker{width:120px}}
 </style>
-<header><div><small>MOTU 828 &nbsp; / &nbsp; STREAM DECK</small><h1>Un thème, quatre styles</h1></div><span><i class="light"></i>Signal simulé</span></header>
+<header><div><small>MOTU 828 &nbsp; / &nbsp; STREAM DECK</small><h1>Quatre nouveaux styles</h1></div><span><i class="light"></i>Signal simulé</span></header>
 <div class="tools"><select id="layout" aria-label="Disposition"></select><select id="format" aria-label="Format"></select><button id="state" aria-pressed="false">Hors ligne</button><button id="mute" aria-pressed="false">Mute</button><button id="mono" aria-pressed="false">Mono</button><button id="pause">Ⅱ &nbsp;Pause</button></div>
 <div class="summary"><span id="status"></span><label>Signal <input id="level" type="range" min="0" max="100" value="84"></label></div>
-<div class="reference" id="view"><button id="compareStyles">Comparer les styles</button><button id="compareColors">Comparer les couleurs</button><select id="color" aria-label="Couleur commune"></select><select id="style" aria-label="Style commun" hidden></select></div><div class="reference" id="refs"><button id="third">Les 4 nouvelles</button><button id="second">Volcan et cie</button><button id="first">Minuit et cie</button><button id="base">Originaux</button></div><div id="cards"></div><p id="hint">Clique sur les touches pour simuler un appui. <b>Aucune connexion à la carte.</b></p>
+<div class="reference" id="view"><button id="compareStyles">Comparer les styles</button><button id="compareColors">Comparer les couleurs</button><select id="color" aria-label="Couleur commune"></select><select id="style" aria-label="Style commun" hidden></select></div><div class="reference" id="pages"><button id="newer">Styles 5–8 · Nouveaux</button><button id="older">Styles 1–4 · Classiques</button></div><div class="reference" id="refs"><button id="third">Les 4 nouvelles</button><button id="second">Volcan et cie</button><button id="first">Minuit et cie</button><button id="base">Originaux</button></div><div id="cards"></div><p id="hint">Clique sur les touches pour simuler un appui. <b>Aucune connexion à la carte.</b></p>
 <nav><button class="arrow" id="prev" aria-label="Thème précédent">←</button><select id="picker" aria-label="Thème"></select><button class="arrow" id="next" aria-label="Thème suivant">→</button><button id="all" aria-pressed="true">Comparer</button></nav><script>(() => {
-  // ../../../../../../private/tmp/828-themes.o14Yjgxl/styles/src/themes.ts
+  // ../../../../../../private/tmp/828-themes.o14Yjgxl/extra/src/themes.ts
   function background(from, to, linear = false) {
     const rect = (fill) => `<rect width="100" height="100" fill="${fill}"/>`;
     if (!to) return rect(from);
@@ -294,7 +294,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
   };
   var panelAccent = (theme) => panelAccents[theme] ?? themes[theme].accent;
 
-  // ../../../../../../private/tmp/828-themes.o14Yjgxl/styles/src/model.ts
+  // ../../../../../../private/tmp/828-themes.o14Yjgxl/extra/src/model.ts
   var outputs = {
     monitors12: "Monitoring",
     headphones1: "Phones #1",
@@ -378,7 +378,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     });
   }
 
-  // ../../../../../../private/tmp/828-themes.o14Yjgxl/styles/src/render.ts
+  // ../../../../../../private/tmp/828-themes.o14Yjgxl/extra/src/render.ts
   var labels = {
     monitors12: "MONITOR",
     headphones1: "PHONES 1",
@@ -417,6 +417,97 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     const [a, b] = pos(v, 44);
     return svg + path(`M50 74L${a} ${b}`, p.accent, 3.8) + disc(50, 74, 6, p.ink) + disc(50, 74, 3, p.dim) + text(50, 16, ch, 14, p.ink) + text(15, 61, "\u2212", 15, p.secondary) + text(85, 61, "+", 15, p.secondary) + text(50, 93, "VU", 11, p.secondary);
   }
+  function moreMeters(i, l, c, v, p) {
+    const r = Math.floor(i / 5) - l.row, k = i % 5 - l.col, h = l.width >= 3;
+    const shared = l.width === 1 || l.sharedBase && r === 2, channel = h ? r : k;
+    const section = h ? k : l.height - r - 1, count = h ? l.width : l.height;
+    const { levels, peaks, history: history2 } = v;
+    const name = (ch) => ch ? "R" : "L";
+    const value = (f) => f <= 0 ? "\u2212\u221E" : db(Math.round(f * 60 - 60));
+    const tint = (f) => f > 0.9 ? p.hot : f > 0.7 ? p.warn : p.accent;
+    const opacity = (a, s) => `<g opacity="${a}">${s}</g>`;
+    const ring = (x, y, r2, a, b, color, w) => {
+      const xy = (t2) => [x + Math.cos((0.75 + 1.5 * t2) * Math.PI) * r2, y + Math.sin((0.75 + 1.5 * t2) * Math.PI) * r2];
+      return b <= a ? "" : path(`M${xy(a)}A${r2} ${r2} 0 ${b - a > 2 / 3 ? 1 : 0} 1 ${xy(b)}`, color, w);
+    };
+    if (c.style === "orbit") {
+      const dial = (ch, peak = false) => {
+        const f = peak ? peaks[ch] : levels[ch];
+        let out = ring(50, 50, 37, 0, 1, p.dim, 9);
+        for (const [a, b, color] of [[0, 0.69, p.accent], [0.72, 0.88, p.warn], [0.91, 1, p.hot]]) out += ring(50, 50, 37, a, Math.min(f, b), color, 8);
+        for (let j = 0; j <= 16; j++) out += ring(50, 50, j % 4 ? 27 : 26, j / 16, j / 16 + 4e-3, p.tick, j % 4 ? 1.6 : 3);
+        return out + text(50, 56, value(f), 21, p.ink) + text(50, 73, "dB", 10, p.secondary) + text(50, 91, peak ? "CR\xCATE" : name(ch), peak ? 12 : 16, p.ink);
+      };
+      if (count === 1) return [0, 1].map((ch) => `<g transform="translate(${ch * 46 + 4} 21) scale(.46 .56)">${dial(ch)}</g>`).join("");
+      if (l.width === 1 && r < 2) return dial(r);
+      if (!shared) {
+        const j = h ? k : r;
+        if (!j) return dial(channel);
+        if (j === 1) return dial(channel, true);
+      }
+      return (shared ? [0, 1] : [channel]).map((ch) => {
+        const y = shared ? 29 + 42 * ch : 52, span = shared ? 15 : 32;
+        let out = "";
+        const seq = history2[ch].slice(-23);
+        for (let z = 0; z < seq.length; z++) {
+          const f = seq[z], s = 1 + f * span;
+          out += box(9 + z * 3.6, y - s, 2.4, s * 2, f ? tint(f) : p.dim, 1);
+        }
+        return out + text(50, shared ? y + 4 : 16, shared ? "" : name(ch) + " \xB7 2 s", 12, p.ink);
+      }).join("");
+    }
+    return (shared ? [0, 1] : [channel]).map((ch) => {
+      const f = levels[ch], peak = peaks[ch], cx = shared ? 28 + 44 * ch : 50;
+      const first = h ? !k : !r;
+      const label = first ? text(h ? 15 : cx, 16, name(ch), 14, p.ink) : "";
+      const y0 = first && !h ? 22 : 5, y1 = 95, span = y1 - y0;
+      if (c.style === "chevron") {
+        let out = label;
+        const n = 6;
+        for (let j = 0; j < n; j++) {
+          const t2 = (section * n + j + 0.5) / (count * n), on = t2 <= f, hold = peak > 0 && Math.ceil(peak * count * n) === section * n + j + 1;
+          const color = on ? tint(t2) : hold ? p.ink : p.dim, w = shared ? 15 : 32;
+          const at = h ? `translate(${10 + 15 * j} 54) rotate(90)` : `translate(${cx} ${y1 - 8 - j * (span - 16) / (n - 1)})`;
+          out += `<g transform="${at}"><path d="M${-w} 2 L0 -6 L${w} 2 V10 L0 2 L${-w} 10Z" fill="${color}"/></g>`;
+        }
+        return out;
+      }
+      if (c.style === "trace") {
+        const left = h ? 5 : shared ? cx - 18 : 8, w = h ? 90 : shared ? 36 : 84;
+        const floor = h ? 90 : y1, range = h ? 66 : span;
+        const yy = (a) => floor - range * (h ? a : a * count - section);
+        let grid = "", trace = "";
+        for (let j = 0; j <= 4; j++) grid += path(`M${left + j * w / 4} ${floor - range}v${range}M${left} ${floor - range * j / 4}h${w}`, p.tick, 0.85);
+        const samples = history2[ch], n = h ? Math.floor((samples.length - 1) / count) : samples.length - 1;
+        for (let j = 0; j <= n; j++) {
+          const a = samples[h ? k * n + j : j], x = left + w * j / n, y = yy(a);
+          trace += `${j ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
+        }
+        const ink = h ? p.accent : tint((section + 0.5) / count);
+        const area = `<path d="${trace} L${left + w} ${floor}H${left}Z" fill="${ink}"/>`;
+        const dot = (!h || k === count - 1) && (h || f * count >= section && f * count <= section + 1) ? disc(left + w, yy(f), 3.7, p.ink) : "";
+        return opacity(0.6, grid) + `<clipPath id="scope${ch}">${box(left, floor - range, w, range, "#fff", 0)}</clipPath><g clip-path="url(#scope${ch})">` + opacity(0.22, area) + path(trace, ink, shared ? 1.7 : 2.5) + "</g>" + dot + label + (first && !shared ? text(92, 16, "4 s", 11, p.secondary, "end") : "");
+      }
+      if (c.style === "tape") {
+        const mid = Math.floor(count / 2);
+        const center = 50 + (section - mid) * (h ? -90 : 90);
+        let ticks = "";
+        for (let n = -60; n <= 0; n++) {
+          const off = (n + 60 - 60 * f) * 7.5, major = n % 5 === 0, at = center + (h ? off : -off);
+          if (at < 6 || at > 94) continue;
+          const color = n >= -6 ? p.hot : n >= -18 ? p.warn : p.accent;
+          const len = major ? shared ? 13 : 23 : shared ? 6 : 11;
+          ticks += h ? path(`M${at} 82v-${len}`, color, major ? 3 : 1.6) : path(`M${cx - (shared ? 16 : 33)} ${at}h${len}`, color, major ? 3 : 1.6);
+          if (major && at > 10 && at < 90 && (section !== mid || at < 29 || at > 71)) ticks += h ? text(at, 49, db(n), 13, p.secondary) : text(cx + (shared ? 10 : 17), at + 4, db(n), shared ? 10 : 15, p.secondary);
+        }
+        if (section === mid) {
+          const w = shared ? 41 : 80;
+          ticks += box(cx - w / 2, 36, w, 29, p.ink, 4) + text(cx, 57, value(f), shared ? 16 : 22, p.normal.includes("#fcfcf6") ? "#fff" : p.dim);
+        }
+        return ticks + (first ? h ? box(5, 3, 22, 17, p.dim) + text(16, 16, name(ch), 13, p.ink) : text(cx + (shared ? 8 : 31), 16, name(ch), 13, p.ink) : "");
+      }
+    }).join("");
+  }
   function alternative(i, l, c, v, p) {
     const row = Math.floor(i / 5) - l.row, col = i % 5 - l.col, h = l.width >= 3;
     const shared = l.width === 1 || l.sharedBase && row === 2, channel = h ? row : col;
@@ -424,6 +515,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     const name = (ch) => ch ? "R" : "L";
     const dbText = (value) => value <= 0 ? "\u2212\u221E" : db(Math.round(value * 60 - 60));
     const color = (value) => value > 0.9 ? p.hot : value > 0.7 ? p.warn : p.accent;
+    if (["orbit", "trace", "chevron", "tape"].includes(c.style)) return moreMeters(i, l, c, v, p);
     if (c.style === "dial") {
       if (l.height === 1 && !h) return [0, 1].map((ch) => `<g transform="translate(${ch * 46 + 4} 21) scale(.46 .61)">${needle(p, levels[ch], name(ch))}</g>`).join("");
       if (l.width === 1 && row < 2) return needle(p, levels[row], name(row));
@@ -547,6 +639,29 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     const monitor = view.output === "monitors12";
     const gain = view.online ? view.db : null;
     const style = config.style, thin = style === "line", dots = style === "dots", dial = style === "dial";
+    if (["orbit", "trace", "chevron", "tape"].includes(style)) {
+      const mode2 = role === "mute" || role === "mono";
+      const used = mode2 ? view.online && (role === "mute" || monitor) ? view[role] : null : false;
+      const col = mode2 ? used === null ? p.disabled : used ? p.active : p.ink : volume ? gain === null ? p.disabled : p.accent : p.ink;
+      const led = used === null ? p.unlit : used ? p.active : p.ready;
+      const bg = used === null ? p.off : used ? p.lit : p.normal;
+      const label = mode2 ? role.toUpperCase() : volume ? "VOLUME" : "SORTIE";
+      const arrow = role === "previous" ? "M60 22L40 40L60 58" : "M40 22L60 40L40 58";
+      const symbol = volume ? path("M31 40H69" + (role === "up" ? " M50 21V59" : ""), col, 6) : path(arrow, col, 6);
+      if (mode2) {
+        const status = used === null ? "\u2014" : used ? "ON" : "OFF";
+        if (style === "orbit") return key(bg, path("M26 73A35 35 0 1 1 74 73", led, 4) + text(50, 48, label, 16, col) + text(50, 68, status, 13, col));
+        if (style === "chevron") return key(bg, path("M13 21H78L87 29", led, 7) + text(50, 60, label, 23, col) + text(50, 81, status, 14, col));
+        if (style === "tape") return key(bg, box(10, 12, 80, 31, col, 3) + text(50, 35, label, 20, used ? p.lit.includes("#ffcb5c") ? "#ffcd72" : "#341326" : p.dim) + disc(29, 69, 8, led) + text(59, 75, status, 17, col));
+        return key(bg, path("M13 29H32L39 15L48 43L57 25L63 29H87", led, 3) + text(50, 67, label, 21, col) + text(50, 85, status, 13, col));
+      }
+      if ((volume || nav) && !(nav && layout2.readout.length === 2)) {
+        if (style === "orbit") return key(bg, `<circle cx="50" cy="50" r="37" stroke="${col}" stroke-width="3.5" stroke-dasharray="3 4.7" fill="none"/><g transform="translate(0 10)">${symbol}</g>`);
+        if (style === "chevron") return key(bg, (nav ? `<g transform="translate(-10)">${symbol}</g><g transform="translate(10)">${symbol}</g>` : symbol) + text(50, 86, label, 14, p.ink));
+        if (style === "tape") return key(bg, box(11, 70, 78, 20, p.ink) + text(50, 85, label, 13, p.dim) + symbol);
+        return key(bg, symbol + path("M14 78H33L40 70L47 86L55 75L60 78H86", p.secondary, 2.6));
+      }
+    }
     if ((thin || dots || dial) && (volume || nav) && !(nav && layout2.readout.length === 2)) {
       const color = volume ? gain === null ? p.disabled : p.accent : p.ink;
       const label = volume ? "VOLUME" : "SORTIE";
@@ -620,15 +735,26 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
   var order = Object.keys(descriptions);
   var groups = { third: order.slice(0, 4), second: [...order.slice(4, 7), "motu"], first: order.slice(7, 11), base: order.slice(11) };
   var group = "third";
-  var styles = { classic: "Original", dots: "Matrice LED", dial: "\xC0 aiguilles", line: "Minimal" };
-  var info = { classic: "Segments et graduations", dots: "Diodes rondes \xB7 boutons pixel", dial: "Cadran \xB7 niveau \xB7 cr\xEAte", line: "Barres continues \xB7 traits fins" };
+  var styles = { classic: "Original", dots: "Matrice LED", dial: "\xC0 aiguilles", line: "Minimal", orbit: "Orbites", trace: "Cascade", chevron: "Chevrons", tape: "Ruban" };
+  var info = { classic: "Segments et graduations", dots: "Diodes rondes \xB7 boutons pixel", dial: "Cadran \xB7 niveau \xB7 cr\xEAte", line: "Barres continues \xB7 traits fins", orbit: "Cadrans de niveau et de cr\xEAte", trace: "Historique du niveau \xB7 4 s", chevron: "Fl\xE8ches empil\xE9es \xB7 double trait", tape: "\xC9chelle mobile \xB7 rep\xE8re fixe" };
   var byStyle = true;
   var selection = "all";
+  var page = 1;
+  var stylePage = () => Object.keys(styles).slice(page * 4, page * 4 + 4);
+  $("newer").onclick = () => {
+    page = 1;
+    choose("all");
+  };
+  $("older").onclick = () => {
+    page = 0;
+    choose("all");
+  };
   for (const id of order) $("color").add(new Option(themes[id].label, id));
-  $("color").value = "cassette";
+  $("color").value = "motu";
   for (const [id, title] of Object.entries(styles)) $("style").add(new Option(title, id));
   function mode(flag, focus = "all") {
     byStyle = flag;
+    $("pages").hidden = !flag;
     $("color").hidden = !flag;
     $("style").hidden = flag;
     $("refs").hidden = flag;
@@ -643,7 +769,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     mode(true);
   };
   $("compareColors").onclick = () => {
-    if (byStyle && selection !== "all") $("style").value = selection;
+    if (byStyle) $("style").value = selection === "all" ? stylePage()[0] : selection;
     group = Object.keys(groups).find((k) => groups[k].includes($("color").value)) || "third";
     mode(false);
   };
@@ -667,6 +793,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
   };
   function choose(id) {
     selection = id;
+    if (byStyle && id !== "all") page = Number(Object.keys(styles).indexOf(id) >= 4);
     try {
       const url = new URL(location.href);
       url.searchParams.set("variant", id);
@@ -677,7 +804,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
   }
   function step(by) {
     const list = byStyle ? Object.keys(styles) : order;
-    choose(selection === "all" ? (byStyle ? list : groups[group]).at(by > 0 ? 0 : -1) : list[(list.indexOf(selection) + by + list.length) % list.length]);
+    choose(selection === "all" ? (byStyle ? stylePage() : groups[group]).at(by > 0 ? 0 : -1) : list[(list.indexOf(selection) + by + list.length) % list.length]);
   }
   $("prev").onclick = () => step(-1);
   $("next").onclick = () => step(1);
@@ -704,9 +831,11 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     const [variant, pos] = $("layout").value, format = $("format").value;
     layout = placements(variant, format)[Number(pos)];
     const all = selection === "all";
-    const series = byStyle ? Object.keys(styles) : groups[group];
+    const series = byStyle ? stylePage() : groups[group];
+    $("newer").setAttribute("aria-pressed", page === 1);
+    $("older").setAttribute("aria-pressed", page === 0);
     for (const key2 of Object.keys(groups)) $(key2).setAttribute("aria-pressed", all && group === key2);
-    document.querySelector("h1").textContent = byStyle ? all ? "Un th\xE8me, quatre styles" : styles[selection] + " \xB7 " + themes[$("color").value].label : all ? titles[group] : themes[selection].label;
+    document.querySelector("h1").textContent = byStyle ? all ? page ? "Quatre nouveaux styles" : "Les quatre premiers styles" : styles[selection] + " \xB7 " + themes[$("color").value].label : all ? titles[group] : themes[selection].label;
     $("all").setAttribute("aria-pressed", all);
     $("picker").value = selection;
     document.documentElement.style.setProperty("--accent", byStyle ? panelAccent($("color").value) : all ? "#94f9da" : panelAccent(selection));
@@ -717,7 +846,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
       const p = themes[theme];
       const el = document.createElement("article");
       el.style.setProperty("--a", panelAccent(theme));
-      el.innerHTML = `<div class="row"><button class="choose"><b>${byStyle ? "0" + (series.indexOf(id) + 1) : all && group === "second" && theme === series[3] ? "R\xC9F." : String(order.indexOf(theme) + 1).padStart(2, "0")}</b>${byStyle ? styles[style] : p.label}</button><div class="swatches">${[p.dim, p.accent, p.warn, p.hot].map((c) => `<i style="--c:${c}"></i>`).join("")}</div></div><div class="deck"></div><footer><span>${byStyle ? info[style] : descriptions[theme]}</span><button class="zoom">${all ? "Agrandir \u2197" : "Comparer"}</button></footer>`;
+      el.innerHTML = `<div class="row"><button class="choose"><b>${byStyle ? "0" + (Object.keys(styles).indexOf(id) + 1) : all && group === "second" && theme === series[3] ? "R\xC9F." : String(order.indexOf(theme) + 1).padStart(2, "0")}</b>${byStyle ? styles[style] : p.label}</button><div class="swatches">${[p.dim, p.accent, p.warn, p.hot].map((c) => `<i style="--c:${c}"></i>`).join("")}</div></div><div class="deck"></div><footer><span>${byStyle ? info[style] : descriptions[theme]}</span><button class="zoom">${all ? "Agrandir \u2197" : "Comparer"}</button></footer>`;
       el.querySelector(".choose").onclick = el.querySelector(".zoom").onclick = () => choose(all ? id : "all");
       const deck = el.querySelector(".deck");
       const keys = layout.roles.map((role) => {
@@ -741,7 +870,14 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     const amount = Number($("level").value) / 100;
     const signal = (s) => Math.min(1, amount * (0.91 + 0.14 * Math.sin(t * 2.7 + s) + 0.085 * Math.cos(t * 7.9 + s) + 0.1 * Math.sin(t * 13.4)));
     const levels = !online || index >= 3 ? null : mutes[index] ? [0, 0] : [signal(0), signal(1.7)];
-    const view = { output: ids[index], online, db: volumes[index], mono: !index && mono, mute: mutes[index], levels, peaks: levels && levels.map((x) => x ? Math.min(1, x + 0.095) : 0) };
+    if (levels) {
+      const hist = [0, 1].map((ch) => Array.from({ length: 49 }, (_, i) => {
+        const a = t - 0.09 * (48 - i), b = ch * 1.7;
+        return mutes[index] ? 0 : Math.min(1, amount * (0.91 + 0.14 * Math.sin(a * 2.7 + b) + 0.085 * Math.cos(a * 7.9 + b) + 0.1 * Math.sin(a * 13.4)));
+      }));
+      window.demoHistory = hist;
+    }
+    const view = { history: window.demoHistory, output: ids[index], online, db: volumes[index], mono: !index && mono, mute: mutes[index], levels, peaks: levels && window.demoHistory.map((seq) => Math.max(...seq.slice(-6))) };
     if (!metersOnly) {
       $("pause").textContent = paused ? "\u25B6 Lecture" : "\u2161  Pause";
       $("state").setAttribute("aria-pressed", !online);
