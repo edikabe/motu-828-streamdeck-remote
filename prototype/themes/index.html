@@ -1,18 +1,19 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>828 · Nuancier</title>
-<!-- Prototype : quelles palettes restent lisibles sur les touches, y compris en MUTE ? ?variant=midnight|synthwave|phosphor|porcelain -->
+<!-- Prototype : quelles palettes restent lisibles sur les touches, y compris en MUTE ? ?variant=volcano|rally|sage -->
 <style>
 *{box-sizing:border-box}html{background:#101114;color:#eeeef1;font:14px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color-scheme:dark;--accent:#94f9da}body{margin:0 auto;max-width:1070px;padding:clamp(12px,3vw,30px) clamp(10px,2.4vw,25px) 94px}header,.row,.summary,.strip,nav,.swatches,.tools{display:flex;align-items:center;gap:8px}header,.row,.summary{justify-content:space-between}h1{font-size:clamp(22px,4vw,31px);letter-spacing:-.04em;margin:4px 0 0;font-weight:650}small{color:#a7abb7;font-size:10px;font-weight:650;letter-spacing:.15em}header span{font-size:11px;color:#b9c3cf}.light{width:7px;height:7px;display:inline-block;background:var(--accent);border-radius:100%;margin-right:6px;box-shadow:0 0 9px var(--accent)}button,select{cursor:pointer;color:inherit;font:inherit;border:1px solid #363940;background:#202227;border-radius:9px;padding:8px 11px;font-size:13px;font-weight:550;min-height:34px}button:hover,select:hover{border-color:#9097a3}button:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:3px}button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#181b20}.tools{margin:19px 0 14px;flex-wrap:wrap;border-block:1px solid #ffffff14;padding:12px 0;gap:6px}select{max-width:100%;min-width:0}#state{margin-left:auto}.summary{color:#b4bac2;font-size:12px;flex-wrap:wrap;padding:3px 1px 5px}input{width:105px;accent-color:var(--accent);margin:0;vertical-align:middle}label{display:flex;align-items:center;gap:9px}
 #cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(13px,2.2vw,24px);margin-top:16px}article{min-width:0}.row{margin:0 3px 9px}.choose{background:none;border:none;padding:0;display:flex;align-items:center;gap:9px;font-size:17px;font-weight:630;letter-spacing:-.02em;min-height:24px}.choose:hover{color:var(--a)}.choose b{font:11px ui-monospace,monospace;color:#828798}.swatches{gap:4px}.swatches i{width:17px;height:10px;border-radius:3px;background:var(--c)}.deck{padding:4.5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1vw,12px);border:1px solid #484a51;border-radius:5% / 8%;background:linear-gradient(155deg,#303238,#16171c 70%);box-shadow:inset 0 2px 3px #ffffff12,0 5px 0 #07080a,0 10px 18px #0004}.deck button{border:0;display:block;position:relative;padding:0;min-height:0;aspect-ratio:1;border-radius:19%;box-shadow:0 0 0 2px #060609,0 3px 1px 1px #000b;background:#090a0d;overflow:hidden}.deck button:enabled:hover{box-shadow:0 0 0 1px var(--a)}.deck button:active:enabled{transform:translateY(2px)}.deck button:disabled{cursor:default}img{display:block;width:100%;height:auto;pointer-events:none}.deck button:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff16,inset 0 2px 3px #ffffff09}article footer{padding:14px 3px 4px;display:flex;justify-content:space-between;align-items:center;color:#aaaeba;font-size:12px}.zoom{background:none;padding:0;min-height:20px;font-size:12px;color:var(--a);border:none}.zoom:hover{text-decoration:underline}#cards.single{display:block;max-width:630px;margin:17px auto}.single .deck{gap:clamp(6px,1.8vw,15px)}.single .choose{color:var(--a);font-size:21px}
 nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius:30px;background:#202126f5;border:1px solid #42444b;box-shadow:0 8px 28px #0009;padding:5px;max-width:98vw;white-space:nowrap;gap:4px;z-index:5}nav button{background:transparent;border:0;border-radius:23px;padding:7px 12px}nav button:hover{background:#ffffff10}nav button[aria-pressed=true]{background:#e8ebee;color:#111419}nav button.arrow{font-size:19px;padding:0;width:36px;background:#393d43}#picker{border:0;padding:7px;width:144px;background:transparent}#hint{font-size:12px;text-align:center;color:#a6aaba;margin:17px auto 0}#hint b{color:#e5e5e6}#state[aria-pressed=true]{color:#ffbb80;border-color:#ffbb80}
 @media(max-width:640px){#cards{grid-template-columns:1fr;gap:18px}.deck{gap:2.5% 2.5%;padding-bottom:5.5%}.tools>*{flex:1 1 auto;padding-inline:6px;font-size:12px}header span{font-size:10px}.tools{margin-top:13px}#state{margin:0}#cards.single{margin-top:16px}nav{bottom:8px}nav button{padding-inline:8px}#picker{width:127px;font-size:12px}}@media(max-width:390px){header span{max-width:85px;text-align:right}.summary{font-size:11px}input{width:86px}.tools select{width:44%}.swatches i{width:14px}nav{gap:2px}nav button.arrow{width:30px}}
 @media(min-width:641px){body{max-width:clamp(660px,calc(148vh - 515px),1070px);padding-top:16px}.tools{margin:12px 0 8px;padding:8px 0}#cards{gap:16px;margin-top:12px}.row{margin-bottom:7px}.deck{gap:clamp(6px,1vh,12px)}#hint{margin-top:8px}}
+.reference{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#c0c3cd;margin:12px 0}.reference select{background:#181b20;padding:5px 8px;min-height:28px}.reference button{font-size:12px;min-height:28px;padding:4px 8px}.reference[hidden]{display:none}#cards article:last-child .choose b{color:#94f9da}
 </style>
-<header><div><small>MOTU 828 &nbsp; / &nbsp; STREAM DECK</small><h1>Quatre nouveaux thèmes</h1></div><span><i class="light"></i>Signal simulé</span></header>
+<header><div><small>MOTU 828 &nbsp; / &nbsp; STREAM DECK</small><h1>Trois nouvelles palettes</h1></div><span><i class="light"></i>Signal simulé</span></header>
 <div class="tools"><select id="layout" aria-label="Disposition"></select><select id="format" aria-label="Format"></select><button id="state" aria-pressed="false">Hors ligne</button><button id="mute" aria-pressed="false">Mute</button><button id="mono" aria-pressed="false">Mono</button><button id="pause">Ⅱ &nbsp;Pause</button></div>
 <div class="summary"><span id="status"></span><label>Signal <input id="level" type="range" min="0" max="100" value="84"></label></div>
-<div id="cards"></div><p id="hint">Clique sur les touches pour simuler un appui. <b>Aucune connexion à la carte.</b></p>
+<div class="reference" id="refs">Comparer avec <select id="reference" aria-label="Thème de référence"></select><button id="first">Les 4 premières</button><button id="second">Les 3 nouvelles</button></div><div id="cards"></div><p id="hint">Clique sur les touches pour simuler un appui. <b>Aucune connexion à la carte.</b></p>
 <nav><button class="arrow" id="prev" aria-label="Thème précédent">←</button><select id="picker" aria-label="Thème"></select><button class="arrow" id="next" aria-label="Thème suivant">→</button><button id="all" aria-pressed="true">Comparer</button></nav><script>(() => {
-  // src/themes.ts
+  // ../../../../../../private/tmp/828-themes.o14Yjgxl/second/src/themes.ts
   function background(from, to, linear = false) {
     const rect = (fill) => `<rect width="100" height="100" fill="${fill}"/>`;
     if (!to) return rect(from);
@@ -40,6 +41,63 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
   };
   var studio = background("#281e14", "#120f0a", true);
   var themes = {
+    volcano: {
+      label: "Volcan",
+      accent: "#ff8238",
+      warn: "#ffe458",
+      hot: "#ff3542",
+      dim: "#572020",
+      ink: "#fff3d8",
+      secondary: "#ffbb95",
+      tick: "#c76445",
+      disabled: "#ad786d",
+      active: "#360a00",
+      ready: "#ffcf58",
+      unlit: "#75463b",
+      normal: background("#68140b", "#210407"),
+      reading: background("#210100", "#0b0100", true),
+      lit: background("#ffcb5c", "#ff8339"),
+      off: background("#36100c"),
+      empty: background("#1e0706")
+    },
+    rally: {
+      label: "Rallye",
+      accent: "#ffe423",
+      warn: "#ffac38",
+      hot: "#ff5362",
+      dim: "#294da8",
+      ink: "#fffefa",
+      secondary: "#c5ddff",
+      tick: "#81a8ff",
+      disabled: "#91a3c4",
+      active: "#ffffff",
+      ready: "#6dffcc",
+      unlit: "#374878",
+      normal: background("#124ff0", "#082897"),
+      reading: background("#fff35c", "#ffca00", true),
+      lit: background("#cd1336", "#860e31"),
+      off: background("#182954"),
+      empty: background("#091948")
+    },
+    sage: {
+      label: "Sauge",
+      accent: "#592154",
+      warn: "#a4490b",
+      hot: "#ad0031",
+      dim: "#8db69a",
+      ink: "#1c332d",
+      secondary: "#314f3d",
+      tick: "#527b66",
+      disabled: "#5a6f60",
+      active: "#ffeddb",
+      ready: "#006244",
+      unlit: "#889e8d",
+      normal: background("#d7f0bc", "#afd5b9"),
+      reading: background("#643357", "#381e41", true),
+      lit: background("#9e2544", "#671e40"),
+      off: background("#bfceba"),
+      empty: background("#354c42")
+    },
     motu: { ...motu, label: "MOTU Original" },
     studio: {
       ...motu,
@@ -150,13 +208,14 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     }
   };
   var panelAccents = {
+    sage: "#c6e9b9",
     motu: "#7af3e3",
     mono: "#e5edf1",
     porcelain: "#92dbea"
   };
   var panelAccent = (theme) => panelAccents[theme] ?? themes[theme].accent;
 
-  // src/model.ts
+  // ../../../../../../private/tmp/828-themes.o14Yjgxl/second/src/model.ts
   var outputs = {
     monitors12: "Monitoring",
     headphones1: "Phones #1",
@@ -240,7 +299,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     });
   }
 
-  // src/render.ts
+  // ../../../../../../private/tmp/828-themes.o14Yjgxl/second/src/render.ts
   var labels = {
     monitors12: "MONITOR",
     headphones1: "PHONES 1",
@@ -323,8 +382,10 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     return svg + (ticks ? path(ticks, p.tick, horizontal ? 1.4 : 1.5) : "");
   }
   function renderKey(index2, layout2, config, view) {
-    const p = themes[config.theme];
     const role = layout2.roles[index2];
+    const base = themes[config.theme];
+    const display = role === "display" || role === "next" && layout2.readout.length === 2;
+    const p = display && view.online && !view.mute && view.db !== null && config.theme === "rally" ? { ...base, ink: "#061f6e", accent: "#061f6e" } : display && view.online && !view.mute && view.db !== null && config.theme === "sage" ? { ...base, ink: "#ffe3d9", accent: "#d8ffb4" } : display && view.online && view.mute ? { ...base, ink: base.active } : base;
     const monitor = view.output === "monitors12";
     const gain = view.online ? view.db : null;
     switch (role) {
@@ -376,9 +437,10 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
 
   // <stdin>
   var $ = (id) => document.getElementById(id);
-  var descriptions = { midnight: "Bleu glacier \xB7 bleu nuit", synthwave: "Rose n\xE9on \xB7 violet", phosphor: "Vert citron \xB7 noir for\xEAt", porcelain: "Bleu p\xE9trole \xB7 ivoire", motu: "Turquoise \xB7 graphite", studio: "Ambre \xB7 brun", mono: "Noir et blanc" };
+  var descriptions = { volcano: "Orange lave \xB7 rouge braise", rally: "Jaune vif \xB7 bleu \xE9lectrique", sage: "Vert sauge \xB7 prune", midnight: "Bleu glacier \xB7 bleu nuit", synthwave: "Rose n\xE9on \xB7 violet", phosphor: "Vert citron \xB7 noir for\xEAt", porcelain: "Bleu p\xE9trole \xB7 ivoire", motu: "Turquoise \xB7 graphite", studio: "Ambre \xB7 brun", mono: "Noir et blanc" };
   var order = Object.keys(descriptions);
-  var fresh = order.slice(0, 4);
+  var fresh = order.slice(0, 3);
+  var group = "second";
   var selection = new URLSearchParams(location.search).get("variant");
   if (!order.includes(selection)) selection = "all";
   var index = 0;
@@ -393,7 +455,17 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
   for (const v of ["D", "A", "B", "C"]) placements(v).forEach(({ name }, i) => $("layout").add(new Option(`${v} \xB7 ${variants[v]} \xB7 ${name}`, v + i)));
   $("layout").value = "D4";
   for (const [id, title] of Object.entries(formats)) $("format").add(new Option(title, id));
-  $("picker").add(new Option("Les 4 th\xE8mes", "all"));
+  for (const id of order.slice(3)) $("reference").add(new Option(themes[id].label, id));
+  $("reference").value = "motu";
+  $("reference").onchange = () => {
+    group = "second";
+    choose("all");
+  };
+  for (const key2 of ["first", "second"]) $(key2).onclick = () => {
+    group = key2;
+    choose("all");
+  };
+  $("picker").add(new Option("Vue group\xE9e", "all"));
   for (const id of order) $("picker").add(new Option(themes[id].label, id));
   function choose(id) {
     selection = id;
@@ -406,7 +478,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     build();
   }
   function step(by) {
-    choose(order[selection === "all" ? by > 0 ? 0 : 3 : (order.indexOf(selection) + by + order.length) % order.length]);
+    choose(order[selection === "all" ? group === "second" ? by > 0 ? 0 : 2 : by > 0 ? 3 : 6 : (order.indexOf(selection) + by + order.length) % order.length]);
   }
   $("prev").onclick = () => step(-1);
   $("next").onclick = () => step(1);
@@ -433,16 +505,19 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     const [variant, pos] = $("layout").value, format = $("format").value;
     layout = placements(variant, format)[Number(pos)];
     const all = selection === "all";
+    const series = group === "first" ? order.slice(3, 7) : [...fresh, $("reference").value];
+    for (const key2 of ["first", "second"]) $(key2).setAttribute("aria-pressed", all && group === key2);
+    document.querySelector("h1").textContent = all ? group === "first" ? "Les quatre premi\xE8res palettes" : "Trois nouvelles palettes" : themes[selection].label;
     $("all").setAttribute("aria-pressed", all);
     $("picker").value = selection;
     document.documentElement.style.setProperty("--accent", all ? "#94f9da" : panelAccent(selection));
     $("cards").className = all ? "" : "single";
     $("cards").replaceChildren();
-    cards = (all ? fresh : [selection]).map((theme) => {
+    cards = (all ? series : [selection]).map((theme) => {
       const p = themes[theme];
       const el = document.createElement("article");
       el.style.setProperty("--a", panelAccent(theme));
-      el.innerHTML = `<div class="row"><button class="choose"><b>0${order.indexOf(theme) + 1}</b>${p.label}</button><div class="swatches">${[p.dim, p.accent, p.warn, p.hot].map((c) => `<i style="--c:${c}"></i>`).join("")}</div></div><div class="deck"></div><footer><span>${descriptions[theme]}</span><button class="zoom">${all ? "Agrandir \u2197" : "Comparer les 4"}</button></footer>`;
+      el.innerHTML = `<div class="row"><button class="choose"><b>${all && group === "second" && theme === series[3] ? "R\xC9F." : String(order.indexOf(theme) + 1).padStart(2, "0")}</b>${p.label}</button><div class="swatches">${[p.dim, p.accent, p.warn, p.hot].map((c) => `<i style="--c:${c}"></i>`).join("")}</div></div><div class="deck"></div><footer><span>${descriptions[theme]}</span><button class="zoom">${all ? "Agrandir \u2197" : "Comparer"}</button></footer>`;
       el.querySelector(".choose").onclick = el.querySelector(".zoom").onclick = () => choose(all ? theme : "all");
       const deck = el.querySelector(".deck");
       const keys = layout.roles.map((role) => {
