@@ -97,6 +97,17 @@ h1 { font-size: clamp(20px, 5.4cqw, 38px); font-weight: 680; letter-spacing: -.0
 .field { display: grid; grid-template-columns: 35% minmax(0, 1fr); align-items: center; gap: 5px }
 select { width: 100%; padding: 6px 7px; background: #393d42; border: 1px solid #51565b; border-radius: 6px }
 select:hover { border-color: #839499 }
+.placement { margin: 3px 0 }
+#placement-name { font-size: 12px; color: var(--light); font-weight: 570 }
+#placements { display: flex; gap: 6px; margin-top: 8px }
+#placements button {
+  flex: 1; min-width: 0; padding: 6px 3px; border-radius: 7px;
+  color: #b9c9cc; background: #303439; border: 1px solid #494f55;
+}
+#placements svg { display: block; width: min(100%, 48px); margin: auto }
+#placements button:hover { border-color: #a7bfbd }
+#placements [aria-pressed=true] { color: var(--light); background: #1a3e3b; border-color: var(--light) }
+#placements [aria-pressed=true] .empty { fill: #3a5b5c }
 #outputs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px 12px }
 #outputs label, .check { display: flex; align-items: center; gap: 7px; cursor: pointer }
 #outputs label.current { color: var(--light); font-weight: 620 }
@@ -124,6 +135,11 @@ nav b { margin-right: 3px; font-size: .85em; opacity: .75 }
   #settings-link { display: block }
   .inspector section { padding-inline: 5% }
 }
+@media (max-width: 560px) {
+  nav [data-v] { min-width: 34px; font-size: 12px }
+  nav [aria-pressed=false] span { display: none }
+  nav b { margin: 0; font-size: 1em }
+}
 @media (max-width: 480px) {
   .brand { font-size: 12px }
   .brand span { padding-left: 7px; margin-left: 4px }
@@ -139,7 +155,8 @@ nav b { margin-right: 3px; font-size: .85em; opacity: .75 }
   nav [data-step] { padding-inline: 6px }
 }
 @media (max-width: 370px) {
-  nav b, #status .channel, .brand span { display: none }
+  #status .channel, .brand span { display: none }
+  nav [data-v] { min-width: 29px; font-size: 11px }
   .inspector { font-size: 12px }
   .inspector h3 { font-size: 10px }
   #outputs { column-gap: 6px }

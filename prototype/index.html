@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Prototype : comparer trois dispositions de vumètres, à réglages et sortie identiques. -->
+<!-- Prototype : comparer quatre dispositions de vumètres, à réglages et sortie identiques. -->
 <html lang="fr">
 <head>
   <meta charset="utf-8">
@@ -43,8 +43,13 @@
               <option value="A">A · Rangées</option>
               <option value="B">B · Colonnes</option>
               <option value="C">C · Compact</option>
+              <option value="D">D · Pleine hauteur</option>
             </select>
           </label>
+          <div class="placement">
+            <div class="line"><span id="placement-label">Position des vumètres</span><strong id="placement-name"></strong></div>
+            <div id="placements" role="group" aria-labelledby="placement-label"></div>
+          </div>
           <label class="field">Thème
             <select id="theme">
               <option value="motu">MOTU Original</option>
@@ -85,9 +90,10 @@
   </main>
   <nav aria-label="Comparer les dispositions">
     <button data-step="-1" aria-label="Disposition précédente">‹</button>
-    <button data-v="A"><b>A</b> Rangées</button>
-    <button data-v="B"><b>B</b> Colonnes</button>
-    <button data-v="C"><b>C</b> Compact</button>
+    <button data-v="A" aria-label="A · Rangées"><b>A</b> <span>Rangées</span></button>
+    <button data-v="B" aria-label="B · Colonnes"><b>B</b> <span>Colonnes</span></button>
+    <button data-v="C" aria-label="C · Compact"><b>C</b> <span>Compact</span></button>
+    <button data-v="D" aria-label="D · Pleine hauteur"><b>D</b> <span>Pleine hauteur</span></button>
     <button data-step="1" aria-label="Disposition suivante">›</button>
   </nav>
   <script src="app.js"></script>
