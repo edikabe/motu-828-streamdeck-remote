@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>828 · Nuancier</title>
-<!-- Prototype : quelles palettes restent lisibles sur les touches, y compris en MUTE ? ?variant=orbit|trace|chevron|tape -->
+<!-- Prototype : quelles palettes restent lisibles sur les touches, y compris en MUTE ? ?variant=liquid|voxel|pinball|wake -->
 <style>
 *{box-sizing:border-box}html{background:#101114;color:#eeeef1;font:14px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color-scheme:dark;--accent:#94f9da}body{margin:0 auto;max-width:1070px;padding:clamp(12px,3vw,30px) clamp(10px,2.4vw,25px) 94px}header,.row,.summary,.strip,nav,.swatches,.tools{display:flex;align-items:center;gap:8px}header,.row,.summary{justify-content:space-between}h1{font-size:clamp(22px,4vw,31px);letter-spacing:-.04em;margin:4px 0 0;font-weight:650}small{color:#a7abb7;font-size:10px;font-weight:650;letter-spacing:.15em}header span{font-size:11px;color:#b9c3cf}.light{width:7px;height:7px;display:inline-block;background:var(--accent);border-radius:100%;margin-right:6px;box-shadow:0 0 9px var(--accent)}button,select{cursor:pointer;color:inherit;font:inherit;border:1px solid #363940;background:#202227;border-radius:9px;padding:8px 11px;font-size:13px;font-weight:550;min-height:34px}button:hover,select:hover{border-color:#9097a3}button:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:3px}button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#181b20}.tools{margin:19px 0 14px;flex-wrap:wrap;border-block:1px solid #ffffff14;padding:12px 0;gap:6px}select{max-width:100%;min-width:0}#state{margin-left:auto}.summary{color:#b4bac2;font-size:12px;flex-wrap:wrap;padding:3px 1px 5px}input{width:105px;accent-color:var(--accent);margin:0;vertical-align:middle}label{display:flex;align-items:center;gap:9px}
 #cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(13px,2.2vw,24px);margin-top:16px}article{min-width:0}.row{margin:0 3px 9px}.choose{background:none;border:none;padding:0;display:flex;align-items:center;gap:9px;font-size:17px;font-weight:630;letter-spacing:-.02em;min-height:24px}.choose:hover{color:var(--a)}.choose b{font:11px ui-monospace,monospace;color:#828798}.swatches{gap:4px}.swatches i{width:17px;height:10px;border-radius:3px;background:var(--c)}.deck{padding:4.5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1vw,12px);border:1px solid #484a51;border-radius:5% / 8%;background:linear-gradient(155deg,#303238,#16171c 70%);box-shadow:inset 0 2px 3px #ffffff12,0 5px 0 #07080a,0 10px 18px #0004}.deck button{border:0;display:block;position:relative;padding:0;min-height:0;aspect-ratio:1;border-radius:19%;box-shadow:0 0 0 2px #060609,0 3px 1px 1px #000b;background:#090a0d;overflow:hidden}.deck button:enabled:hover{box-shadow:0 0 0 1px var(--a)}.deck button:active:enabled{transform:translateY(2px)}.deck button:disabled{cursor:default}img{display:block;width:100%;height:auto;pointer-events:none}.deck button:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff16,inset 0 2px 3px #ffffff09}article footer{padding:14px 3px 4px;display:flex;justify-content:space-between;align-items:center;color:#aaaeba;font-size:12px}.zoom{background:none;padding:0;min-height:20px;font-size:12px;color:var(--a);border:none}.zoom:hover{text-decoration:underline}#cards.single{display:block;max-width:630px;margin:17px auto}.single .deck{gap:clamp(6px,1.8vw,15px)}.single .choose{color:var(--a);font-size:21px}
@@ -12,9 +12,9 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
 <header><div><small>MOTU 828 &nbsp; / &nbsp; STREAM DECK</small><h1>Quatre nouveaux styles</h1></div><span><i class="light"></i>Signal simulé</span></header>
 <div class="tools"><select id="layout" aria-label="Disposition"></select><select id="format" aria-label="Format"></select><button id="state" aria-pressed="false">Hors ligne</button><button id="mute" aria-pressed="false">Mute</button><button id="mono" aria-pressed="false">Mono</button><button id="pause">Ⅱ &nbsp;Pause</button></div>
 <div class="summary"><span id="status"></span><label>Signal <input id="level" type="range" min="0" max="100" value="84"></label></div>
-<div class="reference" id="view"><button id="compareStyles">Comparer les styles</button><button id="compareColors">Comparer les couleurs</button><select id="color" aria-label="Couleur commune"></select><select id="style" aria-label="Style commun" hidden></select></div><div class="reference" id="pages"><button id="newer">Styles 5–8 · Nouveaux</button><button id="older">Styles 1–4 · Classiques</button></div><div class="reference" id="refs"><button id="third">Les 4 nouvelles</button><button id="second">Volcan et cie</button><button id="first">Minuit et cie</button><button id="base">Originaux</button></div><div id="cards"></div><p id="hint">Clique sur les touches pour simuler un appui. <b>Aucune connexion à la carte.</b></p>
+<div class="reference" id="view"><button id="compareStyles">Comparer les styles</button><button id="compareColors">Comparer les couleurs</button><select id="color" aria-label="Couleur commune"></select><select id="style" aria-label="Style commun" hidden></select></div><div class="reference" id="pages"><button id="newest">Styles 9–12 · Nouveaux</button><button id="newer">Styles 5–8</button><button id="older">Styles 1–4 · Classiques</button></div><div class="reference" id="refs"><button id="third">Les 4 nouvelles</button><button id="second">Volcan et cie</button><button id="first">Minuit et cie</button><button id="base">Originaux</button></div><div id="cards"></div><p id="hint">Clique sur les touches pour simuler un appui. <b>Aucune connexion à la carte.</b></p>
 <nav><button class="arrow" id="prev" aria-label="Thème précédent">←</button><select id="picker" aria-label="Thème"></select><button class="arrow" id="next" aria-label="Thème suivant">→</button><button id="all" aria-pressed="true">Comparer</button></nav><script>(() => {
-  // ../../../../../../private/tmp/828-themes.o14Yjgxl/extra/src/themes.ts
+  // ../../../../../../private/tmp/828-themes.o14Yjgxl/series3/src/themes.ts
   function background(from, to, linear = false) {
     const rect = (fill) => `<rect width="100" height="100" fill="${fill}"/>`;
     if (!to) return rect(from);
@@ -294,7 +294,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
   };
   var panelAccent = (theme) => panelAccents[theme] ?? themes[theme].accent;
 
-  // ../../../../../../private/tmp/828-themes.o14Yjgxl/extra/src/model.ts
+  // ../../../../../../private/tmp/828-themes.o14Yjgxl/series3/src/model.ts
   var outputs = {
     monitors12: "Monitoring",
     headphones1: "Phones #1",
@@ -378,7 +378,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     });
   }
 
-  // ../../../../../../private/tmp/828-themes.o14Yjgxl/extra/src/render.ts
+  // ../../../../../../private/tmp/828-themes.o14Yjgxl/series3/src/render.ts
   var labels = {
     monitors12: "MONITOR",
     headphones1: "PHONES 1",
@@ -416,6 +416,95 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     }
     const [a, b] = pos(v, 44);
     return svg + path(`M50 74L${a} ${b}`, p.accent, 3.8) + disc(50, 74, 6, p.ink) + disc(50, 74, 3, p.dim) + text(50, 16, ch, 14, p.ink) + text(15, 61, "\u2212", 15, p.secondary) + text(85, 61, "+", 15, p.secondary) + text(50, 93, "VU", 11, p.secondary);
+  }
+  function alpha(a, s) {
+    return `<g opacity="${a}">${s}</g>`;
+  }
+  function polygon(coords, color) {
+    return `<path d="${coords}Z" fill="${color}"/>`;
+  }
+  function digits(value, x, y, w, color) {
+    const table = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgecd", "abc", "abcdefg", "abcdfg"];
+    const bars = ["M4 2H16", "M18 5V15", "M18 21V31", "M4 34H16", "M2 21V31", "M2 5V15", "M4 18H16"];
+    if (!/^[−0-9]+$/.test(value)) return text(x, y + 13, value, 30, color);
+    const s = Math.min(1.16, w / (value.length * 25 - 5));
+    return `<g transform="translate(${x} ${y})scale(${s}) skewX(-5) translate(${-(value.length * 25 - 5) / 2} -18)">` + [...value].map((n, j) => `<g transform="translate(${j * 25})">` + bars.map((b, k) => alpha((table[Number(n)] || "g").includes("abcdefg"[k]) ? 1 : 0.09, path(b, color, 3.8))).join("") + "</g>").join("") + "</g>";
+  }
+  function series3(i, l, c, v, p) {
+    const r = Math.floor(i / 5) - l.row, k = i % 5 - l.col, h = l.width >= 3, n = h ? l.width : l.height, section = h ? k : n - r - 1;
+    const shared = l.width === 1 || l.sharedBase && r === 2, channel = h ? r : k;
+    const { levels, peaks, history: history2, time } = v, label = (ch) => ch ? "R" : "L";
+    const value = (f) => f <= 0 ? "\u2212\u221E" : db(Math.round(f * 60 - 60)), tint = (f) => f > 0.9 ? p.hot : f > 0.7 ? p.warn : p.accent;
+    const lit = (f, j, count) => f * n * count >= section * count + j + 0.5;
+    return (shared ? [0, 1] : [channel]).map((ch) => {
+      const f = levels[ch], peak = peaks[ch], cx = shared ? 28 + 44 * ch : 50, first = h ? !k : !r;
+      const tag = first ? text(h ? 14 : cx, 16, label(ch), 14, p.ink) : "";
+      if (c.style === "liquid") {
+        const w = shared ? 34 : 65, top = !h && first ? 23 : 8, height = 94 - top, level = Math.max(0, Math.min(1, f * n - section)), y = 94 - height * level;
+        const clip = `water${ch}`, t2 = time * 4.3 + ch;
+        const wave = (phase) => Array.from({ length: 15 }, (_, j) => `${j ? "L" : "M"}${cx - w / 2 + w * j / 14} ${(y + (level > 0 && level < 1 ? Math.sin(phase + j * 0.45) * 3.5 : 0)).toFixed(2)}`).join("");
+        let s = `<clipPath id="${clip}">${box(cx - w / 2, top, w, height, "white", 8)}</clipPath><g clip-path="url(#${clip})">` + box(cx - w / 2, top, w, height, p.dim, 0);
+        const stops = [[0, p.accent], [0.7, p.accent], [0.7, p.warn], [0.9, p.warn], [0.9, p.hot], [1, p.hot]];
+        s += `<defs><linearGradient id="zone${ch}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${94 + section * height}" y2="${94 - (n - section) * height}">${stops.map(([offset, col]) => `<stop offset="${offset}" stop-color="${col}"/>`).join("")}</linearGradient></defs>`;
+        for (const a of [0, 1]) s += alpha(a ? 0.86 : 0.33, polygon(wave(t2 + a * 2.7) + `L${cx + w / 2} 94H${cx - w / 2}`, `url(#zone${ch})`));
+        if (level > 0) {
+          s += path(wave(t2 + 2.7), p.ink, 1.9);
+          for (let z = 0; z < 6; z++) {
+            const yy = 94 - (time * 16 + z * 13 + ch * 17) % height;
+            if (yy > y + 5) s += alpha(0.48, disc(cx + w * 0.34 * Math.cos(2.4 * z + t2 * 0.36), yy, 1.4 + z % 3, "#fff"));
+          }
+        }
+        s += alpha(0.15, box(cx - w * 0.4, top + 4, 4, height - 8, "white", 2)) + "</g>";
+        const marker = peak * n - section;
+        if (marker > 0 && marker <= 1) s += path(`M${cx - w / 2} ${94 - marker * height}h${w}`, p.ink, 2);
+        if (h) s = `<g transform="rotate(90 50 50)">${s}</g>`;
+        return s + tag;
+      }
+      if (c.style === "voxel") {
+        let s = "";
+        const w = shared ? 16 : 31, total = 5, step2 = !h && first ? 12 : 15;
+        for (let j = 0; j < total; j++) {
+          const pos = (section * total + j + 0.5) / (total * n), on = lit(f, j, total), held = peak > 0 && Math.ceil(peak * n * total) === section * total + j + 1;
+          const fill = on ? tint(pos) : held ? p.ink : p.dim;
+          const a = polygon(`M0 0L${-w} -7v10L0 10L${w} 3v-10`, fill);
+          const b = polygon(`M0 0L${w} -7v10L0 10`, "#000");
+          const lid = `M0 -14L${w} -7L0 0L${-w} -7`;
+          s = `<g transform="translate(${cx} ${84 - step2 * j})">${a + alpha(0.35, b) + polygon(lid, fill) + alpha(0.26, polygon(lid, "#fff"))}</g>` + s;
+        }
+        if (h) s = `<g transform="rotate(90 50 50)">${s}</g>`;
+        return s + tag;
+      }
+      if (c.style === "pinball") {
+        const j = h ? k : r;
+        if (shared) return text(cx, 22, label(ch), 14, p.ink) + digits(value(f), cx, 49, 38, tint(f)) + text(cx, 81, "dB", 12, p.secondary);
+        if (!j || j === n - 1 && n >= 3) {
+          const q = j ? peak : f;
+          let s2 = "";
+          for (let b = 0; b < 8; b++) s2 += disc(15 + b * 10, 85, 3.2, q * 8 > b ? tint((b + 0.5) / 8) : p.dim);
+          return text(50, 22, label(ch) + (j ? " \xB7 CR\xCATE" : " \xB7 dB"), 14, p.ink) + digits(value(q), 50, 52, 80, tint(q)) + s2;
+        }
+        let s = "";
+        const total = n === 4 ? 2 : 1, slot = n === 4 ? j - 1 : 0;
+        for (let b = 0; b < 8; b++) {
+          const x = 15 + b * 10, part = (slot + (b + 0.5) / 8) / total;
+          const col = part <= f ? tint(part) : p.dim;
+          s += box(x - 3.8, 19, 7.6, 58, col, 3) + disc(x, 86, 3, col);
+        }
+        return s;
+      }
+      if (c.style === "wake") {
+        const samples = history2[ch], end = h ? section : n - section - 1, steps = 16;
+        let s = alpha(0.5, path(h ? "M5 53H95" : `M${cx} 5V95`, p.tick, 1.8));
+        for (let b = 0; b < steps; b++) {
+          const idx = Math.round((end * steps + b) / (n * steps - 1) * (samples.length - 1));
+          const q = samples[idx], a = 4 + b * 6.1, breadth = (shared ? 17 : 37) * q;
+          const color = tint(q), dim = 0.48 + 0.52 * idx / (samples.length - 1);
+          if (q > 0) s += alpha(dim, h ? box(a - 2.2, 53 - breadth, 4.4, breadth * 2, color, 2) : box(cx - breadth, a - 2.2, breadth * 2, 4.4, color, 2));
+        }
+        if (end === n - 1) s += h ? path("M96 10V94", p.ink, 2) : path(`M${cx - (shared ? 16 : 37)} 96h${shared ? 32 : 74}`, p.ink, 2);
+        return s + (first ? box((h ? 14 : cx) - 10, 2, 20, 17, p.dim, 4) + tag : "");
+      }
+    }).join("");
   }
   function moreMeters(i, l, c, v, p) {
     const r = Math.floor(i / 5) - l.row, k = i % 5 - l.col, h = l.width >= 3;
@@ -515,6 +604,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     const name = (ch) => ch ? "R" : "L";
     const dbText = (value) => value <= 0 ? "\u2212\u221E" : db(Math.round(value * 60 - 60));
     const color = (value) => value > 0.9 ? p.hot : value > 0.7 ? p.warn : p.accent;
+    if (["liquid", "voxel", "pinball", "wake"].includes(c.style)) return series3(i, l, c, v, p);
     if (["orbit", "trace", "chevron", "tape"].includes(c.style)) return moreMeters(i, l, c, v, p);
     if (c.style === "dial") {
       if (l.height === 1 && !h) return [0, 1].map((ch) => `<g transform="translate(${ch * 46 + 4} 21) scale(.46 .61)">${needle(p, levels[ch], name(ch))}</g>`).join("");
@@ -639,6 +729,39 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     const monitor = view.output === "monitors12";
     const gain = view.online ? view.db : null;
     const style = config.style, thin = style === "line", dots = style === "dots", dial = style === "dial";
+    if (["liquid", "voxel", "pinball", "wake"].includes(style)) {
+      const mode2 = role === "mute" || role === "mono", state = mode2 ? view.online && (role === "mute" || monitor) ? view[role] : null : false;
+      const col = mode2 ? state === null ? p.disabled : state ? p.active : p.ink : volume ? gain === null ? p.disabled : p.accent : p.ink;
+      const led = state === null ? p.unlit : state ? p.active : p.ready;
+      const bg = state === null ? p.off : state ? p.lit : p.normal;
+      const label = mode2 ? role.toUpperCase() : volume ? "VOLUME" : "SORTIE";
+      const status = state === null ? "\u2014" : state ? "ON" : "OFF";
+      const arrow = role === "previous" ? "M60 24L40 42L60 60" : "M40 24L60 42L40 60";
+      const symbol = volume ? path("M31 42H69" + (role === "up" ? " M50 23V61" : ""), col, 6) : path(arrow, col, 6);
+      if (mode2 || volume || nav && layout2.readout.length === 1) {
+        if (style === "liquid") {
+          const wave = polygon("M0 73 Q24 60 51 71T100 69V100H0", mode2 ? led : col);
+          return key(bg, alpha(0.22, wave) + alpha(0.6, path("M0 73 Q24 60 51 71T100 69", mode2 ? led : col, 2)) + (mode2 ? disc(50, 22, 6, led) + text(50, 54, label, 21, col) : symbol) + text(50, 88, mode2 ? status : label, 14, col));
+        }
+        if (style === "voxel") {
+          const face = polygon("M12 17L24 9H88V74L76 85H12", col);
+          const top = polygon("M12 17L24 9H88L76 17", col);
+          const side = polygon("M88 9V74L76 85V17", col);
+          return key(bg, alpha(0.11, face) + alpha(0.64, top) + alpha(0.28, side) + (mode2 ? text(44, 46, label, 17, col) + text(44, 67, status, 15, col) : `<g transform="translate(-6 8)">${symbol}</g>`));
+        }
+        if (style === "pinball") {
+          let lights = "";
+          for (let z = 0; z < 7; z++) for (const y of [12, 88]) lights += disc(17 + z * 11, y, 2.4, mode2 ? led : col);
+          return key(bg, lights + (mode2 ? text(50, 46, label, 23, col) + text(50, 70, status, 17, col) : symbol + text(50, 77, label, 12, col)));
+        }
+        let bars = "";
+        for (let z = 0; z < 11; z++) {
+          const size = 3 + Math.abs(Math.cos(z * 1.1)) * 10;
+          bars += box(13 + 7 * z, 76 - size / 2, 4, size, mode2 ? led : col, 2);
+        }
+        return key(bg, bars + (mode2 ? text(50, 38, label, 22, col) + text(50, 58, status, 14, col) : symbol));
+      }
+    }
     if (["orbit", "trace", "chevron", "tape"].includes(style)) {
       const mode2 = role === "mute" || role === "mono";
       const used = mode2 ? view.online && (role === "mute" || monitor) ? view[role] : null : false;
@@ -703,6 +826,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
         const value = gain === null ? "\u2014" : db(gain);
         const color = muted ? p.active : gain === null ? p.secondary : p.accent;
         const status = !view.online ? "HORS LIGNE" : muted ? "MUTE" : monitor && view.mono ? "dB \xB7 MONO" : "dB";
+        if (style === "pinball") return key(muted ? p.lit : gain === null ? p.off : p.reading, text(50, 21, labels[view.output], 15, p.ink) + digits(value, 50, 51, 78, color) + text(50, 89, status, 14, color));
         if (dial || dots) return key(muted ? p.lit : gain === null ? p.off : p.reading, text(50, 23, labels[view.output], 15, p.ink) + path("M12 30H88", color, 1) + `<g style="font-family:monospace">${text(50, 67, value, 36, color)}</g>` + text(50, 86, status, 14, color));
         return key(
           muted ? p.lit : gain === null ? p.off : p.reading,
@@ -735,12 +859,16 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
   var order = Object.keys(descriptions);
   var groups = { third: order.slice(0, 4), second: [...order.slice(4, 7), "motu"], first: order.slice(7, 11), base: order.slice(11) };
   var group = "third";
-  var styles = { classic: "Original", dots: "Matrice LED", dial: "\xC0 aiguilles", line: "Minimal", orbit: "Orbites", trace: "Cascade", chevron: "Chevrons", tape: "Ruban" };
-  var info = { classic: "Segments et graduations", dots: "Diodes rondes \xB7 boutons pixel", dial: "Cadran \xB7 niveau \xB7 cr\xEAte", line: "Barres continues \xB7 traits fins", orbit: "Cadrans de niveau et de cr\xEAte", trace: "Historique du niveau \xB7 4 s", chevron: "Fl\xE8ches empil\xE9es \xB7 double trait", tape: "\xC9chelle mobile \xB7 rep\xE8re fixe" };
+  var styles = { classic: "Original", dots: "Matrice LED", dial: "\xC0 aiguilles", line: "Minimal", orbit: "Orbites", trace: "Cascade", chevron: "Chevrons", tape: "Ruban", liquid: "Fluide", voxel: "Voxels", pinball: "Flipper", wake: "Sillage" };
+  var info = { classic: "Segments et graduations", dots: "Diodes rondes \xB7 boutons pixel", dial: "Cadran \xB7 niveau \xB7 cr\xEAte", line: "Barres continues \xB7 traits fins", orbit: "Cadrans de niveau et de cr\xEAte", trace: "Historique du niveau \xB7 4 s", chevron: "Fl\xE8ches empil\xE9es \xB7 double trait", tape: "\xC9chelle mobile \xB7 rep\xE8re fixe", liquid: "Vagues et bulles \xB7 cr\xEAte en trait", voxel: "Blocs empil\xE9s en relief", pinball: "Score \xE0 sept segments", wake: "Niveaux en miroir \xB7 4 secondes" };
   var byStyle = true;
   var selection = "all";
-  var page = 1;
+  var page = 2;
   var stylePage = () => Object.keys(styles).slice(page * 4, page * 4 + 4);
+  $("newest").onclick = () => {
+    page = 2;
+    choose("all");
+  };
   $("newer").onclick = () => {
     page = 1;
     choose("all");
@@ -750,7 +878,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     choose("all");
   };
   for (const id of order) $("color").add(new Option(themes[id].label, id));
-  $("color").value = "motu";
+  $("color").value = "midnight";
   for (const [id, title] of Object.entries(styles)) $("style").add(new Option(title, id));
   function mode(flag, focus = "all") {
     byStyle = flag;
@@ -793,7 +921,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
   };
   function choose(id) {
     selection = id;
-    if (byStyle && id !== "all") page = Number(Object.keys(styles).indexOf(id) >= 4);
+    if (byStyle && id !== "all") page = Math.floor(Object.keys(styles).indexOf(id) / 4);
     try {
       const url = new URL(location.href);
       url.searchParams.set("variant", id);
@@ -832,10 +960,11 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     layout = placements(variant, format)[Number(pos)];
     const all = selection === "all";
     const series = byStyle ? stylePage() : groups[group];
+    $("newest").setAttribute("aria-pressed", page === 2);
     $("newer").setAttribute("aria-pressed", page === 1);
     $("older").setAttribute("aria-pressed", page === 0);
     for (const key2 of Object.keys(groups)) $(key2).setAttribute("aria-pressed", all && group === key2);
-    document.querySelector("h1").textContent = byStyle ? all ? page ? "Quatre nouveaux styles" : "Les quatre premiers styles" : styles[selection] + " \xB7 " + themes[$("color").value].label : all ? titles[group] : themes[selection].label;
+    document.querySelector("h1").textContent = byStyle ? all ? page === 2 ? "Quatre nouveaux styles" : page === 1 ? "Orbites, Cascade, Chevrons et Ruban" : "Les quatre premiers styles" : styles[selection] + " \xB7 " + themes[$("color").value].label : all ? titles[group] : themes[selection].label;
     $("all").setAttribute("aria-pressed", all);
     $("picker").value = selection;
     document.documentElement.style.setProperty("--accent", byStyle ? panelAccent($("color").value) : all ? "#94f9da" : panelAccent(selection));
@@ -846,7 +975,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
       const p = themes[theme];
       const el = document.createElement("article");
       el.style.setProperty("--a", panelAccent(theme));
-      el.innerHTML = `<div class="row"><button class="choose"><b>${byStyle ? "0" + (Object.keys(styles).indexOf(id) + 1) : all && group === "second" && theme === series[3] ? "R\xC9F." : String(order.indexOf(theme) + 1).padStart(2, "0")}</b>${byStyle ? styles[style] : p.label}</button><div class="swatches">${[p.dim, p.accent, p.warn, p.hot].map((c) => `<i style="--c:${c}"></i>`).join("")}</div></div><div class="deck"></div><footer><span>${byStyle ? info[style] : descriptions[theme]}</span><button class="zoom">${all ? "Agrandir \u2197" : "Comparer"}</button></footer>`;
+      el.innerHTML = `<div class="row"><button class="choose"><b>${byStyle ? String(Object.keys(styles).indexOf(id) + 1).padStart(2, "0") : all && group === "second" && theme === series[3] ? "R\xC9F." : String(order.indexOf(theme) + 1).padStart(2, "0")}</b>${byStyle ? styles[style] : p.label}</button><div class="swatches">${[p.dim, p.accent, p.warn, p.hot].map((c) => `<i style="--c:${c}"></i>`).join("")}</div></div><div class="deck"></div><footer><span>${byStyle ? info[style] : descriptions[theme]}</span><button class="zoom">${all ? "Agrandir \u2197" : "Comparer"}</button></footer>`;
       el.querySelector(".choose").onclick = el.querySelector(".zoom").onclick = () => choose(all ? id : "all");
       const deck = el.querySelector(".deck");
       const keys = layout.roles.map((role) => {
@@ -877,7 +1006,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
       }));
       window.demoHistory = hist;
     }
-    const view = { history: window.demoHistory, output: ids[index], online, db: volumes[index], mono: !index && mono, mute: mutes[index], levels, peaks: levels && window.demoHistory.map((seq) => Math.max(...seq.slice(-6))) };
+    const view = { time: t, history: window.demoHistory, output: ids[index], online, db: volumes[index], mono: !index && mono, mute: mutes[index], levels, peaks: levels && window.demoHistory.map((seq) => Math.max(...seq.slice(-6))) };
     if (!metersOnly) {
       $("pause").textContent = paused ? "\u25B6 Lecture" : "\u2161  Pause";
       $("state").setAttribute("aria-pressed", !online);
