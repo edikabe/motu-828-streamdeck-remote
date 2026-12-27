@@ -5,7 +5,7 @@ import { unzipSync, strFromU8 } from 'fflate';
 import { profile } from '../scripts/profile.mjs';
 
 test('exported profile links one editable 5 × 3 page to the manifest action', () => {
-  const manifest = JSON.parse(readFileSync('com.edikabe.motu828.sdPlugin/manifest.json', 'utf8'));
+  const manifest = JSON.parse(readFileSync('net.edikabe.motu828.sdPlugin/manifest.json', 'utf8'));
   const files = unzipSync(profile(manifest));
   const read = path => JSON.parse(strFromU8(files[path]));
   const root = Object.keys(files).find(key => key.endsWith('.sdProfile/manifest.json'));
@@ -28,4 +28,24 @@ test('exported profile links one editable 5 × 3 page to the manifest action', (
   }
   assert.equal(manifest.Profiles[0].Readonly, false);
   assert.equal(manifest.Profiles[0].DontAutoSwitchWhenInstalled, true);
+});
+
+test('net.edikabe installer and Studio profile have a distinct identity and do not switch profiles', () => {
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+  const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
+  const manifest = JSON.parse(readFileSync(`${pkg.name}.sdPlugin/manifest.json`, 'utf8'));
+  assert.equal(pkg.name, 'net.edikabe.motu828');
+  assert.equal(manifest.UUID, pkg.name);
+  assert.equal(manifest.Actions[0].UUID, `${pkg.name}.tile`);
+  assert.equal(manifest.Version, `${pkg.version}.0`);
+  for(const entry of [lock,lock.packages['']]){
+    assert.equal(entry.name, pkg.name);
+    assert.equal(entry.version, pkg.version);
+  }
+  const files=unzipSync(profile(manifest));
+  const root = Object.keys(files).find(key=>key.endsWith('.sdProfile/manifest.json'));
+  assert.equal(JSON.parse(strFromU8(files[root])).Name,'MOTU 828 Studio');
+  assert.ok(!root.includes('03FA0EF8-6FFE-430E-BB73-D1A5E8B45103'));
+  for(const file of Object.values(files))assert.doesNotMatch(strFromU8(file),/com\.edikabe\.motu828|b728de20-92ba-4f66/);
+  assert.equal(manifest.Profiles[0].DontAutoSwitchWhenInstalled,true);
 });

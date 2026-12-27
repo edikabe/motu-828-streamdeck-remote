@@ -1,18 +1,27 @@
-# MOTU 828 Remote · Stream Deck
+# MOTU 828 Studio · Stream Deck
 
 Télécommande pour la **MOTU 828 (2024)** et le **Stream Deck 15 touches** classique (5 × 3). Une seule sortie à la fois, sans encodeur. Par défaut, le plugin communique avec [828 Remote](https://github.com/edikabe/motu-828-remote-app) sur le même ordinateur. C’est le serveur Rust qui dialogue avec CueMix 5, pas le plugin.
 
-**[Télécharger le plugin v0.3.0](https://github.com/edikabe/motu-828-streamdeck-remote/releases/download/v0.3.0/com.edikabe.motu828.streamDeckPlugin)** · [Notes de version](https://github.com/edikabe/motu-828-streamdeck-remote/releases/tag/v0.3.0)
+**[Télécharger le plugin v1.0.0](https://github.com/edikabe/motu-828-streamdeck-remote/releases/download/v1.0.0/net.edikabe.motu828.streamDeckPlugin)** · [Notes de version](https://github.com/edikabe/motu-828-streamdeck-remote/releases/tag/v1.0.0)
 
 Les formats 15 touches et 14 + 1 ont été essayés sur un Stream Deck MK.2 sous macOS. Le Mini à six touches n’est pas pris en charge.
 
+## Passer de la 0.3.0 à la 1.0.0
+
+**Nouvel identifiant : `net.edikabe.motu828`.** Stream Deck traite Studio comme une extension distincte de `com.edikabe.motu828`. Le paquet ne convertit pas les profils existants et ne lit pas les réglages de l’ancien plugin.
+
+1. Garder l’ancienne extension et son profil **MOTU 828**. Noter la sortie, l’adresse du serveur et les préférences utiles.
+2. Installer Studio comme indiqué ci-dessous. Sélectionner **MOTU 828 Studio** et régler la nouvelle instance. Les réglages initiaux sont Monitoring, serveur local, palette MOTU Original, style Original et répétition désactivée.
+3. Vérifier la sortie, le niveau et les modes avant toute commande. Replacer les éventuelles actions personnelles sur le nouveau profil seulement. Ne pas mélanger les deux générations de touches sur une même grille.
+4. Pour revenir en arrière, sélectionner le profil **MOTU 828**. Ne pas supprimer l’ancien plugin tant que ses actions sont utilisées.
+
 ## Installation locale
 
-1. Avec l’application Stream Deck **7.1 ou ultérieure**, ouvrir `com.edikabe.motu828.streamDeckPlugin` téléchargé depuis la [release GitHub](https://github.com/edikabe/motu-828-streamdeck-remote/releases/latest) et accepter l’installation. Pour produire le paquet depuis les sources, voir [Compilation](#compilation).
-2. **Mise à jour :** conserver le profil existant, sans le réimporter. **Première installation :** accepter le profil **MOTU 828** inclus, puis le choisir sur le Stream Deck 15 touches. Le plugin ne force pas de bascule à l’installation. Si le profil n’est pas proposé, importer `dist/MOTU 828.streamDeckProfile` après compilation ou suivre l’étape 3.
-3. En cas de problème d’import, créer un **nouveau profil vide** et placer l’action **MOTU 828 Remote → Télécommande 828** sur les 15 touches. Ne pas l’ajouter par-dessus un profil personnel. Chaque touche déduit son rôle de sa position physique.
+1. Avec l’application Stream Deck **7.1 ou ultérieure**, ouvrir `net.edikabe.motu828.streamDeckPlugin` téléchargé depuis la [release GitHub](https://github.com/edikabe/motu-828-streamdeck-remote/releases/latest) et accepter l’installation. Pour produire le paquet depuis les sources, voir [Compilation](#compilation).
+2. **Première installation de Studio :** accepter le profil **MOTU 828 Studio** inclus, puis le choisir sur le Stream Deck 15 touches. Le plugin ne force pas de bascule à l’installation. Si le profil Studio existe déjà, ne pas le réimporter. Si le profil n’est pas proposé, importer `dist/MOTU 828 Studio.streamDeckProfile` après compilation ou suivre l’étape 3.
+3. En cas de problème d’import, créer un **nouveau profil vide** et placer l’action **MOTU 828 Studio → Télécommande 828** sur les 15 touches. Ne pas l’ajouter par-dessus un profil personnel. Chaque touche déduit son rôle de sa position physique.
 4. Dans l’éditeur, sélectionner une touche MOTU pour ouvrir ses réglages. La sortie et la disposition sont propres à chaque appareil. L’adresse de 828 Remote est commune à tous les appareils. Ces réglages sont mémorisés dans Stream Deck, pas sur la carte.
-5. Lancer CueMix 5 puis, dans le dépôt `motu-828-remote-app` configuré pour la carte, lancer `cargo run -- serve` si le serveur ne tourne pas déjà. Voir le [guide du serveur](https://github.com/edikabe/motu-828-remote-app/blob/main/docs/fr/server.md). Ne pas exposer le port 8280 sur le réseau.
+5. Lancer CueMix 5 puis, dans le dépôt `motu-828-remote-app` configuré pour la carte, lancer `cargo run -- serve` uniquement si le serveur ne tourne pas déjà (par exemple via `launchd`). Voir le [guide du serveur](https://github.com/edikabe/motu-828-remote-app/blob/main/docs/fr/server.md). Ne pas exposer le port 8280 sur le réseau.
 
 ## Choisir le serveur 828 Remote
 
@@ -63,9 +72,22 @@ Choisir une disposition puis cliquer sur une miniature **Position des vumètres*
 | C · Compact | 1 touche stéréo | 5 | 7 |
 | D · Pleine hauteur | 3 touches en hauteur | 5 | 2 ou 5 |
 
-Sur B et D, le centre exact place les deux barres indépendantes sur une même colonne. Les autres positions utilisent deux colonnes. Les thèmes MOTU Original, Studio ambre et Monochrome sont indépendants de la position.
+Sur B et D, le centre exact place les deux barres indépendantes sur une même colonne. Les autres positions utilisent deux colonnes.
 
-**Une page dynamique, pas 17 pages.** Les touches noires conservent l’action MOTU pour pouvoir changer de rôle instantanément. Une fois la disposition choisie, on peut remplacer une touche noire par une autre action dans l’éditeur. Le plugin ne déplace ni ne supprime cette autre action. Si une nouvelle disposition a besoin d’une touche manquante, l’inspecteur le signale : replacer *Télécommande 828* à cet emplacement. Sans afficheur de sortie visible, les commandes sont bloquées. Après une reconnexion USB, le plugin récupère les actions visibles auprès de Stream Deck. Si le panneau signale encore des touches non détectées alors que la grille est complète, quitter puis rouvrir cette page avant de remplacer quoi que ce soit.
+### Style graphique et palette
+
+Sur une touche **Télécommande 828** de Studio, choisir **Style graphique** et **Palette** sous l’aperçu. Ces réglages indépendants s’appliquent à l’appareil, sans modifier la sortie, la disposition ou le son. Le coin réservé reste violet. Le panneau présente les rôles des touches ; le dessin et les mesures s’affichent sur le Stream Deck.
+
+**14 palettes** : MOTU Original, Studio ambre, Monochrome, Minuit, Synthwave, Phosphore, Porcelaine, Lagune, Sakura, Cassette, Ultraviolet, Volcan, Rallye et Sauge.
+
+| Styles | Représentation |
+| --- | --- |
+| Original · Matrice LED · À aiguilles · Minimal | Segments, points lumineux, cadrans ou barres continues |
+| Orbites · Cascade · Chevrons · Ruban | Arcs, historique, flèches empilées ou graduation mobile |
+| Fluide · Voxels · Flipper · Sillage | Colonnes animées, relief, chiffres à sept segments ou niveaux en miroir |
+| Suisse · Régie · Prisme · Trame | Typographie, LED fixes avec crêtes, biseaux ou lignes fines |
+
+Le niveau des vumètres est estimé, pas une mesure en dBFS étalonnée. Le plafond visuel peut écrêter l’affichage. Les historiques d’Orbites, Cascade et Sillage utilisent au plus quatre secondes de niveaux en mémoire, jamais de son enregistré. Un changement de sortie ou une perte du signal efface cet historique. Le mouvement visuel de Fluide est décoratif.
 
 **Vumètres.** Les mesures proviennent de Monitoring et des deux casques uniquement. `VU N/D` signifie absence de mesure sur les sorties MAIN/LINE, pas silence. Les barres expirent après 750 ms sans trame. Le mode **Avant volume** suit le signal avant atténuation. **Après volume** applique la courbe provisoire de la [télécommande physique](https://github.com/edikabe/motu-828-physical-remote), le volume affiché et le MUTE estimé. Seul Phones #2 a servi à l’étalonnage. La pleine échelle (−40 à 0 dB) et le maintien des crêtes sont purement visuels.
 
@@ -82,10 +104,11 @@ npm run package
 
 ## Repères techniques
 
-- `src/model.ts` : carte commune des 3 × 17 placements et validation de la configuration. `src/render.ts` : SVG des touches. `ui/` : inspecteur de propriétés local, sans CDN.
+- `src/model.ts` : carte commune des 3 × 17 placements et validation de la configuration. `src/render.ts`, `src/meters.ts`, `src/svg.ts` et `src/themes.ts` : commandes, vumètres et palettes. `ui/` : inspecteur de propriétés local, sans CDN.
 - `src/plugin.ts` : SDK Elgato, persistance par appareil et actualisation des images modifiées. Les vumètres sont échantillonnés à 12,5 images/s au maximum. `src/deck.ts` gère les gestes et l’échelle.
-- `src/remote.ts` : une liaison partagée, par défaut sur `ws://127.0.0.1:8280`, avec quatre flux (`/ws`, `/ws/watch`, `/ws/modes`, `/ws/meters`). Le plugin n’envoie que des variations relatives et des consignes booléennes explicites. Le champ global `server` est facultatif (schéma 1) : les réglages antérieurs conservent leur serveur local. Une adresse enregistrée invalide force le mode hors ligne. Ni adresse distante ni numéro de série dans le profil.
+- `src/remote.ts` : une liaison partagée, par défaut sur `ws://127.0.0.1:8280`, avec quatre flux (`/ws`, `/ws/watch`, `/ws/modes`, `/ws/meters`). Le plugin n’envoie que des variations relatives et des consignes booléennes explicites. Le schéma 1 accepte les champs facultatifs `server` et `style` (serveur local et style Original par défaut). Cela ne transfère pas les données entre identifiants. Une adresse enregistrée invalide force le mode hors ligne. Ni adresse distante ni numéro de série dans le profil.
 - `scripts/profile.mjs` génère un profil indépendant des profils utilisateur. Les tests démarrent de faux serveurs sur des ports éphémères pour vérifier les échanges sans accéder à la vraie carte.
 - Les [maquettes de vumètres](https://github.com/edikabe/motu-828-streamdeck-remote/tree/prototype/vumetres/prototype) et le [comparatif des trois formats](https://github.com/edikabe/motu-828-streamdeck-remote/tree/prototype/touche-page/prototype/touche-page) restent sur leurs branches respectives.
+- [Comparatif interactif des 16 styles](https://github.com/edikabe/motu-828-streamdeck-remote/blob/prototype/themes/prototype/themes/index.html) : télécharger et ouvrir le HTML autonome. Le signal est simulé.
 
 Auteur : **Edikabe** (`edikabe`). Projet indépendant, sans affiliation à MOTU ou Elgato.

@@ -1,7 +1,8 @@
+import { panelAccent, themes } from '../src/themes.ts';
 import { serverPanel } from './server-panel.ts';
 import type { Server } from '../src/server.ts';
 import {
-  defaults, formats, ids, outputs, parseConfig, placements, variants,
+  defaults, formats, ids, outputs, parseConfig, placements, styles, variants,
   type Config, type Format, type Output, type Placement, type Variant,
 } from '../src/model.ts';
 
@@ -31,6 +32,11 @@ function thumbnail(place: Placement) {
     deck.append(cell);
   }
   return deck;
+}
+
+for (const [id, label] of Object.entries(styles)) $('style').append(new Option(label, id));
+for (const [id, theme] of Object.entries(themes)) {
+  $('theme').append(new Option(theme.label, id));
 }
 
 const formatChoices = (Object.keys(formats) as Format[]).map(format => {
@@ -135,8 +141,8 @@ function showLimit() {
 function render(next: Config) {
   config = next;
   showLayout();
-  document.body.dataset.theme = config.theme;
-  for (const key of ['theme', 'step', 'source', 'hold'] as const) {
+  document.body.style.setProperty('--accent', panelAccent(config.theme));
+  for (const key of ['theme', 'style', 'step', 'source', 'hold'] as const) {
     $<HTMLSelectElement>(key).value = String(config[key]);
   }
   repeat.checked = config.repeat;
@@ -165,7 +171,7 @@ controls.onchange = () => {
   if (!enabled.length) return render(config);
   const value = (key: string) => $<HTMLSelectElement>(key).value;
   update(parseConfig({
-    ...config, enabled, theme: value('theme'), step: Number(value('step')), repeat: repeat.checked,
+    ...config, enabled, theme: value('theme'), style: value('style'), step: Number(value('step')), repeat: repeat.checked,
     source: value('source'), hold: Number(value('hold')), ceiling: ceiling.valueAsNumber,
   }));
 };

@@ -15,13 +15,13 @@ async function mount(t: TestContext, settings: object = {}) {
   const { host, port } = await server(t);
   const fake = await fake828(t);
   const tmp = await mkdtemp(join(tmpdir(), 'motu828-'));
-  const cwd = join(tmp, 'com.edikabe.motu828.sdPlugin');
+  const cwd = join(tmp, 'net.edikabe.motu828.sdPlugin');
   await mkdir(cwd);
-  await copyFile('com.edikabe.motu828.sdPlugin/manifest.json', join(cwd,'manifest.json'));
+  await copyFile('net.edikabe.motu828.sdPlugin/manifest.json', join(cwd,'manifest.json'));
   const device = 'local-deck';
   const hardware = { id: device, name: 'Stream Deck', type: 0, size: { rows: 3, columns: 5 } };
   const info = { application: { font: 'Arial', language: 'fr', platform: 'mac', platformVersion: '15.0', version: '8.0.0.0' },
-    devices: [hardware], devicePixelRatio: 2, plugin: { uuid: 'com.edikabe.motu828', version: '0.3.0.0' }, colors: {} };
+    devices: [hardware], devicePixelRatio: 2, plugin: { uuid: 'net.edikabe.motu828', version: '1.0.0.0' }, colors: {} };
   let socket: WebSocket;
   const images = new Map<string,string>();
   const events: string[] = [];
@@ -51,7 +51,7 @@ async function mount(t: TestContext, settings: object = {}) {
   await until(() => events.includes('getGlobalSettings'), 'registration did not complete');
   assert.equal(events[0], 'registerPlugin');
   function send(event: string, index: number, payload: object = {}) {
-    socket.send(JSON.stringify({ event, action: 'com.edikabe.motu828.tile', context: `key-${index}`, device, payload }));
+    socket.send(JSON.stringify({ event, action: 'net.edikabe.motu828.tile', context: `key-${index}`, device, payload }));
   }
   const keyData = (i: number) => ({ controller: 'Keypad', coordinates: { column: i % 5, row: Math.floor(i / 5) }, settings: {}, isInMultiAction: false, state: 0 });
   function connection(connected: boolean) {
@@ -244,4 +244,25 @@ test('invalid saved server stays offline until a valid target is explicitly appl
   await fake.sync();
   await until(() => states.at(-1)?.online === true);
   assert.deepEqual(fake.commands, []);
+});
+
+test('style and palette changes keep the selected output, stop holds and issue no audio command',async t=>{
+  const {fake,send,keyData,states,images,saved}=await mount(t,{schema:1,devices:{'local-deck':{
+    config:{theme:'studio',repeat:true},output:'monitors12'
+  }}});
+  for(let i=0;i<15;i++)send('willAppear',i,keyData(i));
+  await fake.sync();
+  send('propertyInspectorDidAppear',10);
+  await until(()=>states.at(-1)?.online===true && !!images.get('key-10')?.includes('MONITOR'));
+  assert.deepEqual(states.at(-1)?.config,{...defaults,theme:'studio',repeat:true});
+  send('keyDown',11,keyData(11));
+  await until(()=>fake.commands.length===1);
+  fake.send('/ws',{id:1,status:'sent'});
+  const config={...defaults,theme:'lagoon',style:'console',repeat:true};
+  send('sendToPlugin',10,{kind:'update',config});
+  await until(()=>saved.length===1&&!!images.get('key-10')?.includes('#ffa88a'));
+  await sleep(550);
+  assert.equal(fake.commands.length,1);
+  assert.equal(states.at(-1)?.output,'monitors12');
+  assert.deepEqual(states.at(-1)?.config,config);
 });

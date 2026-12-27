@@ -1,5 +1,11 @@
 # Historique
 
+## [1.0.0](https://github.com/edikabe/motu-828-streamdeck-remote/releases/tag/v1.0.0) — 2026-12-27
+
+- **Rupture :** `net.edikabe.motu828` et `net.edikabe.motu828.tile` remplacent les identifiants `com.edikabe`. Le profil distinct **MOTU 828 Studio** peut cohabiter avec le précédent. [Migration manuelle des préférences](README.md#passer-de-la-030-à-la-100) : aucune modification des profils existants.
+- 14 palettes et 16 styles graphiques indépendants sur les 51 dispositions. Régie utilise des LED fixes en miroir, sans faders.
+- Historique local de niveaux pour Orbites, Cascade et Sillage. Pas de données simulées dans le plugin. Le champ facultatif `style` reste compatible avec le schéma 1 ; son absence sélectionne Original.
+
 ## [0.3.0](https://github.com/edikabe/motu-828-streamdeck-remote/releases/tag/v0.3.0) — 2026-12-26
 
 Première version distribuée sur le dépôt privé. L’installateur inclut le profil 15 touches et les trois formats des essais locaux. Les réglages existants restent compatibles (schéma 1) : sans adresse enregistrée, le plugin conserve `ws://127.0.0.1:8280`.

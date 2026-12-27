@@ -6,10 +6,10 @@ import { Deck } from '../src/deck.ts';
 test('schema 1: a pre-format device keeps its original layout, positions and preferences', () => {
   const legacy = { variant: 'C', positions: { A: 1, B: 0, C: 3, D: 1 }, theme: 'studio',
     step: 2, repeat: true, source: 'pre', ceiling: -5, hold: 250, enabled: ['headphones2','line12'] };
-  assert.deepEqual(parseConfig(legacy), { ...legacy, format: 'original' });
-  assert.deepEqual(parseConfig({ ...legacy, format: '__proto__' }), { ...legacy, format: 'original' });
+  assert.deepEqual(parseConfig(legacy), { ...legacy, style: 'classic', format: 'original' });
+  assert.deepEqual(parseConfig({ ...legacy, format: '__proto__' }), { ...legacy, style: 'classic', format: 'original' });
   for (const format of ['display', 'meters']) {
-    assert.deepEqual(parseConfig({ ...legacy, format }), { ...legacy, format });
+    assert.deepEqual(parseConfig({ ...legacy, format }), { ...legacy, style: 'classic', format });
   }
 });
 

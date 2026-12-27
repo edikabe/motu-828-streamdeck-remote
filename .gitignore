@@ -2,8 +2,8 @@
 node_modules/
 *.local.toml
 dist/
-com.edikabe.motu828.sdPlugin/bin/
-com.edikabe.motu828.sdPlugin/ui/
-com.edikabe.motu828.sdPlugin/logs/
-com.edikabe.motu828.sdPlugin/profiles/
+net.edikabe.motu828.sdPlugin/bin/
+net.edikabe.motu828.sdPlugin/ui/
+net.edikabe.motu828.sdPlugin/logs/
+net.edikabe.motu828.sdPlugin/profiles/
 *.streamDeckPlugin

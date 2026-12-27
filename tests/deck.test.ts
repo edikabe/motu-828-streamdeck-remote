@@ -76,3 +76,22 @@ test('pre/post levels, unknowns, silence, attenuation and peak hold', () => {
   bridge.meter = () => null;
   assert.equal(deck.view(2200).peaks, null);
 });
+
+test('history uses a bounded 4-second clock and never carries across outputs, signal loss or reconfiguration', () => {
+  const { deck, bridge, commands } = mock();
+  deck.configure({ ...defaults, style: 'trace' });
+  for(let i=0;i<60;i++)deck.view(80*i);
+  const full=deck.view(4800).history!;
+  assert.equal(full[0].length,51);
+  assert.ok(full[0].every(x=>x===2/3));
+  assert.deepEqual(deck.view(4960).history![0].slice(-3),[2/3,null,2/3]);
+  deck.press(deck.layout.roles.indexOf('next'));
+  assert.ok(deck.view(5040).history![0].slice(0,-1).every(x=>x===null));
+  bridge.meter=()=>null;
+  assert.equal(deck.view(5120).history,undefined);
+  bridge.meter=()=>[0,0];
+  assert.deepEqual(deck.view(5200).history![0].slice(-2),[null,0]);
+  deck.configure({...defaults,style:'wake'});
+  assert.deepEqual(deck.view(5280).history![0].slice(-2),[null,0]);
+  assert.deepEqual(commands,[]);
+});

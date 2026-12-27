@@ -1,10 +1,10 @@
 {
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
-  "UUID": "com.edikabe.motu828",
-  "Name": "MOTU 828 Remote",
+  "UUID": "net.edikabe.motu828",
+  "Name": "MOTU 828 Studio",
   "Author": "Edikabe",
   "Description": "Pilotez les huit sorties de la MOTU 828 via le serveur 828 Remote sur un Stream Deck 15 touches.",
-  "Version": "0.3.0.0",
+  "Version": "1.0.0.0",
   "SDKVersion": 3,
   "Software": {
     "MinimumVersion": "7.1"
@@ -24,13 +24,13 @@
   ],
   "CodePath": "bin/plugin.js",
   "Icon": "imgs/plugin",
-  "Category": "MOTU 828 Remote",
+  "Category": "MOTU 828 Studio",
   "CategoryIcon": "imgs/category",
   "Actions": [
     {
-      "UUID": "com.edikabe.motu828.tile",
+      "UUID": "net.edikabe.motu828.tile",
       "Name": "Télécommande 828",
-      "Tooltip": "Une touche de la télécommande. Utilisez le profil MOTU 828 ou placez cette action sur une grille 5 × 3.",
+      "Tooltip": "Une touche de la télécommande. Utilisez le profil MOTU 828 Studio ou placez cette action sur une grille 5 × 3.",
       "Icon": "imgs/action",
       "Controllers": [
         "Keypad"
@@ -47,7 +47,7 @@
   ],
   "Profiles": [
     {
-      "Name": "profiles/MOTU 828",
+      "Name": "profiles/MOTU 828 Studio",
       "DeviceType": 0,
       "Readonly": false,
       "AutoInstall": true,

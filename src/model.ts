@@ -1,3 +1,5 @@
+import { isTheme, type Theme } from './themes.ts';
+
 export const outputs = {
   monitors12: 'Monitoring', headphones1: 'Phones #1', headphones2: 'Phones #2',
   line12: 'Main Out 1–2', line34: 'Line Out 3–4', line56: 'Line Out 5–6',
@@ -9,12 +11,23 @@ export const variants = { A: 'Rangées', B: 'Colonnes', C: 'Compact', D: 'Pleine
 export type Variant = keyof typeof variants;
 export const formats = { original: 'Original', display: 'Écran dédié', meters: 'Grands vumètres' } as const;
 export type Format = keyof typeof formats;
+export const styles = {
+  classic: 'Original', dots: 'Matrice LED', dial: 'À aiguilles', line: 'Minimal',
+  orbit: 'Orbites', trace: 'Cascade', chevron: 'Chevrons', tape: 'Ruban',
+  liquid: 'Fluide', voxel: 'Voxels', pinball: 'Flipper', wake: 'Sillage',
+  swiss: 'Suisse', console: 'Régie', prism: 'Prisme', mesh: 'Trame',
+} as const;
+export type Style = keyof typeof styles;
+export function isStyle(value: unknown): value is Style {
+  return typeof value === 'string' && Object.hasOwn(styles, value);
+}
 export const cornerIndex = 14;
 export type Config = {
   format: Format;
   variant: Variant;
   positions: Record<Variant, number>;
-  theme: 'motu' | 'studio' | 'mono';
+  theme: Theme;
+  style: Style;
   enabled: Output[];
   step: 1 | 2 | 3;
   repeat: boolean;
@@ -24,7 +37,7 @@ export type Config = {
 };
 export const defaults: Config = {
   format: 'original',
-  variant: 'D', positions: { A: 0, B: 1, C: 2, D: 4 }, theme: 'motu', enabled: [...ids],
+  variant: 'D', positions: { A: 0, B: 1, C: 2, D: 4 }, theme: 'motu', style: 'classic', enabled: [...ids],
   step: 1, repeat: false, ceiling: 0, source: 'post', hold: 500,
 };
 export type Role = 'mute' | 'mono' | 'display' | 'previous' | 'next' | 'down' | 'up' | 'meter' | 'empty' | 'reserved';
@@ -40,7 +53,10 @@ export type View = {
   mute: boolean | null;
   mono: boolean | null;
   levels: [number, number] | null; // normalized 0..1, null if unavailable
-  peaks: [number, number] | null; // normalized 0..1
+  peaks: [number, number] | null;
+  // 4 seconds at the display cadence. Gaps are unknown, not silence.
+  history?: [Array<number | null>, Array<number | null>];
+  time?: number; // normalized 0..1
 };
 
 const places = ['Gauche', 'Milieu gauche', 'Centre', 'Milieu droit', 'Droite'];
@@ -133,7 +149,8 @@ export function parseConfig(raw: unknown): Config {
     variant: typeof data.variant === 'string' && Object.hasOwn(variants, data.variant) ? data.variant as Variant : defaults.variant,
     positions,
     enabled: enabled.length ? enabled : [...ids],
-    theme: data.theme === 'studio' || data.theme === 'mono' ? data.theme : 'motu',
+    style: isStyle(data.style) ? data.style : defaults.style,
+    theme: isTheme(data.theme) ? data.theme : defaults.theme,
     repeat: data.repeat === true,
     step: data.step === 2 || data.step === 3 ? data.step : 1,
     source: data.source === 'pre' ? 'pre' : 'post',

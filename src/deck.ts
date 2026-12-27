@@ -20,6 +20,7 @@ export class Deck {
   private peaks: Meter = [0, 0];
   private until: Meter = [0, 0];
   private lastFrame = 0;
+  private samples: { time: number; levels: Meter }[] = [];
 
   constructor(bridge: Bridge, config: Config, output?: Output) {
     this.bridge = bridge;
@@ -68,6 +69,22 @@ export class Deck {
     this.peaks = [0, 0];
     this.until = [0, 0];
     this.lastFrame = 0;
+    this.samples = [];
+  }
+  // Only retain actual measurements; SDK events can arrive much faster than
+  // the meter clock. Quantize to 80 ms, without filling holes after sleep.
+  private history(now: number, levels: Meter): NonNullable<View['history']> {
+    const time = Math.floor(now / 80);
+    if (this.samples.at(-1)?.time === time) this.samples.pop();
+    this.samples.push({ time, levels });
+    while (this.samples[0].time < time - 50) this.samples.shift();
+    const out: NonNullable<View['history']> = [Array(51).fill(null), Array(51).fill(null)];
+    for (const sample of this.samples) {
+      const pos = 50 + sample.time - time;
+      out[0][pos] = sample.levels[0];
+      out[1][pos] = sample.levels[1];
+    }
+    return out;
   }
   view(now: number): View {
     const { bridge, output, config } = this;
@@ -94,6 +111,10 @@ export class Deck {
       }
     }
     this.lastFrame = now;
+    if (config.style === 'liquid') view.time = Math.floor(now / 80) * .08;
+    if (config.style === 'orbit' || config.style === 'trace' || config.style === 'wake') {
+      view.history = this.history(now, levels);
+    }
     return { ...view, levels, peaks: [...this.peaks] };
   }
 }

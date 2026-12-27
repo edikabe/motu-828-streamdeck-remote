@@ -1,6 +1,6 @@
 {
-  "name": "@edikabe/motu-828-streamdeck-remote",
-  "version": "0.3.0",
+  "name": "net.edikabe.motu828",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "author": "Edikabe",
@@ -11,9 +11,9 @@
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.ts tests/*.test.mjs",
-    "validate": "streamdeck validate com.edikabe.motu828.sdPlugin",
+    "validate": "streamdeck validate net.edikabe.motu828.sdPlugin",
     "check": "npm run typecheck && npm run build && npm test && npm run validate",
-    "package": "npm run check && streamdeck pack com.edikabe.motu828.sdPlugin --output dist --force"
+    "package": "npm run check && streamdeck pack net.edikabe.motu828.sdPlugin --output dist --force"
   },
   "dependencies": {
     "@elgato/streamdeck": "3.0.9",
