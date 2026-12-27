@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>828 · Nuancier</title>
-<!-- Prototype : quelles palettes restent lisibles sur les touches, y compris en MUTE ? ?variant=liquid|voxel|pinball|wake -->
+<!-- Prototype : quelles palettes restent lisibles sur les touches, y compris en MUTE ? ?variant=swiss|console|prism|mesh -->
 <style>
 *{box-sizing:border-box}html{background:#101114;color:#eeeef1;font:14px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color-scheme:dark;--accent:#94f9da}body{margin:0 auto;max-width:1070px;padding:clamp(12px,3vw,30px) clamp(10px,2.4vw,25px) 94px}header,.row,.summary,.strip,nav,.swatches,.tools{display:flex;align-items:center;gap:8px}header,.row,.summary{justify-content:space-between}h1{font-size:clamp(22px,4vw,31px);letter-spacing:-.04em;margin:4px 0 0;font-weight:650}small{color:#a7abb7;font-size:10px;font-weight:650;letter-spacing:.15em}header span{font-size:11px;color:#b9c3cf}.light{width:7px;height:7px;display:inline-block;background:var(--accent);border-radius:100%;margin-right:6px;box-shadow:0 0 9px var(--accent)}button,select{cursor:pointer;color:inherit;font:inherit;border:1px solid #363940;background:#202227;border-radius:9px;padding:8px 11px;font-size:13px;font-weight:550;min-height:34px}button:hover,select:hover{border-color:#9097a3}button:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:3px}button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#181b20}.tools{margin:19px 0 14px;flex-wrap:wrap;border-block:1px solid #ffffff14;padding:12px 0;gap:6px}select{max-width:100%;min-width:0}#state{margin-left:auto}.summary{color:#b4bac2;font-size:12px;flex-wrap:wrap;padding:3px 1px 5px}input{width:105px;accent-color:var(--accent);margin:0;vertical-align:middle}label{display:flex;align-items:center;gap:9px}
 #cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(13px,2.2vw,24px);margin-top:16px}article{min-width:0}.row{margin:0 3px 9px}.choose{background:none;border:none;padding:0;display:flex;align-items:center;gap:9px;font-size:17px;font-weight:630;letter-spacing:-.02em;min-height:24px}.choose:hover{color:var(--a)}.choose b{font:11px ui-monospace,monospace;color:#828798}.swatches{gap:4px}.swatches i{width:17px;height:10px;border-radius:3px;background:var(--c)}.deck{padding:4.5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1vw,12px);border:1px solid #484a51;border-radius:5% / 8%;background:linear-gradient(155deg,#303238,#16171c 70%);box-shadow:inset 0 2px 3px #ffffff12,0 5px 0 #07080a,0 10px 18px #0004}.deck button{border:0;display:block;position:relative;padding:0;min-height:0;aspect-ratio:1;border-radius:19%;box-shadow:0 0 0 2px #060609,0 3px 1px 1px #000b;background:#090a0d;overflow:hidden}.deck button:enabled:hover{box-shadow:0 0 0 1px var(--a)}.deck button:active:enabled{transform:translateY(2px)}.deck button:disabled{cursor:default}img{display:block;width:100%;height:auto;pointer-events:none}.deck button:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff16,inset 0 2px 3px #ffffff09}article footer{padding:14px 3px 4px;display:flex;justify-content:space-between;align-items:center;color:#aaaeba;font-size:12px}.zoom{background:none;padding:0;min-height:20px;font-size:12px;color:var(--a);border:none}.zoom:hover{text-decoration:underline}#cards.single{display:block;max-width:630px;margin:17px auto}.single .deck{gap:clamp(6px,1.8vw,15px)}.single .choose{color:var(--a);font-size:21px}
@@ -8,13 +8,14 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
 @media(min-width:641px){body{max-width:clamp(660px,calc(148vh - 515px),1070px);padding-top:16px}.tools{margin:12px 0 8px;padding:8px 0}#cards{gap:16px;margin-top:12px}.row{margin-bottom:7px}.deck{gap:clamp(6px,1vh,12px)}#hint{margin-top:8px}}
 .reference{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#c0c3cd;margin:12px 0}.reference select{background:#181b20;padding:5px 8px;min-height:28px}.reference button{font-size:12px;min-height:28px;padding:4px 8px}.reference[hidden]{display:none}#cards article:last-child .choose b{color:#94f9da}
 #view button,#view select{font-size:13px;padding:7px 10px}#view select{margin-left:auto;color:var(--accent);font-weight:600}#cards article:last-child .choose b{color:#8f95a0}.reference[hidden],select[hidden]{display:none}#hint{padding-bottom:18px}#picker{width:140px}@media(max-width:600px){#view select{margin:0;width:100%}#view button{font-size:12px;padding:6px;flex:1}#view{gap:4px}.tools{margin-top:7px}.tools select{width:44%}.swatches{gap:2px}.swatches i{width:11px}#picker{width:120px}}
+#pages{gap:5px}#pages button{flex:auto;min-width:0} @media(max-width:600px){#pages{display:grid;grid-template-columns:repeat(2,1fr)}#pages[hidden]{display:none}}
 </style>
 <header><div><small>MOTU 828 &nbsp; / &nbsp; STREAM DECK</small><h1>Quatre nouveaux styles</h1></div><span><i class="light"></i>Signal simulé</span></header>
 <div class="tools"><select id="layout" aria-label="Disposition"></select><select id="format" aria-label="Format"></select><button id="state" aria-pressed="false">Hors ligne</button><button id="mute" aria-pressed="false">Mute</button><button id="mono" aria-pressed="false">Mono</button><button id="pause">Ⅱ &nbsp;Pause</button></div>
 <div class="summary"><span id="status"></span><label>Signal <input id="level" type="range" min="0" max="100" value="84"></label></div>
-<div class="reference" id="view"><button id="compareStyles">Comparer les styles</button><button id="compareColors">Comparer les couleurs</button><select id="color" aria-label="Couleur commune"></select><select id="style" aria-label="Style commun" hidden></select></div><div class="reference" id="pages"><button id="newest">Styles 9–12 · Nouveaux</button><button id="newer">Styles 5–8</button><button id="older">Styles 1–4 · Classiques</button></div><div class="reference" id="refs"><button id="third">Les 4 nouvelles</button><button id="second">Volcan et cie</button><button id="first">Minuit et cie</button><button id="base">Originaux</button></div><div id="cards"></div><p id="hint">Clique sur les touches pour simuler un appui. <b>Aucune connexion à la carte.</b></p>
+<div class="reference" id="view"><button id="compareStyles">Comparer les styles</button><button id="compareColors">Comparer les couleurs</button><select id="color" aria-label="Couleur commune"></select><select id="style" aria-label="Style commun" hidden></select></div><div class="reference" id="pages"><button id="design">13–16 · Studio</button><button id="newest">9–12 · Créatifs</button><button id="newer">5–8 · Instruments</button><button id="older">1–4 · Classiques</button></div><div class="reference" id="refs"><button id="third">Les 4 nouvelles</button><button id="second">Volcan et cie</button><button id="first">Minuit et cie</button><button id="base">Originaux</button></div><div id="cards"></div><p id="hint">Clique sur les touches pour simuler un appui. <b>Aucune connexion à la carte.</b></p>
 <nav><button class="arrow" id="prev" aria-label="Thème précédent">←</button><select id="picker" aria-label="Thème"></select><button class="arrow" id="next" aria-label="Thème suivant">→</button><button id="all" aria-pressed="true">Comparer</button></nav><script>(() => {
-  // ../../../../../../private/tmp/828-themes.o14Yjgxl/series3/src/themes.ts
+  // ../../../../../../private/tmp/828-themes.o14Yjgxl/series4/src/themes.ts
   function background(from, to, linear = false) {
     const rect = (fill) => `<rect width="100" height="100" fill="${fill}"/>`;
     if (!to) return rect(from);
@@ -294,7 +295,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
   };
   var panelAccent = (theme) => panelAccents[theme] ?? themes[theme].accent;
 
-  // ../../../../../../private/tmp/828-themes.o14Yjgxl/series3/src/model.ts
+  // ../../../../../../private/tmp/828-themes.o14Yjgxl/series4/src/model.ts
   var outputs = {
     monitors12: "Monitoring",
     headphones1: "Phones #1",
@@ -378,7 +379,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     });
   }
 
-  // ../../../../../../private/tmp/828-themes.o14Yjgxl/series3/src/render.ts
+  // ../../../../../../private/tmp/828-themes.o14Yjgxl/series4/src/render.ts
   var labels = {
     monitors12: "MONITOR",
     headphones1: "PHONES 1",
@@ -429,6 +430,107 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     if (!/^[−0-9]+$/.test(value)) return text(x, y + 13, value, 30, color);
     const s = Math.min(1.16, w / (value.length * 25 - 5));
     return `<g transform="translate(${x} ${y})scale(${s}) skewX(-5) translate(${-(value.length * 25 - 5) / 2} -18)">` + [...value].map((n, j) => `<g transform="translate(${j * 25})">` + bars.map((b, k) => alpha((table[Number(n)] || "g").includes("abcdefg"[k]) ? 1 : 0.09, path(b, color, 3.8))).join("") + "</g>").join("") + "</g>";
+  }
+  var collection = ["swiss", "console", "prism", "mesh"];
+  var type = (x, y, s, size, col, weight = 500, anchor = "middle", spacing = 0) => `<text x="${x}" y="${y}" fill="${col}" font-family="Helvetica Neue,Arial,sans-serif" font-size="${size}" letter-spacing="${spacing}" font-weight="${weight}" text-anchor="${anchor}">${s}</text>`;
+  var strokeBox = (x, y, w, h, r, color, width = 1.6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" stroke="${color}" stroke-width="${width}" fill="none"/>`;
+  function designMeters(i, l, c, v, p) {
+    const row = Math.floor(i / 5) - l.row, col = i % 5 - l.col, h = l.width >= 3, n = h ? l.width : l.height, j = h ? col : n - 1 - row;
+    const shared = l.width === 1 || l.sharedBase && row === 2, channel = h ? row : col;
+    const norm = (t2) => Math.max(0, Math.min(1, t2 * n - j)), tone = (t2) => t2 > 0.9 ? p.hot : t2 > 0.7 ? p.warn : p.accent;
+    const scale = (t2) => db(Math.round(-60 + t2 * 60)), top = !row && !h;
+    return (shared ? [0, 1] : [channel]).map((ch) => {
+      const name = ch ? "R" : "L", f = v.levels[ch], peak = v.peaks[ch], peakIn = peak * n > j && peak * n <= j + 1;
+      const x = shared ? 28 + 44 * ch : 50, w = shared ? 34 : 74, lo = top ? 23 : 6, hi = 94, H = hi - lo;
+      const y = (a) => hi - a * H, heading = top ? type(x, 17, name, 16, p.ink, 700) : "";
+      const parts = [[0, 0.7, p.accent], [0.7, 0.9, p.warn], [0.9, 1, p.hot]];
+      const drawZones = (shape) => parts.map(([a, b, color]) => {
+        const start = norm(a), end = norm(Math.min(b, f));
+        return end > start ? shape(start, end, color) : "";
+      }).join("");
+      if (c.style === "swiss") {
+        const title = f > 0 ? scale(f) : "\u2212\u221E";
+        if (h) {
+          const level = norm(f);
+          return type(10, 27, col === 0 ? name : scale(j / n), 16, p.secondary, 600, "start") + type(90, 27, col === n - 1 ? title : scale((j + 1) / n), 19, p.ink, 700, "end") + box(9, 40, 82, 42, p.dim, 0) + drawZones((a, b, clr) => box(9 + 82 * a, 40, 82 * (b - a), 42, clr, 0)) + (peakIn ? box(8 + 82 * norm(peak), 36, 2, 50, p.ink, 0) : "");
+        }
+        const left = shared ? x - 17 : 11, bw = shared ? 10 : 17;
+        const bar = (a, b, color) => box(left, 94 - 88 * b, bw, (b - a) * 88, color, 0);
+        let s2 = bar(0, 1, p.dim) + drawZones(bar) + (peakIn ? box(left - 2, 93 - 88 * norm(peak), bw + 4, 2, p.ink, 0) : "");
+        if (shared) return s2 + type(x + 10, 25, top ? name : scale((j + 1) / n), top ? 18 : 11, p.ink, 650) + type(x + 10, 86, scale(j / n), 10, p.secondary);
+        if (top) return s2 + type(37, 44, name, 46, p.ink, 750, "start", -2) + type(37, 86, title, 31, p.accent, 650, "start", -1.6);
+        return s2 + type(38, 28, scale((j + 1) / n), 20, p.ink, 650, "start", -0.8) + path("M39 49H55", p.secondary, 2) + type(38, 89, scale(j / n), 16, p.secondary, 500, "start");
+      }
+      if (c.style === "console") {
+        const pad = h ? 7 : lo, span = h ? 86 : H, center = shared ? x : 45;
+        const at = (a) => h ? 7 + a * span : 94 - a * span;
+        const slot = (a, b, col2) => h ? box(at(a), 43, span * (b - a), 6, col2, 1) : box(center - 3, at(b), 6, span * (b - a), col2, 1);
+        let s2 = (h ? "" : heading) + slot(0, 1, p.dim) + drawZones(slot);
+        for (let z = 0; z <= 10; z++) {
+          const t2 = at(z / 10), len = z % 5 ? 5 : 11;
+          s2 += path(h ? `M${t2} 32v-${len}M${t2} 60v${len}` : `M${center - 11} ${t2}h-${len}M${center + 11} ${t2}h${len}`, z % 5 ? p.tick : p.secondary, z % 5 ? 1.2 : 1.9);
+        }
+        if (h) s2 += type(13, 86, col === 0 ? name : "", 15, p.ink, 650) + type(88, 86, scale((j + 1) / n), 13, p.secondary, 600, "end");
+        else if (!shared) s2 += type(93, lo + 9, scale((j + 1) / n), 13, p.secondary, 600, "end") + type(93, 92, scale(j / n), 13, p.secondary, 600, "end");
+        if (peakIn) {
+          const t2 = at(norm(peak));
+          s2 += h ? path(`M${t2} 35v22`, p.hot, 2.4) : path(`M${center - 10} ${t2}h20`, p.hot, 2.4);
+        }
+        if (f * n > j && f * n <= j + 1) {
+          const t2 = at(norm(f)), wide = shared ? 31 : 46;
+          s2 += `<defs><linearGradient id="f${ch}" x2="0" y2="1"><stop stop-color="#f9fcff"/><stop offset=".46" stop-color="#9ba5ae"/><stop offset=".56" stop-color="#707982"/><stop offset="1" stop-color="#cbd4db"/></linearGradient></defs><g transform="${h ? `translate(${t2} 46)rotate(90)` : `translate(${center} ${t2})`}">` + box(-wide / 2 - 1, -11, wide + 2, 24, "#05070a", 4) + box(-wide / 2, -10, wide, 20, `url(#f${ch})`, 3) + box(-wide / 2 + 3, -2, wide - 6, 4, "#16212a", 1) + box(-wide / 2 + 4, -1, wide - 8, 2, p.accent, 0) + "</g>";
+        }
+        return s2;
+      }
+      if (c.style === "prism") {
+        const width = (t2) => w * (0.18 + 0.82 * (j + t2) / n), edge = ch === 0 ? x + w / 2 : x - w / 2, dir = ch === 0 ? -1 : 1;
+        const xy = (u, a) => h ? `${7 + 86 * a},${100 - u}` : `${u},${y(a)}`;
+        const wedge = (a, b, clr) => polygon(`M${xy(edge, a)}L${xy(edge + dir * width(a), a)}L${xy(edge + dir * width(b), b)}L${xy(edge, b)}`, clr);
+        const end = norm(f);
+        let s2 = wedge(0, 1, p.dim) + drawZones(wedge);
+        if (end > 0) s2 += alpha(0.24, polygon(`M${xy(edge, 0)}L${xy(edge + dir * width(end) * 0.64, end)}L${xy(edge, end)}`, "#fff"));
+        if (peakIn) {
+          const a = norm(peak);
+          s2 += path(`M${xy(edge, a)}L${xy(edge + dir * width(a), a)}`, p.ink, 3);
+        }
+        return s2 + (h ? col === 0 ? type(16, 18, name, 15, p.ink, 700) : "" : heading);
+      }
+      const num = 18, offset = shared ? 17 : 34;
+      let s = h ? col === 0 ? type(13, 17, name, 14, p.ink, 600) : "" : heading;
+      for (let z = 0; z < num; z++) {
+        const a = (z + 0.5) / num, t2 = (j + a) / n, on = t2 <= f, held = peak && Math.ceil(peak * n * num) === j * num + z + 1;
+        const length = offset * (0.28 + 0.72 * Math.pow(Math.sin(Math.PI * t2), 0.8));
+        const mark = h ? `M${7 + 86 * a} ${51 - length}v${length * 2}` : `M${x - length} ${y(a)}h${length * 2}`;
+        s += path(mark, held ? p.ink : on ? tone(t2) : p.dim, held ? 3.5 : on ? 2.45 : 1.8);
+      }
+      return s;
+    }).join("");
+  }
+  function designKey(role, p, s, v) {
+    const mode2 = role === "mute" || role === "mono", vol = role === "up" || role === "down";
+    const on = mode2 ? v.online && (role === "mute" || v.output === "monitors12") ? v[role] : null : false;
+    const bg = on === null ? p.off : on ? p.lit : p.normal, ink = on === null ? p.disabled : on ? p.active : p.ink;
+    const led = on === null ? p.unlit : on ? p.active : p.ready, state = on === null ? "\u2014" : on ? "ON" : "OFF";
+    const color = vol ? v.online && v.db !== null ? p.accent : p.disabled : ink;
+    const title = mode2 ? role.toUpperCase() : vol ? "VOLUME" : "SORTIE";
+    const prev = role === "previous", up = role === "up";
+    const icon = (x, y, weight, r = 20) => `<g transform="translate(${x} ${y})scale(${r / 20})">` + path(vol ? "M-20 0H20" + (up ? "M0 -20V20" : "") : prev ? "M20 0H-20L-3 -17M-20 0L-3 17" : "M-20 0H20L3 -17M20 0L3 17", color, weight) + "</g>";
+    if (s === "swiss") return key(bg, type(10, 24, title, 15, ink, 700, "start", -0.35) + (mode2 ? type(10, 82, state, 31, ink, 650, "start", -1.6) + box(78, 69, 11, 11, led, 0) : icon(38, 62, 4.7, 23)));
+    if (s === "console") {
+      const frame = strokeBox(10, 11, 80, 78, 8, p.tick, 1.3) + alpha(0.07, box(11, 12, 78, 75, p.ink, 7));
+      return key(bg, frame + (mode2 ? box(31, 23, 38, 5, led, 1) + type(50, 56, title, 19, ink, 650) + type(50, 77, state, 13, ink, 500) : icon(50, 41, 4, 18) + type(50, 78, title, 11, ink, 600, "middle", 1.2)));
+    }
+    if (s === "prism") {
+      const shape = prev ? "M25 47L67 24V70" : "M75 47L33 24V70";
+      return key(bg, mode2 ? polygon("M0 0H100L0 40", led) + type(50, 59, title, 19, ink, 700, "middle", 0.7) + type(50, 80, state, 14, ink, 500) : vol ? icon(50, 50, 5.5, 26) : polygon(shape, ink));
+    }
+    const glyph = mode2 ? type(50, 51, title, 19, ink, 500, "middle", 1.4) : icon(50, 38, 2.7, 21);
+    let ticks = "";
+    for (let j = 0; j < 15; j++) {
+      const h = 3 + Math.sin(j * Math.PI / 14) * 12;
+      ticks += path(`M${15 + j * 5} ${76 - h / 2}v${h}`, mode2 ? led : color, 1.8);
+    }
+    return key(bg, glyph + ticks + (mode2 ? type(50, 23, state, 12, ink, 650, "middle", 1) : ""));
   }
   function series3(i, l, c, v, p) {
     const r = Math.floor(i / 5) - l.row, k = i % 5 - l.col, h = l.width >= 3, n = h ? l.width : l.height, section = h ? k : n - r - 1;
@@ -665,6 +767,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     if (line || !view.online || !levels) {
       return text(50, 52, "\u2014", 25, p.secondary) + text(50, 75, line ? "VU N/D" : "SANS TRAME", 12, p.secondary);
     }
+    if (collection.includes(config.style)) return designMeters(index2, layout2, config, view, p);
     if (config.style && config.style !== "classic") return alternative(index2, layout2, config, view, p);
     const { height, width } = layout2;
     const row = Math.floor(index2 / 5) - layout2.row, col = index2 % 5 - layout2.col;
@@ -729,6 +832,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     const monitor = view.output === "monitors12";
     const gain = view.online ? view.db : null;
     const style = config.style, thin = style === "line", dots = style === "dots", dial = style === "dial";
+    if (collection.includes(style) && (role === "mono" || role === "mute" || volume || nav && layout2.readout.length === 1)) return designKey(role, p, style, view);
     if (["liquid", "voxel", "pinball", "wake"].includes(style)) {
       const mode2 = role === "mute" || role === "mono", state = mode2 ? view.online && (role === "mute" || monitor) ? view[role] : null : false;
       const col = mode2 ? state === null ? p.disabled : state ? p.active : p.ink : volume ? gain === null ? p.disabled : p.accent : p.ink;
@@ -826,6 +930,13 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
         const value = gain === null ? "\u2014" : db(gain);
         const color = muted ? p.active : gain === null ? p.secondary : p.accent;
         const status = !view.online ? "HORS LIGNE" : muted ? "MUTE" : monitor && view.mono ? "dB \xB7 MONO" : "dB";
+        if (collection.includes(style)) {
+          const bg = muted ? p.lit : gain === null ? p.off : p.reading;
+          if (style === "swiss") return key(bg, type(9, 24, labels[view.output], 15, p.ink, 700, "start", -0.4) + type(7, 67, value, 44, color, 750, "start", -2) + type(10, 87, status, 13, color, 600, "start"));
+          if (style === "console") return key(bg, type(50, 22, labels[view.output], 14, p.ink, 600) + strokeBox(8, 29, 84, 42, 4, color, 1.3) + `<g style="font-family:monospace">${text(50, 62, value, 32, color)}</g>` + type(50, 88, status, 12, color, 600));
+          if (style === "prism") return key(bg, polygon("M0 0H100L0 13", color) + type(50, 31, labels[view.output], 14, p.ink, 700) + type(50, 67, value, 36, color, 750) + type(50, 85, status, 13, color, 600));
+          return key(bg, type(50, 24, labels[view.output], 14, p.ink, 500, "middle", 0.5) + type(50, 66, value, 41, color, 300) + type(50, 86, status, 12, color, 500, "middle", 0.8));
+        }
         if (style === "pinball") return key(muted ? p.lit : gain === null ? p.off : p.reading, text(50, 21, labels[view.output], 15, p.ink) + digits(value, 50, 51, 78, color) + text(50, 89, status, 14, color));
         if (dial || dots) return key(muted ? p.lit : gain === null ? p.off : p.reading, text(50, 23, labels[view.output], 15, p.ink) + path("M12 30H88", color, 1) + `<g style="font-family:monospace">${text(50, 67, value, 36, color)}</g>` + text(50, 86, status, 14, color));
         return key(
@@ -859,12 +970,16 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
   var order = Object.keys(descriptions);
   var groups = { third: order.slice(0, 4), second: [...order.slice(4, 7), "motu"], first: order.slice(7, 11), base: order.slice(11) };
   var group = "third";
-  var styles = { classic: "Original", dots: "Matrice LED", dial: "\xC0 aiguilles", line: "Minimal", orbit: "Orbites", trace: "Cascade", chevron: "Chevrons", tape: "Ruban", liquid: "Fluide", voxel: "Voxels", pinball: "Flipper", wake: "Sillage" };
-  var info = { classic: "Segments et graduations", dots: "Diodes rondes \xB7 boutons pixel", dial: "Cadran \xB7 niveau \xB7 cr\xEAte", line: "Barres continues \xB7 traits fins", orbit: "Cadrans de niveau et de cr\xEAte", trace: "Historique du niveau \xB7 4 s", chevron: "Fl\xE8ches empil\xE9es \xB7 double trait", tape: "\xC9chelle mobile \xB7 rep\xE8re fixe", liquid: "Vagues et bulles \xB7 cr\xEAte en trait", voxel: "Blocs empil\xE9s en relief", pinball: "Score \xE0 sept segments", wake: "Niveaux en miroir \xB7 4 secondes" };
+  var styles = { classic: "Original", dots: "Matrice LED", dial: "\xC0 aiguilles", line: "Minimal", orbit: "Orbites", trace: "Cascade", chevron: "Chevrons", tape: "Ruban", liquid: "Fluide", voxel: "Voxels", pinball: "Flipper", wake: "Sillage", swiss: "Suisse", console: "R\xE9gie", prism: "Prisme", mesh: "Trame" };
+  var info = { classic: "Segments et graduations", dots: "Diodes rondes \xB7 boutons pixel", dial: "Cadran \xB7 niveau \xB7 cr\xEAte", line: "Barres continues \xB7 traits fins", orbit: "Cadrans de niveau et de cr\xEAte", trace: "Historique du niveau \xB7 4 s", chevron: "Fl\xE8ches empil\xE9es \xB7 double trait", tape: "\xC9chelle mobile \xB7 rep\xE8re fixe", liquid: "Vagues et bulles \xB7 cr\xEAte en trait", voxel: "Blocs empil\xE9s en relief", pinball: "Score \xE0 sept segments", wake: "Niveaux en miroir \xB7 4 secondes", swiss: "Typographie et aplats", console: "Curseur sur rail gradu\xE9", prism: "Biseaux en miroir", mesh: "Lignes fines et profil fusel\xE9" };
   var byStyle = true;
   var selection = "all";
-  var page = 2;
+  var page = 3;
   var stylePage = () => Object.keys(styles).slice(page * 4, page * 4 + 4);
+  $("design").onclick = () => {
+    page = 3;
+    choose("all");
+  };
   $("newest").onclick = () => {
     page = 2;
     choose("all");
@@ -878,7 +993,7 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     choose("all");
   };
   for (const id of order) $("color").add(new Option(themes[id].label, id));
-  $("color").value = "midnight";
+  $("color").value = "motu";
   for (const [id, title] of Object.entries(styles)) $("style").add(new Option(title, id));
   function mode(flag, focus = "all") {
     byStyle = flag;
@@ -960,11 +1075,12 @@ nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius
     layout = placements(variant, format)[Number(pos)];
     const all = selection === "all";
     const series = byStyle ? stylePage() : groups[group];
+    $("design").setAttribute("aria-pressed", page === 3);
     $("newest").setAttribute("aria-pressed", page === 2);
     $("newer").setAttribute("aria-pressed", page === 1);
     $("older").setAttribute("aria-pressed", page === 0);
     for (const key2 of Object.keys(groups)) $(key2).setAttribute("aria-pressed", all && group === key2);
-    document.querySelector("h1").textContent = byStyle ? all ? page === 2 ? "Quatre nouveaux styles" : page === 1 ? "Orbites, Cascade, Chevrons et Ruban" : "Les quatre premiers styles" : styles[selection] + " \xB7 " + themes[$("color").value].label : all ? titles[group] : themes[selection].label;
+    document.querySelector("h1").textContent = byStyle ? all ? page === 3 ? "Quatre styles studio" : page === 2 ? "Fluide, Voxels, Flipper et Sillage" : page === 1 ? "Orbites, Cascade, Chevrons et Ruban" : "Les quatre premiers styles" : styles[selection] + " \xB7 " + themes[$("color").value].label : all ? titles[group] : themes[selection].label;
     $("all").setAttribute("aria-pressed", all);
     $("picker").value = selection;
     document.documentElement.style.setProperty("--accent", byStyle ? panelAccent($("color").value) : all ? "#94f9da" : panelAccent(selection));
