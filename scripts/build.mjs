@@ -6,7 +6,11 @@ const dir = 'net.edikabe.motu828.sdPlugin';
 const manifest = JSON.parse(await readFile(`${dir}/manifest.json`, 'utf8'));
 const pkg = JSON.parse(await readFile('package.json', 'utf8'));
 if (manifest.UUID !== pkg.name || dir !== `${manifest.UUID}.sdPlugin` || manifest.Actions[0].UUID !== `${manifest.UUID}.tile`) throw new Error('Désaccord des identifiants du plugin');
-if (manifest.Version !== `${pkg.version}.0`) throw new Error('Désaccord de versions du manifeste et de package.json');
+// Stream Deck needs a distinct fourth component to install another local build.
+if (!Number.isSafeInteger(pkg.streamDeckBuild) || pkg.streamDeckBuild < 0 ||
+    manifest.Version !== `${pkg.version}.${pkg.streamDeckBuild}`) {
+  throw new Error('Désaccord de versions du manifeste et de package.json');
+}
 for (const path of ['dist', `${dir}/ui`, `${dir}/profiles`]) await mkdir(path, { recursive: true });
 await build({
   entryPoints: ['src/main.ts'], bundle: true, platform: 'node', target: 'node24', format: 'esm',

@@ -79,8 +79,18 @@ function designKey(role: Role, p: Palette, s: Style, v: View) {
   }
   return key(bg, glyph + ticks + (mode ? typography(50, 23, state, 12, ink, 650, 'middle', 1) : ''));
 }
+
+function muteIcon(muted: boolean, color: string) {
+  const speaker = polygon('M15 42H29L48 25V75L29 58H15', color);
+  const sound = muted
+    ? 'M61 39L83 61M83 39L61 61'
+    : 'M60 39Q71 50 60 61M70 29Q91 50 70 71';
+  return speaker + path(sound, color, 6);
+}
+
 export function renderKey(index: number, layout: Placement, config: Config, view: View): string {
-  const role = layout.roles[index];
+  const combined = layout.roles[index] === 'mute' && layout.readout.includes(index);
+  const role = combined ? 'display' : layout.roles[index];
   const base = themes[config.theme];
   if (role === 'meter') return key(base.normal, meter(index, layout, config, view));
   const display = role === 'display' || (role === 'next' && layout.readout.length === 2);
@@ -302,7 +312,11 @@ export function renderKey(index: number, layout: Placement, config: Config, view
       const muted = view.online && view.mute;
       const value = gain === null ? '—' : db(gain);
       const color = muted ? p.active : gain === null ? p.secondary : p.accent;
-      const status = !view.online ? 'HORS LIGNE' : muted ? 'MUTE' : monitor && view.mono ? 'dB · MONO' : 'dB';
+      if (combined && view.online && view.muteFeedback === 'speaker' && view.mute !== null) {
+        return key(muted ? p.lit : gain === null ? p.off : p.reading, muteIcon(view.mute, color));
+      }
+      const status = !view.online ? 'HORS LIGNE' : combined && view.mute === null ? 'MUTE ?'
+        : muted ? 'MUTE' : monitor && view.mono ? 'dB · MONO' : 'dB';
       if (studioStyles.includes(style)) {
         const bg = muted ? p.lit : gain === null ? p.off : p.reading;
         if (style === 'swiss')

@@ -17,6 +17,7 @@ export class Deck {
   layout: ReturnType<typeof placement>;
   private bridge: Bridge;
   private repeatTimer?: NodeJS.Timeout;
+  private muteCue?: { target: boolean; requestedAt: number; shownAt?: number };
   private peaks: Meter = [0, 0];
   private until: Meter = [0, 0];
   private lastFrame = 0;
@@ -35,14 +36,29 @@ export class Deck {
     this.layout = placement(config);
     if (!config.enabled.includes(this.output)) this.output = config.enabled[0];
   }
-  cancel() {
+  release() {
     clearTimeout(this.repeatTimer);
   }
-  press(index: number) {
-    this.cancel();
+  cancel() {
+    this.release();
+    this.muteCue = undefined;
+  }
+  press(index: number, now = performance.now()) {
+    this.release();
     const role = this.layout.roles[index];
     const { enabled, step, repeat } = this.config;
     const output = this.output;
+    if (role === 'mute' && this.layout.readout.includes(index)) {
+      const current = this.bridge.mode(output, 'mute');
+      if (current === null) return false;
+      // toggle() can synchronously publish the pending (unknown) mode.
+      const previous = this.muteCue;
+      this.muteCue = { target: !current, requestedAt: now };
+      if (this.bridge.toggle(output, 'mute')) return true;
+      this.muteCue = previous;
+      return false;
+    }
+    this.muteCue = undefined;
     if (role === 'next' || role === 'previous') {
       const delta = role === 'next' ? 1 : -1;
       this.output = enabled[(enabled.indexOf(output) + delta + enabled.length) % enabled.length];
@@ -86,11 +102,25 @@ export class Deck {
     }
     return out;
   }
+  private muteFeedback(now: number, mute: boolean | null): View['muteFeedback'] {
+    const cue = this.muteCue;
+    if (!cue) return;
+    if (cue.shownAt === undefined && now - cue.requestedAt < 3000) {
+      // Retain the old image for a brief round trip, not a spurious “MUTE ?” frame.
+      if (mute === null) return now - cue.requestedAt < 150 ? 'waiting' : undefined;
+      if (mute === cue.target) cue.shownAt = now;
+    }
+    // Only the matching published state starts the clock, not the command reply.
+    if (cue.shownAt !== undefined && mute === cue.target && now - cue.shownAt < 500) return 'speaker';
+    this.muteCue = undefined;
+  }
   view(now: number): View {
     const { bridge, output, config } = this;
     const db = bridge.db(output);
     const mute = bridge.mode(output, 'mute');
     const view: View = { output, online: bridge.online, db, mute, mono: bridge.mode(output, 'mono'), levels: null, peaks: null };
+    if (!bridge.online) this.muteCue = undefined;
+    if (this.muteCue) view.muteFeedback = this.muteFeedback(now, mute);
     const meter = bridge.meter(output);
     const gain = config.source === 'pre' ? 0 : db;
     if (!meter || gain === null || output.startsWith('line')) {

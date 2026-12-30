@@ -24,6 +24,7 @@ test('exported profile links one editable 5 × 3 page to the manifest action', (
     const tile = Actions[`${i % 5},${Math.floor(i / 5)}`];
     assert.equal(tile.UUID, manifest.Actions[0].UUID);
     assert.equal(tile.Plugin.UUID, manifest.UUID);
+    assert.equal(tile.Plugin.Version, manifest.Version);
     assert.deepEqual(tile.Settings, {});
   }
   assert.equal(manifest.Profiles[0].Readonly, false);
@@ -37,7 +38,8 @@ test('net.edikabe installer and Studio profile have a distinct identity and do n
   assert.equal(pkg.name, 'net.edikabe.motu828');
   assert.equal(manifest.UUID, pkg.name);
   assert.equal(manifest.Actions[0].UUID, `${pkg.name}.tile`);
-  assert.equal(manifest.Version, `${pkg.version}.0`);
+  assert.ok(Number.isSafeInteger(pkg.streamDeckBuild) && pkg.streamDeckBuild >= 0);
+  assert.equal(manifest.Version, `${pkg.version}.${pkg.streamDeckBuild}`);
   for(const entry of [lock,lock.packages['']]){
     assert.equal(entry.name, pkg.name);
     assert.equal(entry.version, pkg.version);

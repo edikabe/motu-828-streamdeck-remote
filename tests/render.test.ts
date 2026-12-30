@@ -8,8 +8,9 @@ const dim = '#183336';
 const bulbs = (svg: string) => [...svg.matchAll(/<rect [^>]*rx="1\.1" fill="(#[\da-f]+)"/g)].map(m => m[1]);
 
 function key(role: Role, state: Partial<View> = {}, options: Partial<Config> = {}) {
-  const layout = placements('C')[2];
-  return renderKey(layout.roles.indexOf(role), layout, { ...defaults, variant: 'C', ...options }, { ...view, ...state });
+  const config: Config = { ...defaults, variant: 'C', ...options };
+  const layout = placements('C', config.format, config.muteReadout)[2];
+  return renderKey(layout.roles.indexOf(role), layout, config, { ...view, ...state });
 }
 
 test('all 17 placements render standalone keys, left full scale and right silent', () => {
@@ -62,15 +63,26 @@ test('missing frames and unavailable meters are not silence', () => {
 });
 
 test('gain, mute, mono, unknown state and single-output controls are independent', () => {
-  assert.match(key('display', { mute: true }), />−18<.*>MUTE</);
-  assert.match(key('display', { db: -100 }), />−∞<.*>dB</);
-  assert.match(key('display', { db: 0, mono: true }), />0<.*>dB · MONO</);
-  assert.match(key('display', { online: false }), />—<.*>HORS LIGNE</);
-  assert.match(key('display', { db: null }), />—</);
-  assert.match(key('mute', { mute: true }), /#ffac55/);
-  assert.doesNotMatch(key('mute', { mute: null }), /#42d89e/);
+  const separate = (state: Partial<View>) => key('display', state, { muteReadout: false });
+  assert.match(separate({ mute: true }), />−18<.*>MUTE</);
+  assert.match(separate({ db: -100 }), />−∞<.*>dB</);
+  assert.match(separate({ db: 0, mono: true }), />0<.*>dB · MONO</);
+  assert.match(separate({ online: false }), />—<.*>HORS LIGNE</);
+  assert.match(separate({ db: null }), />—</);
+  assert.match(key('mute', { mute: true }, { muteReadout: false }), /#ffac55/);
+  assert.doesNotMatch(key('mute', { mute: null }, { muteReadout: false }), /#42d89e/);
   assert.doesNotMatch(key('mono', { output: 'headphones2' }), /#42d89e/);
   assert.notEqual(key('next'), key('next', {}, { enabled: ['monitors12'] }));
+});
+
+test('the clickable screen only replaces the readout during brief speaker feedback', () => {
+  assert.match(key('mute'), />MONITOR<.*>−18<.*>dB</);
+  assert.match(key('mute', { mute: true, output: 'headphones1' }), />PHONES 1<.*>−18<.*>MUTE</);
+  assert.match(key('mute', { mute: true, muteFeedback: 'speaker' }), /M61 39L83 61M83 39L61 61/);
+  assert.match(key('mute', { mute: false, muteFeedback: 'speaker' }), /M60 39Q71 50 60 61/);
+  assert.match(key('mute', { mute: null, muteFeedback: 'speaker' }), />MONITOR<.*>−18<.*>MUTE \?</);
+  assert.match(key('mute', { online: false, muteFeedback: 'speaker' }), />MONITOR<.*>—<.*>HORS LIGNE</);
+  assert.doesNotMatch(key('mute', { output: 'line910', mono: true }), /MONO/);
 });
 
 test('14-key formats maintain separate channels including three-key rows and shared base', () => {
@@ -100,9 +112,9 @@ test('14-key formats maintain separate channels including three-key rows and sha
 });
 
 test('integrated readout presents output and volume on the arrows even with a single enabled output', () => {
-  const layout = placements('A','meters')[1];
+  const layout = placements('A','meters',false)[1];
   const render = (i: number, patch: Partial<View>) => renderKey(i, layout,
-    { ...defaults, format: 'meters', variant: 'A', enabled: ['headphones2'] }, { ...view, output: 'headphones2', ...patch });
+    { ...defaults, format: 'meters', variant: 'A', muteReadout: false, enabled: ['headphones2'] }, { ...view, output: 'headphones2', ...patch });
   assert.match(render(10, {}), />PHONES 2</);
   assert.match(render(11, {}), />−18 dB</);
   assert.match(render(11, { db: -100 }), />−∞ dB</);

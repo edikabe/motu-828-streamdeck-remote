@@ -13,6 +13,7 @@ type State = {
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const controls = $<HTMLFieldSetElement>('controls');
 const positions = $('placements');
+const muteReadout = $<HTMLInputElement>('mute-readout');
 const repeat = $<HTMLInputElement>('repeat');
 const ceiling = $<HTMLInputElement>('ceiling');
 const filter = $('filter');
@@ -70,7 +71,10 @@ function showPreview(place: Placement) {
       if (horizontal) cell.classList.add('horizontal');
     } else {
       cell.textContent = labels[role];
-      if (place.readout.includes(i)) cell.classList.add('readout');
+      if (place.readout.includes(i)) {
+        cell.classList.add('readout');
+        if (role === 'mute') cell.textContent = 'Sortie · dB\nMute';
+      }
     }
     return cell;
   });
@@ -102,10 +106,12 @@ function showLayout() {
   }
   $('reserved-legend').hidden = config.format === 'original';
   $('corner-hint').hidden = config.format === 'original';
+  muteReadout.checked = config.muteReadout;
+  const layoutMode = `${config.format}:${config.muteReadout}`;
   for (const { variant, button } of layouts) {
-    const places = placements(variant, config.format);
+    const places = placements(variant, config.format, config.muteReadout);
     const index = config.positions[variant];
-    const positionKey = `${config.format}:${index}`;
+    const positionKey = `${layoutMode}:${index}`;
     if (button.dataset.position !== positionKey) {
       button.dataset.position = positionKey;
       button.replaceChildren(thumbnail(places[index]), `${variant} · ${variants[variant]}`);
@@ -115,7 +121,7 @@ function showLayout() {
     $('position').textContent = places[index].name;
     showPreview(places[index]);
     // Keep the focused button when the plugin echoes a new position.
-    const layoutKey = `${config.format}:${variant}`;
+    const layoutKey = `${layoutMode}:${variant}`;
     if (positions.dataset.variant !== layoutKey) {
       positions.dataset.variant = layoutKey;
       positions.replaceChildren(...places.map((place, i) => {
@@ -171,7 +177,8 @@ controls.onchange = () => {
   if (!enabled.length) return render(config);
   const value = (key: string) => $<HTMLSelectElement>(key).value;
   update(parseConfig({
-    ...config, enabled, theme: value('theme'), style: value('style'), step: Number(value('step')), repeat: repeat.checked,
+    ...config, enabled, muteReadout: muteReadout.checked, theme: value('theme'), style: value('style'),
+    step: Number(value('step')), repeat: repeat.checked,
     source: value('source'), hold: Number(value('hold')), ceiling: ceiling.valueAsNumber,
   }));
 };

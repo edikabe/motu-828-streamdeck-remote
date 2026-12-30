@@ -4,7 +4,7 @@
   "Name": "MOTU 828 Studio",
   "Author": "Edikabe",
   "Description": "Pilotez les huit sorties de la MOTU 828 via le serveur 828 Remote sur un Stream Deck 15 touches.",
-  "Version": "1.0.0.0",
+  "Version": "1.1.0.2",
   "SDKVersion": 3,
   "Software": {
     "MinimumVersion": "7.1"

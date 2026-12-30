@@ -70,6 +70,7 @@ summary { color: var(--muted); font-size: 11px; cursor: pointer }
 #preview :is(.down, .up) { font-size: 19px; color: var(--accent) }
 #preview .empty { background: #1b2025 }
 #preview .readout { color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, #101316) }
+#preview .mute.readout { white-space: pre; font-size: min(10px, 2.8vw) }
 #preview .meter { color: var(--accent); background: repeating-linear-gradient(0deg, #0003 0 2px, transparent 2px 6px), color-mix(in srgb, var(--accent) 28%, #101316) }
 #preview .horizontal { background: repeating-linear-gradient(90deg, #0003 0 2px, transparent 2px 6px), color-mix(in srgb, var(--accent) 28%, #101316) }
 #preview .reserved { background: #302541; color: var(--reserved); border: 1px dashed currentColor }

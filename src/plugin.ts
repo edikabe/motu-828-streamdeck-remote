@@ -1,6 +1,6 @@
 import streamDeck, { type KeyDownEvent, type ActionContext, type WillAppearEvent } from '@elgato/streamdeck';
 import { Deck } from './deck.ts';
-import { cornerIndex, ids, parseConfig, record, type Config, type Output } from './model.ts';
+import { cornerIndex, defaults, ids, parseConfig, record, type Config, type Output } from './model.ts';
 import { Remote } from './remote.ts';
 import { defaultServer, parseServer, serverBase, type Server } from './server.ts';
 import { renderKey } from './render.ts';
@@ -47,7 +47,7 @@ export async function run(port = defaultServer.port) {
     const indices = new Set(Array.from(surface?.tiles.values() ?? [], t => t.index));
     const missing = deck?.layout.roles.filter((r, i) => r !== 'empty' && r !== 'reserved' && !indices.has(i)).length ?? 0;
     const payload = {
-      kind: 'state', server, config: deck?.config ?? parseConfig({}), output: deck?.output ?? ids[0],
+      kind: 'state', server, config: deck?.config ?? defaults, output: deck?.output ?? ids[0],
       online: remote.online, supported: supported(action) && !!surface,
       missing: missing && surface?.settling ? null : missing, cornerPresent: indices.has(cornerIndex),
     };
@@ -56,13 +56,16 @@ export async function run(port = defaultServer.port) {
     lastInspector = signature;
     void streamDeck.ui.sendToPropertyInspector(payload).catch(log);
   }
-  function refresh(metersOnly = false) {
+  function refresh(tick = false) {
     if (!loaded) return;
     const now = performance.now();
     for (const { deck, tiles } of devices.values()) {
       const view = deck.view(now);
       for (const tile of tiles.values()) {
-        if (metersOnly && deck.layout.roles[tile.index] !== 'meter') continue;
+        // The same clock restores the readout even when no audio frames arrive.
+        const role = deck.layout.roles[tile.index];
+        if (tick && role !== 'meter' && !(role === 'mute' && deck.config.muteReadout)) continue;
+        if (role === 'mute' && view.muteFeedback === 'waiting' && tile.image) continue;
         const svg = renderKey(tile.index, deck.layout, deck.config, view);
         if (svg === tile.image) continue;
         tile.image = svg;
@@ -72,7 +75,7 @@ export async function run(port = defaultServer.port) {
         });
       }
     }
-    if (!metersOnly) inspector();
+    if (!tick) inspector();
   }
   function activate() {
     if (!loaded || !devices.size || timer) return;
@@ -114,7 +117,7 @@ export async function run(port = defaultServer.port) {
   }
   function createDeck(device: string) {
     const settings = saved.get(device);
-    return new Deck(remote, settings?.config ?? parseConfig({}), settings?.output);
+    return new Deck(remote, settings?.config ?? parseConfig(defaults), settings?.output);
   }
   function track(action: WillAppearEvent['action']) {
     if (detached.has(action.device.id)) return;
@@ -159,19 +162,20 @@ export async function run(port = defaultServer.port) {
     if (loaded && devices.size && server) remote.start();
     refresh();
   });
-  streamDeck.actions.onKeyUp(({ action }) => devices.get(action.device.id)?.deck.cancel());
+  streamDeck.actions.onKeyUp(({ action }) => devices.get(action.device.id)?.deck.release());
   streamDeck.actions.onKeyDown(({ action }) => {
     const surface = devices.get(action.device.id);
     const tile = surface?.tiles.get(action.id);
     if (!loaded || !surface || !tile || !tile.image) return;
     const { deck, tiles } = surface;
-    if (deck.layout.roles[tile.index] === 'reserved') return;
+    const role = deck.layout.roles[tile.index];
+    if (role === 'reserved' || role === 'empty') return;
     const before = deck.output;
-    // In the wide horizontal layout both arrows together form the readout.
+    // Require the actual readout, not the key(s) it replaced.
     const active = [...tiles.values()];
     const visible = deck.layout.readout.every(index => active.some(t => t.index === index && t.image));
     if (!visible || !deck.press(tile.index)) {
-      deck.cancel();
+      deck.release();
       void action.showAlert().catch(log);
       return;
     }

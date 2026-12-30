@@ -300,9 +300,13 @@ const readoutInk: Partial<Record<Theme, string>> = {
   rally: '#061f6e',
   sage: '#ffe3d9',
 };
+// The lit background flips polarity on these palettes. Match the gain ink
+// for the output name, including when the volume is not yet known.
+const invertedMute = new Set<Theme>(['sakura', 'ultraviolet', 'volcano', 'sage']);
+
 export function readoutPalette(theme: Theme, muted: boolean, known: boolean): Palette {
   const p = themes[theme];
-  if (muted) return theme === 'volcano' ? { ...p, ink: p.active } : p;
+  if (muted) return invertedMute.has(theme) ? { ...p, ink: p.active } : p;
   const ink = readoutInk[theme];
   return ink && known ? { ...p, ink, accent: theme === 'sage' ? '#d8ffb4' : ink } : p;
 }

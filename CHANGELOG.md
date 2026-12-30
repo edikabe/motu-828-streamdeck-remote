@@ -1,5 +1,12 @@
 # Historique
 
+## [1.1.0](https://github.com/edikabe/motu-828-streamdeck-remote/releases/tag/v1.1.0) — 2026-12-30
+
+- Correction du contraste du nom de la sortie en mode **MUTE** avec les palettes Sakura, Ultraviolet et Sauge, sur l’écran cliquable comme sur l’afficheur séparé.
+- **Mute sur l’écran sortie / dB** : l’appui coupe ou rétablit le son de la sortie affichée. Un haut-parleur barré ou actif apparaît environ 500 ms une fois le nouvel état publié, puis l’affichage habituel revient.
+- L’ancienne touche Mute se libère. En A · Grands vumètres, elle accueille l’écran cliquable à la place des informations réparties sur les flèches.
+- Réglage par appareil, activé par défaut pour un nouvel appareil. Les réglages existants sans le champ `muteReadout` (schéma 1) gardent les touches séparées.
+
 ## [1.0.0](https://github.com/edikabe/motu-828-streamdeck-remote/releases/tag/v1.0.0) — 2026-12-27
 
 - **Rupture :** `net.edikabe.motu828` et `net.edikabe.motu828.tile` remplacent les identifiants `com.edikabe`. Le profil distinct **MOTU 828 Studio** peut cohabiter avec le précédent. [Migration manuelle des préférences](README.md#passer-de-la-030-à-la-100) : aucune modification des profils existants.

@@ -24,6 +24,7 @@ export function isStyle(value: unknown): value is Style {
 export const cornerIndex = 14;
 export type Config = {
   format: Format;
+  muteReadout: boolean;
   variant: Variant;
   positions: Record<Variant, number>;
   theme: Theme;
@@ -36,7 +37,7 @@ export type Config = {
   hold: 0 | 250 | 500 | 1000 | 2000;
 };
 export const defaults: Config = {
-  format: 'original',
+  format: 'original', muteReadout: true,
   variant: 'D', positions: { A: 0, B: 1, C: 2, D: 4 }, theme: 'motu', style: 'classic', enabled: [...ids],
   step: 1, repeat: false, ceiling: 0, source: 'post', hold: 500,
 };
@@ -44,7 +45,7 @@ export type Role = 'mute' | 'mono' | 'display' | 'previous' | 'next' | 'down' | 
 export type Placement = {
   name: string; row: number; col: number; width: number; height: number; roles: Role[];
   sharedBase: boolean;
-  readout: [number] | [number, number]; // One screen, or the two arrows together.
+  readout: [number] | [number, number]; // Mute, a dedicated screen, or both arrows together.
 };
 export type View = {
   output: Output;
@@ -52,6 +53,7 @@ export type View = {
   db: number | null;
   mute: boolean | null;
   mono: boolean | null;
+  muteFeedback?: 'waiting' | 'speaker'; // Local to the key press, never persisted.
   levels: [number, number] | null; // normalized 0..1, null if unavailable
   peaks: [number, number] | null;
   // 4 seconds at the display cadence. Gaps are unknown, not silence.
@@ -93,7 +95,7 @@ function controls(variant: Variant, i: number, mode: Format) {
 
 // The physical keys and all inspector previews share this map. The exported
 // profile stays editable: only the user can replace an action with a native one.
-export function placements(variant: Variant, mode: Format = 'original'): Placement[] {
+export function placements(variant: Variant, mode: Format = 'original', muteReadout = defaults.muteReadout): Placement[] {
   const row = variant === 'C' ? 1 : 0;
   const height = variant === 'C' ? 1 : variant === 'D' ? 3 : 2;
   const length = mode === 'display' ? 3 : 4;
@@ -112,21 +114,24 @@ export function placements(variant: Variant, mode: Format = 'original'): Placeme
     }
     const { display, previous, down } = controls(variant, i, mode);
     const mute = rightEdge || (i === 1 && (variant === 'D' || mode === 'meters')) ? 0 : 4;
-    roles[mute] = 'mute';
+    // Wide rows have no single display. Use the former Mute key there so
+    // neither navigation arrow ever sends an audio command.
+    const screen = display ?? (muteReadout ? mute : null);
+    if (!muteReadout) roles[mute] = 'mute';
     roles[mute + 5] = 'mono';
     roles[previous] = 'previous';
     roles[previous + 1] = 'next';
     roles[down] = 'down';
     roles[down + 1] = 'up';
-    if (display !== null) roles[display] = 'display';
+    if (screen !== null) roles[screen] = muteReadout ? 'mute' : 'display';
     if (mode !== 'original') roles[cornerIndex] = 'reserved';
-    const readout: Placement['readout'] = display === null ? [previous, previous + 1] : [display];
+    const readout: Placement['readout'] = screen === null ? [previous, previous + 1] : [screen];
     return { name, row, col, width, height, roles, readout, sharedBase };
   });
 }
 
 export function placement(config: Config): Placement {
-  return placements(config.variant, config.format)[config.positions[config.variant]];
+  return placements(config.variant, config.format, config.muteReadout)[config.positions[config.variant]];
 }
 
 export function record(value: unknown): value is Record<string, unknown> {
@@ -146,6 +151,8 @@ export function parseConfig(raw: unknown): Config {
   return {
     // Additive schema-1 settings. Old profiles keep all 15 keys by default.
     format: data.format === 'display' || data.format === 'meters' ? data.format : 'original',
+    // Older profiles never activated an audio command on the readout.
+    muteReadout: data.muteReadout === true,
     variant: typeof data.variant === 'string' && Object.hasOwn(variants, data.variant) ? data.variant as Variant : defaults.variant,
     positions,
     enabled: enabled.length ? enabled : [...ids],

@@ -1,15 +1,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { defaults, parseConfig, placements, type Role } from '../src/model.ts';
+import { defaults, parseConfig, placement, placements, type Role } from '../src/model.ts';
 import { Deck } from '../src/deck.ts';
 
 test('schema 1: a pre-format device keeps its original layout, positions and preferences', () => {
   const legacy = { variant: 'C', positions: { A: 1, B: 0, C: 3, D: 1 }, theme: 'studio',
     step: 2, repeat: true, source: 'pre', ceiling: -5, hold: 250, enabled: ['headphones2','line12'] };
-  assert.deepEqual(parseConfig(legacy), { ...legacy, style: 'classic', format: 'original' });
-  assert.deepEqual(parseConfig({ ...legacy, format: '__proto__' }), { ...legacy, style: 'classic', format: 'original' });
+  const restored = { ...legacy, style: 'classic', format: 'original', muteReadout: false };
+  assert.deepEqual(parseConfig(legacy), restored);
+  assert.deepEqual(parseConfig({ ...legacy, format: '__proto__', muteReadout: 'false' }), restored);
+  assert.deepEqual(parseConfig({ ...legacy, muteReadout: 'true' }), restored);
+  assert.deepEqual(parseConfig({ ...legacy, muteReadout: true }), { ...restored, muteReadout: true });
   for (const format of ['display', 'meters']) {
-    assert.deepEqual(parseConfig({ ...legacy, format }), { ...legacy, style: 'classic', format });
+    assert.deepEqual(parseConfig({ ...legacy, format }), { ...restored, format });
   }
 });
 
@@ -17,7 +20,7 @@ test('34 reserved layouts keep both pairs intact, one complete readout and a non
   let count = 0;
   for (const format of ['display', 'meters'] as const) {
     for (const variant of ['A', 'B', 'C', 'D'] as const) {
-      for (const layout of placements(variant, format)) {
+      for (const layout of placements(variant, format, false)) {
         const { roles, width, height, sharedBase, readout } = layout;
         assert.equal(roles.length, 15);
         assert.equal(roles[14], 'reserved');
@@ -36,6 +39,33 @@ test('34 reserved layouts keep both pairs intact, one complete readout and a non
     }
   }
   assert.equal(count, 34);
+});
+
+test('all 51 combined layouts put Mute on one screen and never on an arrow', () => {
+  let count = 0;
+  let freed = 0;
+  for (const format of ['original', 'display', 'meters'] as const) {
+    for (const variant of ['A', 'B', 'C', 'D'] as const) {
+      for (const [pos, separate] of placements(variant, format, false).entries()) {
+        const config = { ...defaults, variant, format, positions: { ...defaults.positions, [variant]: pos } };
+        const merged = placement(config);
+        const expected = [...separate.roles];
+        const mute = expected.indexOf('mute');
+        const screen = expected.indexOf('display');
+        if (screen !== -1) {
+          expected[mute] = 'empty';
+          expected[screen] = 'mute';
+          freed++;
+        }
+        assert.deepEqual(merged.roles, expected);
+        assert.deepEqual(merged.readout, [screen === -1 ? mute : screen]);
+        assert.deepEqual(placement({ ...config, muteReadout: false }), separate);
+        count++;
+      }
+    }
+  }
+  assert.equal(count, 51);
+  assert.equal(freed, 49);
 });
 
 test('switching formats preserves selection, interrupts repeat and restores all original roles', t => {

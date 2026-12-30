@@ -39,28 +39,46 @@ test('all styles and palettes round-trip on the 51 layouts; every SVG is self-co
   for (const style of styleIds)
     for (const theme of themeIds) {
       for (const format of Object.keys(formats) as Format[])
-        for (const variant of Object.keys(variants) as Variant[]) {
-          for (const [pos, layout] of placements(variant, format).entries()) {
-            const config = {
-              ...defaults,
-              variant,
-              format,
-              theme,
-              style,
-              positions: { ...defaults.positions, [variant]: pos },
-            };
-            assert.deepEqual(parseConfig(config), config);
-            layout.roles.forEach((role, i) => {
-              const svg = renderKey(i, layout, config, sample);
-              assert.match(svg, /^<svg .*<\/svg>$/);
-              assert.doesNotMatch(svg, /NaN|undefined|Infinity|null|href=|<script/);
-              if (role === 'reserved') assert.match(svg, />LIBRE</);
-            });
-            count++;
-          }
-        }
+        for (const variant of Object.keys(variants) as Variant[])
+          for (const muteReadout of [false, true])
+            for (const [pos, layout] of placements(variant, format, muteReadout).entries()) {
+              const config = {
+                ...defaults, variant, format, theme, style, muteReadout,
+                positions: { ...defaults.positions, [variant]: pos },
+              };
+              assert.deepEqual(parseConfig(config), config);
+              layout.roles.forEach((role, i) => {
+                const svg = renderKey(i, layout, config, sample);
+                assert.match(svg, /^<svg .*<\/svg>$/);
+                assert.doesNotMatch(svg, /NaN|undefined|Infinity|null|href=|<script/);
+                if (role === 'reserved') assert.match(svg, />LIBRE</);
+              });
+              count++;
+            }
     }
-  assert.equal(count, 11424);
+  assert.equal(count, 2 * 51 * 16 * 14);
+});
+
+test('all styles and palettes keep the original screen outside the two brief speaker icons', () => {
+  const layout = placements('A', 'meters')[0];
+  const normal = placements('A', 'original', false)[0];
+  const index = layout.readout[0];
+  for (const style of styleIds) {
+    for (const theme of themeIds) {
+      const config = { ...defaults, variant: 'A', format: 'meters', theme, style } as const;
+      const separate = { ...config, format: 'original', muteReadout: false } as const;
+      for (const mute of [false, true]) {
+        const view = { ...sample, mute };
+        assert.equal(renderKey(index, layout, config, view), renderKey(12, normal, separate, view));
+        const icon = renderKey(index, layout, config, { ...view, muteFeedback: 'speaker' });
+        assert.match(icon, /<path/);
+        assert.doesNotMatch(icon, /<text|NaN|undefined/);
+      }
+      for (const arrow of [10, 11]) {
+        assert.doesNotMatch(renderKey(arrow, layout, config, sample), /MONITOR|−18|dB/);
+      }
+    }
+  }
 });
 
 test('a missing signal never draws synthetic meters, including scrolling styles', () => {
@@ -99,6 +117,6 @@ test('the dial and numeric styles respect the visual ceiling independently of th
     const config = { ...defaults, style, ceiling: -20 };
     const view: View = { ...sample, levels: [1, 0] };
     assert.match(renderKey(3, layout, config, view), />−20</);
-    assert.match(renderKey(10, layout, config, view), />−18</);
+    assert.match(renderKey(layout.readout[0], layout, config, view), />−18</);
   }
 });

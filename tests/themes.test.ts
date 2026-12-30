@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { defaults, formats, parseConfig, placements, type Variant, type Format, type View } from '../src/model.ts';
+import { defaults, formats, parseConfig, placement, placements, styles, type Style, type Variant, type Format, type View } from '../src/model.ts';
 import { renderKey } from '../src/render.ts';
 import { themes, panelAccent, type Theme } from '../src/themes.ts';
 
@@ -23,6 +23,38 @@ test('stored theme IDs round-trip without changing device preferences; unknown I
   }
   for (const theme of ['toString', '__proto__', 'unknown', null, ['studio']]) {
     assert.equal(parseConfig({ theme }).theme, 'motu');
+  }
+});
+
+// WCAG relative luminance of the actual SVG colors, after palette overrides.
+function luminance(hex: string) {
+  const [r, g, b] = [1, 3, 5].map(i => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+test('the output name stays legible on both ends of the readout gradient, including Mute', () => {
+  for (const muteReadout of [true, false]) {
+    const layout = placement({ ...defaults, muteReadout });
+    for (const theme of ids) {
+      for (const style of Object.keys(styles) as Style[]) {
+        const config = { ...defaults, muteReadout, theme, style };
+        for (const mute of [false, true]) {
+          const svg = renderKey(layout.readout[0], layout, config, { ...view, mute });
+          const label = svg.match(/<text [^>]*fill="(#[a-f0-9]{6})"[^>]*>MONITOR<\/text>/);
+          const background = [...svg.matchAll(/(?:stop-color|<rect width="100" height="100" fill)="(#[a-f0-9]{6})"/g)];
+          assert.ok(label && background.length);
+          const ink = luminance(label[1]);
+          for (const [, color] of background) {
+            const bg = luminance(color);
+            const contrast = (Math.max(ink, bg) + 0.05) / (Math.min(ink, bg) + 0.05);
+            assert.ok(contrast >= 4.5, `${theme}/${style} mute=${mute}: ${label[1]} on ${color} = ${contrast.toFixed(2)}:1`);
+          }
+        }
+      }
+    }
   }
 });
 

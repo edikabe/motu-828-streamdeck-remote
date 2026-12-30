@@ -2,7 +2,7 @@ import { test, type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { copyFile, mkdir, mkdtemp, rm } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import type { WebSocket } from 'ws';
@@ -17,11 +17,13 @@ async function mount(t: TestContext, settings: object = {}) {
   const tmp = await mkdtemp(join(tmpdir(), 'motu828-'));
   const cwd = join(tmp, 'net.edikabe.motu828.sdPlugin');
   await mkdir(cwd);
-  await copyFile('net.edikabe.motu828.sdPlugin/manifest.json', join(cwd,'manifest.json'));
+  const manifest = join(cwd, 'manifest.json');
+  await copyFile('net.edikabe.motu828.sdPlugin/manifest.json', manifest);
+  const { UUID: uuid, Version: version } = JSON.parse(await readFile(manifest, 'utf8'));
   const device = 'local-deck';
   const hardware = { id: device, name: 'Stream Deck', type: 0, size: { rows: 3, columns: 5 } };
   const info = { application: { font: 'Arial', language: 'fr', platform: 'mac', platformVersion: '15.0', version: '8.0.0.0' },
-    devices: [hardware], devicePixelRatio: 2, plugin: { uuid: 'net.edikabe.motu828', version: '1.0.0.0' }, colors: {} };
+    devices: [hardware], devicePixelRatio: 2, plugin: { uuid, version }, colors: {} };
   let socket: WebSocket;
   const images = new Map<string,string>();
   const events: string[] = [];
@@ -95,10 +97,55 @@ test('Stream Deck registration, 15 keys, inspector, per-device persistence and d
   assert.equal(fake.commands.length, 1);
 });
 
+test('an existing device can opt into screen Mute; only a published change shows a temporary icon', async t => {
+  const legacy = { schema: 1, devices: { 'local-deck': { output: 'monitors12', config: { variant: 'D' } } } };
+  const { fake, send, keyData, images, states, saved, events } = await mount(t, legacy);
+  const press = (i: number) => { send('keyDown', i, keyData(i)); send('keyUp', i, keyData(i)); };
+  const image = () => images.get('key-10') ?? '';
+  for (let i = 0; i < 15; i++) send('willAppear', i, keyData(i));
+  send('propertyInspectorDidAppear', 10);
+  await fake.sync();
+  await until(() => image().includes('−40') && !!images.get('key-0')?.includes('MUTE'));
+  const original = image();
+  press(10); // No audio command on a legacy screen.
+  send('sendToPlugin', 10, { kind: 'update', config: defaults });
+  await until(() => saved.length === 1 && !images.get('key-0')?.includes('MUTE'));
+  assert.equal(image(), original);
+  assert.deepEqual(states.at(-1)?.config, defaults);
+  press(0);
+  send('willDisappear', 0, keyData(0)); // A native action can replace the freed key.
+  send('keyDown', 10, keyData(10));
+  await until(() => fake.commands.length === 1);
+  assert.deepEqual(fake.commands[0], { id: 1, action: 'setMute', output: 'monitors12', enabled: true });
+  assert.equal(states.at(-1)?.missing, 0);
+  send('keyUp', 10, keyData(10));
+  fake.send('/ws', { id: 1, status: 'sent' });
+  await until(() => image().includes('MUTE ?')); // An acknowledgement alone is not the mode.
+  fake.send('/ws/modes', { monitors12: { mute: true, mono: false } });
+  await until(() => image().includes('M61 39L83 61'));
+  fake.send('/ws/watch', { monitors12: -41 });
+  await until(() => image().includes('−41') && image().includes('>MUTE<'));
+  press(10);
+  await until(() => fake.commands.length === 2);
+  assert.deepEqual(fake.commands[1], { id: 2, action: 'setMute', output: 'monitors12', enabled: false });
+  fake.send('/ws/modes', { monitors12: { mute: false, mono: false } });
+  fake.send('/ws', { id: 2, status: 'sent' });
+  await until(() => image().includes('M60 39Q71 50'));
+  await until(() => image().includes('−41') && image().includes('>dB<'));
+  press(10);
+  await until(() => fake.commands.length === 3);
+  fake.send('/ws', { id: 3, status: 'unsupported' });
+  await until(() => image().includes('MUTE ?'));
+  press(10);
+  await until(() => events.includes('showAlert'));
+  assert.equal(fake.commands.length, 3);
+  assert.equal(saved.length, 1);
+});
+
 test('reserved corner can become a native action; both arrow displays are required before writing', async t => {
   const legacy = { schema: 1, devices: { 'local-deck': { output: 'headphones1', config: { variant: 'A', theme: 'studio' } } } };
   const { send, keyData, fake, images, saved, states, events } = await mount(t, legacy);
-  const update = (format: string) => send('sendToPlugin', 0, { kind: 'update', config: { ...defaults, theme: 'studio', variant: 'A', format } });
+  const update = (format: string) => send('sendToPlugin', 0, { kind: 'update', config: { ...defaults, theme: 'studio', muteReadout: false, variant: 'A', format } });
   const press = (i: number) => { send('keyDown', i, keyData(i)); send('keyUp', i, keyData(i)); };
   for (let i=0; i<15; i++) send('willAppear', i, keyData(i));
   await fake.sync();
@@ -106,7 +153,7 @@ test('reserved corner can become a native action; both arrow displays are requir
   send('propertyInspectorDidAppear', 0);
   send('sendToPlugin', 0, { kind: 'get' });
   await until(() => states.at(-1)?.cornerPresent === true);
-  assert.deepEqual(states.at(-1)?.config, { ...defaults, theme: 'studio', variant: 'A' });
+  assert.deepEqual(states.at(-1)?.config, { ...defaults, theme: 'studio', muteReadout: false, variant: 'A' });
   assert.deepEqual(saved, []);
   update('display');
   await until(() => !!images.get('key-14')?.includes('LIBRE') && !!images.get('key-8')?.includes('PHONES 1'));
@@ -118,7 +165,7 @@ test('reserved corner can become a native action; both arrow displays are requir
   update('meters');
   await until(() => !!images.get('key-10')?.includes('PHONES 1') && !!images.get('key-11')?.includes('−39 dB'));
   assert.deepEqual(saved.at(-1), { schema: 1, server: { url: 'ws://127.0.0.1', port: fake.port }, devices: { 'local-deck': {
-    config: { ...defaults, format: 'meters', variant: 'A', theme: 'studio' }, output: 'headphones1',
+    config: { ...defaults, format: 'meters', variant: 'A', theme: 'studio', muteReadout: false }, output: 'headphones1',
   } } });
   assert.equal(states.at(-1)?.missing, 0);
   assert.deepEqual(fake.commands, []);
@@ -174,9 +221,9 @@ test('a loading page never asks for 12 more keys; real gaps are reported after t
   for (let i = 0; i < 14; i++) send('willAppear', i, keyData(i));
   await until(() => images.size === 15 && states.at(-1)?.missing === 0);
   assert.ok(states.every(s => !s.missing), 'no warning while Stream Deck announces the keys one by one');
-  send('willDisappear', 0, keyData(0));
+  send('willDisappear', 5, keyData(5));
   await until(() => states.at(-1)?.missing === 1);
-  send('willAppear', 0, keyData(0));
+  send('willAppear', 5, keyData(5));
   await until(() => states.at(-1)?.missing === 0);
 });
 
@@ -254,7 +301,7 @@ test('style and palette changes keep the selected output, stop holds and issue n
   await fake.sync();
   send('propertyInspectorDidAppear',10);
   await until(()=>states.at(-1)?.online===true && !!images.get('key-10')?.includes('MONITOR'));
-  assert.deepEqual(states.at(-1)?.config,{...defaults,theme:'studio',repeat:true});
+  assert.deepEqual(states.at(-1)?.config,{...defaults,theme:'studio',repeat:true,muteReadout:false});
   send('keyDown',11,keyData(11));
   await until(()=>fake.commands.length===1);
   fake.send('/ws',{id:1,status:'sent'});
